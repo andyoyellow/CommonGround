@@ -1,0 +1,90 @@
+import type { Metadata } from "next";
+import { SiteFooter, SiteHeader } from "../components";
+
+export const metadata: Metadata = {
+  title: "Our methodology — Common Ground",
+  description: "How Common Ground distinguishes documented facts, broad support, uncertainty, and argument.",
+  openGraph: { title: "Our methodology — Common Ground", description: "How we build a common record without pretending every question has a settled answer." },
+};
+
+const principles = [
+  { number: "01", title: "Claims before camps", text: "We map the actual positions in a debate rather than forcing them into left, center, and right. Political association is context, not the organizing principle." },
+  { number: "02", title: "Evidence with edges", text: "We state what a source supports and where its reach ends. Correlation is not labeled causation; a projection is not labeled an observed result." },
+  { number: "03", title: "Strongest fair case", text: "Each perspective should be recognizable to thoughtful advocates. We avoid caricatures, loaded verbs, and unequal standards of proof." },
+  { number: "04", title: "Uncertainty in public", text: "Open questions are part of the product, not an embarrassment to hide. We name what evidence could narrow them." },
+];
+
+export default function MethodologyPage() {
+  return (
+    <main className="method-page">
+      <SiteHeader />
+      <header className="method-hero shell">
+        <span className="eyebrow">Our methodology</span>
+        <h1>Neutrality is a<br />{" "}<em>practice,</em> not a pose.</h1>
+        <p>Common Ground does not manufacture a midpoint between claims. We separate evidence from interpretation, represent competing arguments fairly, and show readers where our confidence ends.</p>
+      </header>
+
+      <section className="method-thesis">
+        <div className="shell">
+          <span className="kicker">The central idea</span>
+          <blockquote>People can share a factual record and still disagree—because facts do not choose our values, define acceptable risk, or predict the future for us.</blockquote>
+        </div>
+      </section>
+
+      <section className="method-content shell">
+        <div className="method-sidebar">
+          <span>On this page</span>
+          <a href="#tiers">Evidence tiers</a>
+          <a href="#sources">Source selection</a>
+          <a href="#perspectives">Perspective standard</a>
+          <a href="#workflow">Review workflow</a>
+        </div>
+        <div className="method-main">
+          <section id="tiers">
+            <span className="section-number">01</span>
+            <h2>Three evidence tiers</h2>
+            <p className="lead">“Objective truth” is too often used as a stamp of authority. We use a visible ladder of confidence instead.</p>
+            <div className="tier-explainers">
+              <article className="documented"><span className="tier-dot" /><div><h3>Documented</h3><p>A claim directly established by a primary record, legal text, official measurement, or transparent dataset.</p></div></article>
+              <article className="supported"><span className="tier-dot" /><div><h3>Broadly supported</h3><p>A synthesis consistent with multiple credible sources or expert review, stated with its limitations.</p></div></article>
+              <article className="unresolved"><span className="tier-dot" /><div><h3>Still unresolved</h3><p>A consequential question for which evidence, law, definitions, or forecasts remain meaningfully contested.</p></div></article>
+            </div>
+          </section>
+
+          <section id="sources">
+            <span className="section-number">02</span>
+            <h2>Source selection</h2>
+            <p className="lead">We prefer sources closest to the claim and include synthesis only when it adds necessary context.</p>
+            <ul className="standards-list">
+              <li><strong>Primary records first:</strong> laws, court opinions, agency data, original studies, and direct institutional reports.</li>
+              <li><strong>Credible synthesis second:</strong> consensus reports and transparent analysis from institutions with relevant expertise.</li>
+              <li><strong>Traceability always:</strong> evidence-bearing claims carry visible citations that readers can inspect.</li>
+              <li><strong>Recency with context:</strong> new evidence is dated and evaluated against the larger record rather than treated as automatically decisive.</li>
+            </ul>
+          </section>
+
+          <section id="perspectives">
+            <span className="section-number">03</span>
+            <h2>The perspective standard</h2>
+            <p className="lead">We organize positions around what they propose and why—not around who is presumed to hold them.</p>
+            <div className="principle-grid">{principles.map((principle) => <article key={principle.number}><span>{principle.number}</span><h3>{principle.title}</h3><p>{principle.text}</p></article>)}</div>
+          </section>
+
+          <section id="workflow">
+            <span className="section-number">04</span>
+            <h2>How a dossier is reviewed</h2>
+            <p className="lead">The current prototype is hand-authored. A future AI-assisted workflow will keep human judgment at every publication boundary.</p>
+            <ol className="workflow-list">
+              <li><span>Gather</span><p>An editor chooses a bounded set of credible sources from curated feeds and primary records.</p></li>
+              <li><span>Structure</span><p>AI may extract claims, proposed perspectives, source links, and points of contradiction into a private draft.</p></li>
+              <li><span>Challenge</span><p>An editor checks every evidence-bearing claim, searches for missing context, and steel-mans each perspective.</p></li>
+              <li><span>Publish & revise</span><p>The dossier receives a review date, correction path, and updates when the record materially changes.</p></li>
+            </ol>
+          </section>
+        </div>
+      </section>
+      <section className="method-cta"><div className="shell"><span className="kicker">See the method at work</span><h2>Begin with a difficult question.</h2><a href="/#debates">Explore current dossiers <span aria-hidden="true">→</span></a></div></section>
+      <SiteFooter />
+    </main>
+  );
+}

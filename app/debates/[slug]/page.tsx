@@ -1,0 +1,150 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SiteFooter, SiteHeader, SourceRefs } from "../../components";
+import { dossiers, getDossier, type EvidenceItem } from "../../data";
+import ShareButton from "../../ShareButton";
+
+export function generateStaticParams() {
+  return dossiers.map((dossier) => ({ slug: dossier.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const dossier = getDossier(slug);
+  if (!dossier) return {};
+  const title = `${dossier.title} — Common Ground`;
+  const description = dossier.commonGround;
+  return {
+    title,
+    description,
+    openGraph: { title, description, images: [] },
+    twitter: { card: "summary", title, description, images: [] },
+  };
+}
+
+function EvidenceGroup({ title, note, items, tone, slug }: { title: string; note: string; items: EvidenceItem[]; tone: string; slug: string }) {
+  return (
+    <section className={`evidence-group ${tone}`}>
+      <div className="evidence-heading">
+        <span className="tier-dot" aria-hidden="true" />
+        <div><h3>{title}</h3><p>{note}</p></div>
+      </div>
+      <div className="evidence-items">
+        {items.map((item) => (
+          <article key={item.title}>
+            <h4>{item.title} <SourceRefs ids={item.sources} slug={slug} /></h4>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default async function DossierPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const dossier = getDossier(slug);
+  if (!dossier) notFound();
+
+  return (
+    <main className={`dossier-page accent-${dossier.accent}`}>
+      <SiteHeader />
+      <div className="shell dossier-breadcrumb"><a href="/#debates">All debates</a><span>/</span><span>{dossier.category}</span></div>
+
+      <header className="dossier-hero shell">
+        <div className="dossier-number">Dossier {dossier.number}</div>
+        <div className="dossier-title-block">
+          <span className="kicker">{dossier.category}</span>
+          <h1>{dossier.question}</h1>
+          <p>{dossier.deck}</p>
+          <div className="dossier-meta"><span>{dossier.readTime}</span><span>Reviewed {dossier.lastReviewed}</span><ShareButton title={dossier.title} /></div>
+        </div>
+      </header>
+
+      <section className="shared-banner">
+        <div className="shell shared-inner">
+          <div><span className="common-symbol" aria-hidden="true">◎</span><span className="kicker">The common record</span></div>
+          <p>{dossier.commonGround}</p>
+        </div>
+      </section>
+
+      <section className="dossier-section shell" id="record">
+        <div className="section-intro">
+          <span className="section-number">01</span>
+          <div><span className="kicker">First, establish the record</span><h2>What we know—and how well we know it</h2></div>
+          <p>These tiers distinguish direct documentation, broad expert interpretation, and questions the evidence cannot yet settle.</p>
+        </div>
+        <div className="evidence-stack">
+          <EvidenceGroup title="Documented" note="Directly supported by law, measurement, or an authoritative record." items={dossier.documented} tone="documented" slug={dossier.slug} />
+          <EvidenceGroup title="Broadly supported" note="A synthesis supported across multiple credible sources, with stated limits." items={dossier.consensus} tone="supported" slug={dossier.slug} />
+          <EvidenceGroup title="Still unresolved" note="An important question that current evidence or law does not settle." items={dossier.uncertainties} tone="unresolved" slug={dossier.slug} />
+        </div>
+      </section>
+
+      <section className="perspective-section">
+        <div className="shell">
+          <div className="section-intro light">
+            <span className="section-number">02</span>
+            <div><span className="kicker">Where views diverge</span><h2>Each side’s strongest case</h2></div>
+            <p>These are argument families, not political identities. A person may agree with parts of more than one.</p>
+          </div>
+          <div className="perspective-grid">
+            {dossier.perspectives.map((perspective, index) => (
+              <article className="perspective-card" key={perspective.name}>
+                <div className="perspective-index">Position {String.fromCharCode(65 + index)}</div>
+                <h3>{perspective.name}</h3>
+                <p className="thesis">{perspective.thesis}</p>
+                <ul>{perspective.case.map((point) => <li key={point}>{point}</li>)}</ul>
+                <div className="values"><span>Prioritizes</span>{perspective.values.map((value) => <b key={value}>{value}</b>)}</div>
+                <div className="perspective-sources">Grounded in {perspective.sources.length} source{perspective.sources.length === 1 ? "" : "s"}</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="dossier-section shell">
+        <div className="section-intro">
+          <span className="section-number">03</span>
+          <div><span className="kicker">Beneath the talking points</span><h2>Why the disagreement persists</h2></div>
+          <p>Facts matter, but many durable debates turn on different values, definitions, forecasts, and levels of institutional trust.</p>
+        </div>
+        <div className="driver-grid">
+          {dossier.drivers.map((driver, index) => (
+            <article key={driver.name}><span>0{index + 1}</span><h3>{driver.name}</h3><p>{driver.explanation}</p></article>
+          ))}
+        </div>
+      </section>
+
+      <section className="resolution-section">
+        <div className="shell resolution-grid">
+          <div><span className="kicker">What would move the debate?</span><h2>Evidence worth watching</h2><p>Not every disagreement can be measured away. These developments would narrow important factual uncertainties.</p></div>
+          <ol>{dossier.resolutionConditions.map((condition) => <li key={condition}>{condition}</li>)}</ol>
+        </div>
+      </section>
+
+      <section className="sources-section shell" id="sources">
+        <div className="sources-title"><span className="kicker">Sources & review</span><h2>Follow the evidence</h2><p>Every evidence-bearing statement above links back here. External sources open in a new tab.</p></div>
+        <div className="source-list">
+          {dossier.sources.map((source, index) => (
+            <a id={`source-${source.id}`} key={source.id} href={source.url} target="_blank" rel="noreferrer">
+              <span className="source-count">{String(index + 1).padStart(2, "0")}</span>
+              <div><span className="source-type">{source.type}</span><h3>{source.title}</h3><p>{source.publisher} · {source.published}</p></div>
+              <span className="external" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+        <details className="corrections-note">
+          <summary>Review and corrections policy</summary>
+          <p>This prototype was reviewed on {dossier.lastReviewed}. We distinguish documentation, expert synthesis, and open questions; we revise claims when stronger evidence or legal developments change the record. Corrections can be sent to editorial@commonground.news.</p>
+        </details>
+      </section>
+
+      <nav className="next-debate shell" aria-label="Continue reading">
+        <span>Continue exploring</span>
+        {dossiers.filter((item) => item.slug !== dossier.slug).slice(0, 2).map((item) => <a key={item.slug} href={`/debates/${item.slug}`}>{item.shortTitle} <span aria-hidden="true">→</span></a>)}
+      </nav>
+      <SiteFooter />
+    </main>
+  );
+}
