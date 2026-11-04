@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Dossier } from "./data";
 
@@ -46,7 +47,7 @@ export default function HomeClient({ dossiers }: { dossiers: Dossier[] }) {
             <div className="driver-list" aria-label="Key disagreement drivers">
               {dossier.drivers.slice(0, 3).map((driver) => <span key={driver.name}>{driver.name}</span>)}
             </div>
-            <a href={`/debates/${dossier.slug}`} aria-label={`Read the ${dossier.title} dossier`}>Read the dossier <span aria-hidden="true">↗</span></a>
+            <Link href={`/debates/${dossier.slug}`} aria-label={`Read the ${dossier.title} dossier`}>Read the dossier <span aria-hidden="true">↗</span></Link>
           </article>
         ))}
       </div>

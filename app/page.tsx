@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SiteFooter, SiteHeader } from "./components";
 import { dossiers } from "./data";
 import HomeClient from "./HomeClient";
@@ -40,7 +41,7 @@ export default function Home() {
           <div><span>02</span><h3>Strengthen every side</h3><p>State each position as its thoughtful advocates would recognize it.</p></div>
           <div><span>03</span><h3>Reveal the real divide</h3><p>Show whether people differ on values, forecasts, definitions, or trust.</p></div>
         </div>
-        <a className="text-link" href="/methodology">Read our full methodology <span aria-hidden="true">→</span></a>
+        <Link className="text-link" href="/methodology">Read our full methodology <span aria-hidden="true">→</span></Link>
       </section>
       <SiteFooter />
     </main>

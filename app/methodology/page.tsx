@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components";
 
@@ -83,7 +84,7 @@ export default function MethodologyPage() {
           </section>
         </div>
       </section>
-      <section className="method-cta"><div className="shell"><span className="kicker">See the method at work</span><h2>Begin with a difficult question.</h2><a href="/#debates">Explore current dossiers <span aria-hidden="true">→</span></a></div></section>
+      <section className="method-cta"><div className="shell"><span className="kicker">See the method at work</span><h2>Begin with a difficult question.</h2><Link href="/#debates">Explore current dossiers <span aria-hidden="true">→</span></Link></div></section>
       <SiteFooter />
     </main>
   );

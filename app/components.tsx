@@ -1,15 +1,16 @@
+import Link from "next/link";
 import { getDossier } from "./data";
 
 export function SiteHeader({ dark = false }: { dark?: boolean }) {
   return (
     <header className={`site-header shell ${dark ? "header-dark" : ""}`}>
-      <a className="wordmark" href="/" aria-label="Common Ground home">
+      <Link className="wordmark" href="/" aria-label="Common Ground home">
         <span className="mark" aria-hidden="true">CG</span>
         <span>Common Ground</span>
-      </a>
+      </Link>
       <nav aria-label="Main navigation">
-        <a href="/#debates">Debates</a>
-        <a href="/methodology">Our method</a>
+        <Link href="/#debates">Debates</Link>
+        <Link href="/methodology">Our method</Link>
       </nav>
     </header>
   );
@@ -20,16 +21,16 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="shell footer-grid">
         <div>
-          <a className="wordmark footer-mark" href="/">
+          <Link className="wordmark footer-mark" href="/">
             <span className="mark" aria-hidden="true">CG</span>
             <span>Common Ground</span>
-          </a>
+          </Link>
           <p>Start with what we share.</p>
         </div>
         <div>
           <span className="footer-label">Explore</span>
-          <a href="/#debates">Current debates</a>
-          <a href="/methodology">Our methodology</a>
+          <Link href="/#debates">Current debates</Link>
+          <Link href="/methodology">Our methodology</Link>
         </div>
         <div>
           <span className="footer-label">Editorial note</span>
@@ -50,7 +51,7 @@ export function SourceRefs({ ids, slug }: { ids: string[]; slug: string }) {
     <span className="source-refs" aria-label={`Sources ${ids.join(", ")}`}>
       {ids.map((id) => {
         const sourceNumber = (dossier?.sources.findIndex((source) => source.id === id) ?? 0) + 1;
-        return <a key={id} href={`/debates/${slug}#source-${id}`} aria-label={`Go to source ${sourceNumber}`}>{sourceNumber}</a>;
+        return <Link key={id} href={`/debates/${slug}#source-${id}`} aria-label={`Go to source ${sourceNumber}`}>{sourceNumber}</Link>;
       })}
     </span>
   );

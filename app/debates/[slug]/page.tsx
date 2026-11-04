@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader, SourceRefs } from "../../components";
@@ -49,7 +50,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
   return (
     <main className={`dossier-page accent-${dossier.accent}`}>
       <SiteHeader />
-      <div className="shell dossier-breadcrumb"><a href="/#debates">All debates</a><span>/</span><span>{dossier.category}</span></div>
+      <div className="shell dossier-breadcrumb"><Link href="/#debates">All debates</Link><span>/</span><span>{dossier.category}</span></div>
 
       <header className="dossier-hero shell">
         <div className="dossier-number">Dossier {dossier.number}</div>
@@ -142,7 +143,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
 
       <nav className="next-debate shell" aria-label="Continue reading">
         <span>Continue exploring</span>
-        {dossiers.filter((item) => item.slug !== dossier.slug).slice(0, 2).map((item) => <a key={item.slug} href={`/debates/${item.slug}`}>{item.shortTitle} <span aria-hidden="true">→</span></a>)}
+        {dossiers.filter((item) => item.slug !== dossier.slug).slice(0, 2).map((item) => <Link key={item.slug} href={`/debates/${item.slug}`}>{item.shortTitle} <span aria-hidden="true">→</span></Link>)}
       </nav>
       <SiteFooter />
     </main>
