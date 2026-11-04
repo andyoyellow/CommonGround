@@ -1,18 +1,24 @@
 import Link from "next/link";
 import { getDossier } from "./data";
 
-export function SiteHeader({ dark = false }: { dark?: boolean }) {
+export const CORRECTIONS_EMAIL = "editorial@commonground.news";
+
+export function SiteHeader() {
   return (
-    <header className={`site-header shell ${dark ? "header-dark" : ""}`}>
-      <Link className="wordmark" href="/" aria-label="Common Ground home">
-        <span className="mark" aria-hidden="true">CG</span>
-        <span>Common Ground</span>
-      </Link>
-      <nav aria-label="Main navigation">
-        <Link href="/#debates">Debates</Link>
-        <Link href="/methodology">Our method</Link>
-      </nav>
-    </header>
+    <>
+      <a className="skip-link" href="#content">Skip to content</a>
+      <header className="site-header shell">
+        <Link className="wordmark" href="/" aria-label="Common Ground home">
+          <span className="mark" aria-hidden="true">CG</span>
+          <span>Common Ground</span>
+        </Link>
+        <nav aria-label="Main navigation">
+          <Link href="/#debates">Debates</Link>
+          <Link className="nav-latest" href="/#latest">Latest</Link>
+          <Link href="/methodology" aria-label="Our method"><span className="nav-long">Our method</span><span className="nav-short">Method</span></Link>
+        </nav>
+      </header>
+    </>
   );
 }
 
@@ -30,6 +36,7 @@ export function SiteFooter() {
         <div>
           <span className="footer-label">Explore</span>
           <Link href="/#debates">Current debates</Link>
+          <Link href="/#latest">Latest developments</Link>
           <Link href="/methodology">Our methodology</Link>
         </div>
         <div>
@@ -39,19 +46,20 @@ export function SiteFooter() {
       </div>
       <div className="shell footer-bottom">
         <span>Common Ground prototype · 2026</span>
-        <span>Corrections: editorial@commonground.news</span>
+        <span>Corrections: <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a></span>
       </div>
     </footer>
   );
 }
 
 export function SourceRefs({ ids, slug }: { ids: string[]; slug: string }) {
-  const dossier = getDossier(slug);
+  const sources = getDossier(slug)?.sources ?? [];
   return (
-    <span className="source-refs" aria-label={`Sources ${ids.join(", ")}`}>
+    <span className="source-refs">
       {ids.map((id) => {
-        const sourceNumber = (dossier?.sources.findIndex((source) => source.id === id) ?? 0) + 1;
-        return <Link key={id} href={`/debates/${slug}#source-${id}`} aria-label={`Go to source ${sourceNumber}`}>{sourceNumber}</Link>;
+        const index = sources.findIndex((source) => source.id === id);
+        if (index < 0) return null;
+        return <a key={id} href={`#source-${id}`} aria-label={`Source ${index + 1}: ${sources[index].title}`}>{index + 1}</a>;
       })}
     </span>
   );

@@ -1,12 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components";
+import { monitoredOutlets } from "../news";
 
 export const metadata: Metadata = {
   title: "Our methodology — Common Ground",
   description: "How Common Ground distinguishes documented facts, broad support, uncertainty, and argument.",
   openGraph: { title: "Our methodology — Common Ground", description: "How we build a common record without pretending every question has a settled answer." },
 };
+
+const kindOrder = ["Public media", "Independent newsroom", "Newsroom", "Nonprofit newsroom", "Legal reporting", "Trade press", "Academic analysis", "Nonpartisan research", "Official record"];
+const outletGroups = kindOrder
+  .map((kind) => ({ kind, outlets: monitoredOutlets.filter((item) => item.kind === kind).map((item) => item.outlet) }))
+  .filter((group) => group.outlets.length > 0);
 
 const principles = [
   { number: "01", title: "Claims before camps", text: "We map the actual positions in a debate rather than forcing them into left, center, and right. Political association is context, not the organizing principle." },
@@ -17,8 +23,9 @@ const principles = [
 
 export default function MethodologyPage() {
   return (
-    <main className="method-page">
-      <SiteHeader />
+    <>
+    <SiteHeader />
+    <main id="content" className="method-page">
       <header className="method-hero shell">
         <span className="eyebrow">Our methodology</span>
         <h1>Neutrality is a<br />{" "}<em>practice,</em> not a pose.</h1>
@@ -39,6 +46,7 @@ export default function MethodologyPage() {
           <a href="#sources">Source selection</a>
           <a href="#perspectives">Perspective standard</a>
           <a href="#workflow">Review workflow</a>
+          <a href="#monitoring">News monitoring</a>
         </div>
         <div className="method-main">
           <section id="tiers">
@@ -82,10 +90,28 @@ export default function MethodologyPage() {
               <li><span>Publish & revise</span><p>The dossier receives a review date, correction path, and updates when the record materially changes.</p></li>
             </ol>
           </section>
+
+          <section id="monitoring">
+            <span className="section-number">05</span>
+            <h2>How we monitor the news</h2>
+            <p className="lead">Each dossier shows the latest developments, updated automatically from a fixed list of sources. Headlines are context, not verdicts: they enter the reviewed record only after an editor checks them.</p>
+            <ul className="standards-list">
+              <li><strong>Selection:</strong> newsrooms with published standards, a corrections process, and named editors; nonpartisan research groups; and official records published by the government itself.</li>
+              <li><strong>Range:</strong> public media, independent and nonprofit newsrooms, specialist trade and legal press, and primary federal sources, so no single outlet sets the agenda.</li>
+              <li><strong>Matching:</strong> headlines are filed under a dossier by transparent keyword rules. No single newsroom may fill more than two of a dossier’s reporting slots.</li>
+              <li><strong>Freshness:</strong> headlines refresh on a schedule and while a page is open. Federal Register rules and orders are checked live.</li>
+            </ul>
+            <div className="outlet-groups">
+              {outletGroups.map((group) => (
+                <div key={group.kind}><h3>{group.kind}</h3><p>{group.outlets.join(" · ")}</p></div>
+              ))}
+            </div>
+          </section>
         </div>
       </section>
       <section className="method-cta"><div className="shell"><span className="kicker">See the method at work</span><h2>Begin with a difficult question.</h2><Link href="/#debates">Explore current dossiers <span aria-hidden="true">→</span></Link></div></section>
-      <SiteFooter />
     </main>
+    <SiteFooter />
+    </>
   );
 }

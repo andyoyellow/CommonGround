@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SiteFooter, SiteHeader, SourceRefs } from "../../components";
+import { CORRECTIONS_EMAIL, SiteFooter, SiteHeader, SourceRefs } from "../../components";
 import { dossiers, getDossier, type EvidenceItem } from "../../data";
+import { DossierNews } from "../../LiveNews";
 import ShareButton from "../../ShareButton";
 
 export function generateStaticParams() {
@@ -48,9 +49,10 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
   if (!dossier) notFound();
 
   return (
-    <main className={`dossier-page accent-${dossier.accent}`}>
-      <SiteHeader />
-      <div className="shell dossier-breadcrumb"><Link href="/#debates">All debates</Link><span>/</span><span>{dossier.category}</span></div>
+    <>
+    <SiteHeader />
+    <main id="content" className={`dossier-page accent-${dossier.accent}`}>
+      <nav className="shell dossier-breadcrumb" aria-label="Breadcrumb"><Link href="/#debates">All debates</Link><span aria-hidden="true">/</span><span aria-current="page">{dossier.category}</span></nav>
 
       <header className="dossier-hero shell">
         <div className="dossier-number">Dossier {dossier.number}</div>
@@ -58,7 +60,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
           <span className="kicker">{dossier.category}</span>
           <h1>{dossier.question}</h1>
           <p>{dossier.deck}</p>
-          <div className="dossier-meta"><span>{dossier.readTime}</span><span>Reviewed {dossier.lastReviewed}</span><ShareButton title={dossier.title} /></div>
+          <div className="dossier-meta"><span>{dossier.readTime}</span><span>Reviewed {dossier.lastReviewed}</span><a href="#latest">Latest developments</a><a href="#sources">{dossier.sources.length} sources</a><ShareButton title={dossier.title} /></div>
         </div>
       </header>
 
@@ -68,6 +70,8 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
           <p>{dossier.commonGround}</p>
         </div>
       </section>
+
+      <DossierNews slug={dossier.slug} lastReviewed={dossier.lastReviewed} />
 
       <section className="dossier-section shell" id="record">
         <div className="section-intro">
@@ -97,7 +101,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
                 <p className="thesis">{perspective.thesis}</p>
                 <ul>{perspective.case.map((point) => <li key={point}>{point}</li>)}</ul>
                 <div className="values"><span>Prioritizes</span>{perspective.values.map((value) => <b key={value}>{value}</b>)}</div>
-                <div className="perspective-sources">Grounded in {perspective.sources.length} source{perspective.sources.length === 1 ? "" : "s"}</div>
+                <div className="perspective-sources">Grounded in source{perspective.sources.length === 1 ? "" : "s"} <SourceRefs ids={perspective.sources} slug={dossier.slug} /></div>
               </article>
             ))}
           </div>
@@ -128,16 +132,16 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
         <div className="sources-title"><span className="kicker">Sources & review</span><h2>Follow the evidence</h2><p>Every evidence-bearing statement above links back here. External sources open in a new tab.</p></div>
         <div className="source-list">
           {dossier.sources.map((source, index) => (
-            <a id={`source-${source.id}`} key={source.id} href={source.url} target="_blank" rel="noreferrer">
+            <a id={`source-${source.id}`} key={source.id} href={source.url} target="_blank" rel="noopener noreferrer">
               <span className="source-count">{String(index + 1).padStart(2, "0")}</span>
               <div><span className="source-type">{source.type}</span><h3>{source.title}</h3><p>{source.publisher} · {source.published}</p></div>
-              <span className="external" aria-hidden="true">↗</span>
+              <span className="external" aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
             </a>
           ))}
         </div>
         <details className="corrections-note">
           <summary>Review and corrections policy</summary>
-          <p>This prototype was reviewed on {dossier.lastReviewed}. We distinguish documentation, expert synthesis, and open questions; we revise claims when stronger evidence or legal developments change the record. Corrections can be sent to editorial@commonground.news.</p>
+          <p>This dossier was last reviewed on {dossier.lastReviewed}. The “Latest developments” headlines update automatically and are not reviewed claims. We distinguish documentation, expert synthesis, and open questions; we revise claims when stronger evidence or legal developments change the record. Corrections can be sent to <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a>.</p>
         </details>
       </section>
 
@@ -145,7 +149,8 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
         <span>Continue exploring</span>
         {dossiers.filter((item) => item.slug !== dossier.slug).slice(0, 2).map((item) => <Link key={item.slug} href={`/debates/${item.slug}`}>{item.shortTitle} <span aria-hidden="true">→</span></Link>)}
       </nav>
-      <SiteFooter />
     </main>
+    <SiteFooter />
+    </>
   );
 }

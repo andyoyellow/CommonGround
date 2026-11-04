@@ -32,3 +32,24 @@ build command `npm run build` and output directory `out`, and set:
 | `BASE_PATH` | Sub-path the site is served from (empty for a root domain) | `/CommonGround`             |
 
 Content lives in `app/data.ts`.
+
+## Live news
+
+Each dossier has a **Latest developments** section, and the homepage lists the
+newest reporting across all dossiers.
+
+- **Sources and matching rules** live in `app/news/config.json`: public media,
+  nonprofit and independent newsrooms, trade and legal press, nonpartisan
+  research, and official federal records.
+- **`scripts/fetch-news.mjs`** runs automatically before `npm run dev` and
+  `npm run build` (or by hand with `npm run news`). It fetches every feed,
+  files headlines under the matching dossier, and writes `app/news/latest.json`
+  and `public/news.json`. Both are generated, so they are not committed. If no
+  source is reachable, it keeps the last snapshot and the build still succeeds.
+- **In the browser**, pages re-check `news.json` every 10 minutes while open,
+  and query the Federal Register API directly, so official actions are always
+  current.
+- **Scheduled rebuilds**: `.github/workflows/refresh-news.yml` triggers a Vercel
+  rebuild every 30 minutes. It needs a Vercel deploy hook saved as the GitHub
+  secret `VERCEL_DEPLOY_HOOK`; setup steps are at the top of that file. On
+  other hosts, call your host's build hook on a schedule instead.
