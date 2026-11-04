@@ -1,0 +1,383 @@
+{
+  "maxAgeDays": 30,
+  "perTopic": 8,
+  "feeds": [
+    {
+      "outlet": "NPR",
+      "kind": "Public media",
+      "url": "https://feeds.npr.org/1001/rss.xml"
+    },
+    {
+      "outlet": "NPR",
+      "kind": "Public media",
+      "url": "https://feeds.npr.org/1014/rss.xml"
+    },
+    {
+      "outlet": "NPR",
+      "kind": "Public media",
+      "url": "https://feeds.npr.org/1003/rss.xml"
+    },
+    {
+      "outlet": "NPR",
+      "kind": "Public media",
+      "url": "https://feeds.npr.org/1019/rss.xml"
+    },
+    {
+      "outlet": "NPR",
+      "kind": "Public media",
+      "url": "https://feeds.npr.org/1006/rss.xml"
+    },
+    {
+      "outlet": "PBS News",
+      "kind": "Public media",
+      "url": "https://www.pbs.org/newshour/feeds/rss/headlines"
+    },
+    {
+      "outlet": "PBS News",
+      "kind": "Public media",
+      "url": "https://www.pbs.org/newshour/feeds/rss/politics"
+    },
+    {
+      "outlet": "PBS News",
+      "kind": "Public media",
+      "url": "https://www.pbs.org/newshour/feeds/rss/nation"
+    },
+    {
+      "outlet": "PBS News",
+      "kind": "Public media",
+      "url": "https://www.pbs.org/newshour/feeds/rss/science"
+    },
+    {
+      "outlet": "BBC News",
+      "kind": "Public media",
+      "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml"
+    },
+    {
+      "outlet": "BBC News",
+      "kind": "Public media",
+      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml"
+    },
+    {
+      "outlet": "BBC News",
+      "kind": "Public media",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml"
+    },
+    {
+      "outlet": "The Christian Science Monitor",
+      "kind": "Independent newsroom",
+      "url": "https://rss.csmonitor.com/feeds/usa"
+    },
+    {
+      "outlet": "Axios",
+      "kind": "Newsroom",
+      "url": "https://www.axios.com/feeds/feed.rss"
+    },
+    {
+      "outlet": "Politico",
+      "kind": "Newsroom",
+      "url": "https://rss.politico.com/politics-news.xml"
+    },
+    {
+      "outlet": "ProPublica",
+      "kind": "Nonprofit newsroom",
+      "url": "https://www.propublica.org/feeds/propublica/main"
+    },
+    {
+      "outlet": "Stateline",
+      "kind": "Nonprofit newsroom",
+      "url": "https://stateline.org/feed/"
+    },
+    {
+      "outlet": "The Texas Tribune",
+      "kind": "Nonprofit newsroom",
+      "url": "https://www.texastribune.org/feeds/main/"
+    },
+    {
+      "outlet": "CalMatters",
+      "kind": "Nonprofit newsroom",
+      "url": "https://calmatters.org/feed/"
+    },
+    {
+      "outlet": "NPR",
+      "kind": "Public media",
+      "url": "https://feeds.npr.org/1013/rss.xml"
+    },
+    {
+      "outlet": "NPR",
+      "kind": "Public media",
+      "url": "https://feeds.npr.org/1128/rss.xml"
+    },
+    {
+      "outlet": "Chalkbeat",
+      "kind": "Nonprofit newsroom",
+      "url": "https://www.chalkbeat.org/arc/outboundfeeds/rss/"
+    },
+    {
+      "outlet": "The 74",
+      "kind": "Nonprofit newsroom",
+      "url": "https://www.the74million.org/feed/"
+    },
+    {
+      "outlet": "The Hechinger Report",
+      "kind": "Nonprofit newsroom",
+      "url": "https://hechingerreport.org/feed/"
+    },
+    {
+      "outlet": "KFF Health News",
+      "kind": "Nonprofit newsroom",
+      "url": "https://kffhealthnews.org/feed/"
+    },
+    {
+      "outlet": "The Conversation",
+      "kind": "Academic analysis",
+      "url": "https://theconversation.com/us/articles.atom"
+    },
+    {
+      "outlet": "SCOTUSblog",
+      "kind": "Legal reporting",
+      "url": "https://www.scotusblog.com/feed/"
+    },
+    {
+      "outlet": "Utility Dive",
+      "kind": "Trade press",
+      "url": "https://www.utilitydive.com/feeds/news/",
+      "topics": [
+        "ai-data-centers-energy-demand"
+      ]
+    },
+    {
+      "outlet": "Data Center Dynamics",
+      "kind": "Trade press",
+      "url": "https://www.datacenterdynamics.com/en/rss/",
+      "topics": [
+        "ai-data-centers-energy-demand"
+      ]
+    },
+    {
+      "outlet": "Pew Research Center",
+      "kind": "Nonpartisan research",
+      "url": "https://www.pewresearch.org/feed/"
+    },
+    {
+      "outlet": "U.S. Energy Information Administration",
+      "kind": "Official record",
+      "url": "https://www.eia.gov/rss/todayinenergy.xml",
+      "topics": [
+        "ai-data-centers-energy-demand"
+      ]
+    },
+    {
+      "outlet": "U.S. Department of Energy",
+      "kind": "Official record",
+      "url": "https://www.energy.gov/rss/articles.xml",
+      "topics": [
+        "ai-data-centers-energy-demand"
+      ]
+    },
+    {
+      "outlet": "U.S. Department of Justice",
+      "kind": "Official record",
+      "url": "https://www.justice.gov/news/rss",
+      "topics": [
+        "immigration-enforcement-due-process"
+      ]
+    },
+    {
+      "outlet": "U.S. Government Accountability Office",
+      "kind": "Official record",
+      "url": "https://www.gao.gov/rss/reports.xml"
+    },
+    {
+      "outlet": "Congressional Budget Office",
+      "kind": "Official record",
+      "url": "https://www.cbo.gov/publications/all/rss.xml"
+    }
+  ],
+  "topics": {
+    "immigration-enforcement-due-process": {
+      "match": {
+        "any": [
+          "immigra",
+          "deport",
+          "asylum",
+          "migrant",
+          "noncitizen",
+          "undocumented",
+          "border patrol",
+          "expedited removal",
+          "alien enemies",
+          "refugee",
+          "temporary protected status",
+          "sanctuary (city|cities|state|jurisdiction|polic)",
+          "green card",
+          "citizenship and immigration"
+        ],
+        "caseSensitive": [
+          "\\bICE\\b",
+          "\\bCBP\\b",
+          "\\bUSCIS\\b",
+          "\\bTPS\\b",
+          "\\bDACA\\b"
+        ]
+      },
+      "federalRegister": {
+        "params": [
+          [
+            "conditions[agencies][]",
+            "homeland-security-department"
+          ],
+          [
+            "conditions[agencies][]",
+            "executive-office-for-immigration-review"
+          ],
+          [
+            "conditions[agencies][]",
+            "justice-department"
+          ],
+          [
+            "conditions[agencies][]",
+            "state-department"
+          ],
+          [
+            "conditions[type][]",
+            "RULE"
+          ],
+          [
+            "conditions[type][]",
+            "PRORULE"
+          ],
+          [
+            "conditions[type][]",
+            "PRESDOCU"
+          ]
+        ],
+        "title": "immigra|asylum|refugee|expedited removal|removal proceeding|deport|noncitizen|\\baliens?\\b|employment authorization|\\bparole\\b|detention|\\bvisas?\\b|naturaliz|temporary protected|border"
+      }
+    },
+    "youth-social-media-restrictions": {
+      "match": {
+        "any": [
+          "kids online safety",
+          "children'?s online",
+          "age[- ]verification",
+          "age assurance",
+          "phone[- ]free",
+          "cell ?phone ban",
+          "phone ban",
+          "bell[- ]to[- ]bell",
+          "screen time"
+        ],
+        "caseSensitive": [
+          "\\bKOSA\\b",
+          "\\bCOPPA\\b"
+        ],
+        "all": [
+          [
+            "social media",
+            "social-media",
+            "tiktok",
+            "instagram",
+            "snapchat",
+            "youtube",
+            "\\bmeta\\b",
+            "smartphone",
+            "cellphone",
+            "chatbot",
+            "online platform",
+            "screen"
+          ],
+          [
+            "\\bteens?\\b",
+            "teenager",
+            "\\bkids?\\b",
+            "child",
+            "\\bminors?\\b",
+            "youth",
+            "adolescen",
+            "students?\\b",
+            "\\bschools?\\b",
+            "\\bparents?\\b",
+            "young people"
+          ]
+        ]
+      },
+      "federalRegister": {
+        "params": [
+          [
+            "conditions[term]",
+            "\"social media\" | \"online safety\" | COPPA | \"age verification\" | \"children's online\""
+          ],
+          [
+            "conditions[type][]",
+            "RULE"
+          ],
+          [
+            "conditions[type][]",
+            "PRORULE"
+          ],
+          [
+            "conditions[type][]",
+            "PRESDOCU"
+          ]
+        ],
+        "title": "COPPA|age verification|online safety|children's online|social media|(child|children|kids|minors|teens|youth)[^.]*(online|privacy|internet|digital|social|app|device|phone|screen)"
+      },
+      "maxAgeDays": 60
+    },
+    "ai-data-centers-energy-demand": {
+      "match": {
+        "any": [
+          "data ?cent(er|re)s?",
+          "hyperscale",
+          "large[- ]load"
+        ],
+        "all": [
+          [
+            "\\bAI\\b",
+            "artificial intelligence",
+            "computing"
+          ],
+          [
+            "electric",
+            "power grid",
+            "\\bgrid\\b",
+            "utilit",
+            "power plant",
+            "nuclear",
+            "megawatt",
+            "gigawatt",
+            "energy demand",
+            "power demand",
+            "ratepayer"
+          ]
+        ]
+      },
+      "federalRegister": {
+        "params": [
+          [
+            "conditions[term]",
+            "\"data center\" | \"data centers\" | \"large load\" | \"large loads\" | \"artificial intelligence infrastructure\""
+          ],
+          [
+            "conditions[type][]",
+            "RULE"
+          ],
+          [
+            "conditions[type][]",
+            "PRORULE"
+          ],
+          [
+            "conditions[type][]",
+            "PRESDOCU"
+          ],
+          [
+            "conditions[type][]",
+            "NOTICE"
+          ]
+        ],
+        "title": "data cent(er|re)s?|large[- ]loads?|hyperscal|(artificial intelligence|\\bAI\\b) (infrastructure|data cent|energy|power)",
+        "exclude": "self-regulatory organizations|information collection|flight data center|emergency medical services"
+      }
+    }
+  }
+}

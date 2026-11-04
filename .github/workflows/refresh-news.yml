@@ -1,0 +1,29 @@
+# Rebuilds the site every 30 minutes so the "Latest developments" headlines
+# stay fresh. The build fetches the news (see scripts/fetch-news.mjs).
+#
+# Setup (once): in Vercel → Project → Settings → Git → Deploy Hooks, create a
+# hook for the `main` branch, then save its URL in GitHub → Settings →
+# Secrets and variables → Actions as VERCEL_DEPLOY_HOOK.
+name: Refresh news
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger a Vercel rebuild
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::VERCEL_DEPLOY_HOOK is not set, so there is nothing to trigger. See the setup note at the top of this file."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 30 -X POST "$HOOK"
