@@ -1,26 +1,59 @@
-# Rebuilds the site every 30 minutes so the "Latest developments" headlines
-# stay fresh. The build fetches the news (see scripts/fetch-news.mjs).
+# Keeps "Latest developments" fresh without rebuilding the site every time.
 #
-# Setup (once): in Vercel → Project → Settings → Git → Deploy Hooks, create a
-# hook for the `main` branch, then save its URL in GitHub → Settings →
-# Secrets and variables → Actions as VERCEL_DEPLOY_HOOK.
+# Every 30 minutes: fetch the news and upload news.json to Vercel Blob. Open
+# pages read it from there (NEXT_PUBLIC_NEWS_URL), so no deploy is needed.
+# Once a day: rebuild the site, so the headlines baked into the HTML (what
+# readers see before the page refreshes, and what search engines index) stay
+# reasonably current.
+#
+# Setup (once):
+# 1. Vercel → Storage → create a Blob store (public) and connect it to this
+#    project. Copy its read-write token into GitHub → Settings → Secrets and
+#    variables → Actions as BLOB_READ_WRITE_TOKEN.
+# 2. Run this workflow by hand once. Its log prints the news.json URL; set
+#    that as NEXT_PUBLIC_NEWS_URL in Vercel's project environment variables
+#    and redeploy.
+# 3. In Vercel → Project → Settings → Git → Deploy Hooks, create a hook for
+#    `main` and save its URL as the GitHub secret VERCEL_DEPLOY_HOOK.
+#
+# Until BLOB_READ_WRITE_TOKEN is set, the 30-minute job falls back to the old
+# behaviour and triggers a rebuild instead.
 name: Refresh news
 
 on:
   schedule:
     - cron: "*/30 * * * *"
+    - cron: "7 13 * * *" # daily rebuild, 5:07 AM Pacific standard time
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
-  rebuild:
+  refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    env:
+      BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+      HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
     steps:
+      - uses: actions/checkout@v4
+        if: env.BLOB_READ_WRITE_TOKEN != ''
+      - uses: actions/setup-node@v4
+        if: env.BLOB_READ_WRITE_TOKEN != ''
+        with:
+          node-version: 22
+          cache: npm
+      - name: Fetch and publish news.json
+        if: env.BLOB_READ_WRITE_TOKEN != ''
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/fetch-news.mjs
+          node scripts/publish-news.mjs
+
+      # The daily run rebuilds; until Blob is set up, every run does.
       - name: Trigger a Vercel rebuild
-        env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        if: env.BLOB_READ_WRITE_TOKEN == '' || github.event.schedule == '7 13 * * *'
         run: |
           if [ -z "$HOOK" ]; then
             echo "::notice::VERCEL_DEPLOY_HOOK is not set, so there is nothing to trigger. See the setup note at the top of this file."

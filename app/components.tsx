@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { getDossier } from "./data";
+import SourcePopover from "./SourcePopover";
 
-export const CORRECTIONS_EMAIL = "editorial@commonground.news";
+import { CORRECTIONS_EMAIL } from "./constants";
+
+export { CORRECTIONS_EMAIL };
 
 export function SiteHeader() {
   return (
@@ -38,6 +41,8 @@ export function SiteFooter() {
           <Link href="/#debates">Current debates</Link>
           <Link href="/#latest">Latest developments</Link>
           <Link href="/methodology">Our methodology</Link>
+          <Link href="/updates/">Record updates</Link>
+          <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/updates.xml`}>RSS feed</a>
         </div>
         <div>
           <span className="footer-label">Editorial note</span>
@@ -59,7 +64,7 @@ export function SourceRefs({ ids, slug }: { ids: string[]; slug: string }) {
       {ids.map((id) => {
         const index = sources.findIndex((source) => source.id === id);
         if (index < 0) return null;
-        return <a key={id} href={`#source-${id}`} aria-label={`Source ${index + 1}: ${sources[index].title}`}>{index + 1}</a>;
+        return <SourcePopover key={id} source={sources[index]} number={index + 1} />;
       })}
     </span>
   );

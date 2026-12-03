@@ -7,6 +7,8 @@ export type NewsItem = {
   outlet: string;
   kind: string;
   published: string;
+  /** Open-question ids in the dossier this item speaks to (see "questions" in config.json). */
+  bearsOn?: string[];
 };
 
 export type TopicNews = { reporting: NewsItem[]; official: NewsItem[] };
@@ -29,7 +31,10 @@ export const monitoredOutlets = Object.entries(
   config.feeds.reduce<Record<string, string>>((all, feed) => ({ ...all, [feed.outlet]: feed.kind }), { "Federal Register": "Official record" }),
 ).map(([outlet, kind]) => ({ outlet, kind }));
 
-export const newsJsonUrl = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/news.json`;
+// Where the browser looks for fresh headlines. NEXT_PUBLIC_NEWS_URL points at a
+// copy refreshed on a schedule without rebuilding the site (see
+// .github/workflows/refresh-news.yml); otherwise the copy shipped with the build.
+export const newsJsonUrl = process.env.NEXT_PUBLIC_NEWS_URL || `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/news.json`;
 
 /** Fetches the newest snapshot the host is serving (picks up scheduled rebuilds). */
 export async function fetchSnapshot(signal?: AbortSignal): Promise<NewsSnapshot | null> {

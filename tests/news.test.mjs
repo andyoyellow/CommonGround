@@ -5,7 +5,7 @@ import { compile, matches, parseFeed } from "../scripts/fetch-news.mjs";
 
 const config = JSON.parse(await readFile(new URL("../app/news/config.json", import.meta.url), "utf8"));
 const rules = (slug) => compile(config.topics[slug].match);
-const item = (title, summary = "") => ({ title, summary });
+const item = (title, summary = "", url = "https://example.org/story") => ({ title, summary, url });
 
 test("parses RSS items with CDATA and entities", () => {
   const [entry] = parseFeed(`<rss><channel><item>

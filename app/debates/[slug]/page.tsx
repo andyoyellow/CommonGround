@@ -2,8 +2,11 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CORRECTIONS_EMAIL, SiteFooter, SiteHeader, SourceRefs } from "../../components";
-import { dossiers, getDossier, type EvidenceItem } from "../../data";
-import { DossierNews } from "../../LiveNews";
+import { dossiers, formatDay, getDossier, openQuestion, type EvidenceItem } from "../../data";
+import DriverExplorer from "../../DriverExplorer";
+import FeedbackForm from "../../FeedbackForm";
+import { DossierNews, NewsStrip } from "../../LiveNews";
+import PerspectiveExplorer from "../../PerspectiveExplorer";
 import ShareButton from "../../ShareButton";
 
 export function generateStaticParams() {
@@ -19,8 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title,
     description,
-    openGraph: { title, description, images: [] },
-    twitter: { card: "summary", title, description, images: [] },
+    // The share image comes from ./opengraph-image.tsx, generated per dossier.
+    openGraph: { title, description, type: "article" },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -33,7 +37,7 @@ function EvidenceGroup({ title, note, items, tone, slug }: { title: string; note
       </div>
       <div className="evidence-items">
         {items.map((item) => (
-          <article key={item.title}>
+          <article key={item.title} id={item.id ? `q-${item.id}` : undefined}>
             <h4>{item.title} <SourceRefs ids={item.sources} slug={slug} /></h4>
             <p>{item.text}</p>
           </article>
@@ -60,7 +64,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
           <span className="kicker">{dossier.category}</span>
           <h1>{dossier.question}</h1>
           <p>{dossier.deck}</p>
-          <div className="dossier-meta"><span>{dossier.readTime}</span><span>Reviewed {dossier.lastReviewed}</span><a href="#latest">Latest developments</a><a href="#sources">{dossier.sources.length} sources</a><ShareButton title={dossier.title} /></div>
+          <div className="dossier-meta"><span>{dossier.readTime}</span><span>Reviewed {dossier.lastReviewed}</span><a href="#revisions">What changed</a><a href="#sources">{dossier.sources.length} sources</a><ShareButton title={dossier.title} /></div>
         </div>
       </header>
 
@@ -71,7 +75,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <DossierNews slug={dossier.slug} lastReviewed={dossier.lastReviewed} />
+      <NewsStrip slug={dossier.slug} lastReviewed={dossier.lastReviewed} />
 
       <section className="dossier-section shell" id="record">
         <div className="section-intro">
@@ -93,18 +97,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
             <div><span className="kicker">Where views diverge</span><h2>Each side’s strongest case</h2></div>
             <p>These are argument families, not political identities. A person may agree with parts of more than one.</p>
           </div>
-          <div className="perspective-grid">
-            {dossier.perspectives.map((perspective, index) => (
-              <article className="perspective-card" key={perspective.name}>
-                <div className="perspective-index">Position {String.fromCharCode(65 + index)}</div>
-                <h3>{perspective.name}</h3>
-                <p className="thesis">{perspective.thesis}</p>
-                <ul>{perspective.case.map((point) => <li key={point}>{point}</li>)}</ul>
-                <div className="values"><span>Prioritizes</span>{perspective.values.map((value) => <b key={value}>{value}</b>)}</div>
-                <div className="perspective-sources">Grounded in source{perspective.sources.length === 1 ? "" : "s"} <SourceRefs ids={perspective.sources} slug={dossier.slug} /></div>
-              </article>
-            ))}
-          </div>
+          <PerspectiveExplorer perspectives={dossier.perspectives} refs={dossier.perspectives.map((perspective) => <SourceRefs key={perspective.name} ids={perspective.sources} slug={dossier.slug} />)} />
         </div>
       </section>
 
@@ -114,18 +107,42 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
           <div><span className="kicker">Beneath the talking points</span><h2>Why the disagreement persists</h2></div>
           <p>Facts matter, but many durable debates turn on different values, definitions, forecasts, and levels of institutional trust.</p>
         </div>
-        <div className="driver-grid">
-          {dossier.drivers.map((driver, index) => (
-            <article key={driver.name}><span>0{index + 1}</span><h3>{driver.name}</h3><p>{driver.explanation}</p></article>
-          ))}
-        </div>
+        <DriverExplorer
+          positions={dossier.perspectives.map((perspective) => perspective.name)}
+          drivers={dossier.drivers.map(({ name, explanation, stances, questions }) => ({
+            name, explanation, stances,
+            questions: questions.map((id) => openQuestion(dossier, id)).filter((question) => question !== null),
+          }))}
+        />
       </section>
 
       <section className="resolution-section">
         <div className="shell resolution-grid">
           <div><span className="kicker">What would move the debate?</span><h2>Evidence worth watching</h2><p>Not every disagreement can be measured away. These developments would narrow important factual uncertainties.</p></div>
-          <ol>{dossier.resolutionConditions.map((condition) => <li key={condition}>{condition}</li>)}</ol>
+          <ol>{dossier.resolutionConditions.map((condition, index) => <li key={condition} id={`watch-${index + 1}`}>{condition}</li>)}</ol>
         </div>
+      </section>
+
+      <DossierNews slug={dossier.slug} lastReviewed={dossier.lastReviewed} questions={[...dossier.uncertainties.map((item) => item.id), ...dossier.resolutionConditions.map((_, index) => `watch-${index + 1}`)].map((id) => openQuestion(dossier, id)).filter((question) => question !== null)} />
+
+      <section className="dossier-section shell revisions-section" id="revisions">
+        <div className="section-intro">
+          <span className="section-number">Log</span>
+          <div><span className="kicker">How the record has changed</span><h2>What changed</h2></div>
+          <p>Every change to the reviewed record is dated here. Headlines in Latest developments are not listed until an editor adds them to the record.</p>
+        </div>
+        <ol className="revision-log">
+          {dossier.revisions.map((revision) => (
+            <li key={revision.date + revision.summary}>
+              <time dateTime={revision.date}>{formatDay(revision.date)}</time>
+              <div>
+                {revision.tiers.length > 0 && <div className="revision-tiers">{revision.tiers.map((tier) => <span key={tier}>{tier}</span>)}</div>}
+                <p>{revision.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="revision-follow">Follow changes to every dossier: <Link href="/updates/">all record updates</Link> · <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/updates.xml`}>RSS feed</a></p>
       </section>
 
       <section className="sources-section shell" id="sources">
@@ -139,10 +156,14 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
             </a>
           ))}
         </div>
-        <details className="corrections-note">
-          <summary>Review and corrections policy</summary>
-          <p>This dossier was last reviewed on {dossier.lastReviewed}. The “Latest developments” headlines update automatically and are not reviewed claims. We distinguish documentation, expert synthesis, and open questions; we revise claims when stronger evidence or legal developments change the record. Corrections can be sent to <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a>.</p>
-        </details>
+        <div className="feedback-block" id="feedback">
+          <div>
+            <span className="kicker">Help improve the record</span>
+            <h3>See something missing or wrong?</h3>
+            <p>This dossier was last reviewed on {dossier.lastReviewed}. The “Latest developments” headlines update automatically and are not reviewed claims. We revise claims when stronger evidence or legal developments change the record, and log every change above. You can also write to <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a>.</p>
+          </div>
+          <FeedbackForm dossier={dossier.title} />
+        </div>
       </section>
 
       <nav className="next-debate shell" aria-label="Continue reading">

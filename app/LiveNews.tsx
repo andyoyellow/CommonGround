@@ -32,7 +32,7 @@ function useNow() {
  * Starts from the build-time snapshot, then refreshes while the tab is open:
  * every 10 minutes, and whenever the reader returns to a stale tab.
  */
-function useLiveNews(onRefresh?: () => Promise<void>) {
+export function useLiveNews(onRefresh?: () => Promise<void>) {
   const [snapshot, setSnapshot] = useState<NewsSnapshot>(buildSnapshot);
   const [checking, setChecking] = useState(false);
   const lastCheck = useRef(0);
@@ -63,17 +63,36 @@ function When({ iso, now, dateOnly = false }: { iso: string; now: number | null;
   return <time dateTime={iso}>{now === null || dateOnly ? shortDate(iso) : relativeTime(iso, now)}</time>;
 }
 
-function NewsList({ items, now, dateOnly, empty }: { items: NewsItem[]; now: number | null; dateOnly?: boolean; empty: string }) {
+type QuestionRef = { id: string; label: string; anchor: string };
+
+function NewsList({ items, now, dateOnly, empty, questions = [] }: { items: NewsItem[]; now: number | null; dateOnly?: boolean; empty: string; questions?: QuestionRef[] }) {
   if (items.length === 0) return <p className="news-empty">{empty}</p>;
   return (
     <ol className="news-list">
       {items.map((item) => (
         <li key={item.url}>
-          <div className="news-meta"><span className="news-outlet">{item.outlet}</span><When iso={item.published} now={now} dateOnly={dateOnly} /></div>
+          <div className="news-meta">
+            <span className="news-outlet">{item.outlet}</span>
+            {item.kind && item.kind !== "Official record" && <span className="news-kind">{item.kind}</span>}
+            <When iso={item.published} now={now} dateOnly={dateOnly} />
+          </div>
           <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}<span className="sr-only"> (opens in a new tab)</span></a>
+          <BearsOn ids={item.bearsOn} questions={questions} />
         </li>
       ))}
     </ol>
+  );
+}
+
+/** Links a headline to the open questions in the record that it speaks to. */
+function BearsOn({ ids, questions }: { ids?: string[]; questions: QuestionRef[] }) {
+  const matched = questions.filter((question) => ids?.includes(question.id));
+  if (matched.length === 0) return null;
+  return (
+    <div className="bears-on">
+      <span>Bears on</span>
+      {matched.map((question) => <a key={question.id} href={question.anchor}>{question.label}</a>)}
+    </div>
   );
 }
 
@@ -90,7 +109,31 @@ function UpdatedLine({ snapshot, now, checking, refresh, extra }: { snapshot: Ne
   );
 }
 
-export function DossierNews({ slug, lastReviewed }: { slug: string; lastReviewed: string }) {
+/** Updates since the last review, newest first, and how many bear on open questions. */
+function sinceReview(news: { reporting: NewsItem[]; official: NewsItem[] }, lastReviewed: string) {
+  const reviewed = Date.parse(lastReviewed);
+  const items = [...news.reporting, ...news.official].filter((item) => Date.parse(item.published) > reviewed);
+  return { count: items.length, tagged: items.filter((item) => item.bearsOn?.length).length };
+}
+
+/** A compact line under the common record; the full list sits below the reviewed record. */
+export function NewsStrip({ slug, lastReviewed }: { slug: string; lastReviewed: string }) {
+  const { snapshot } = useLiveNews();
+  const { count, tagged } = sinceReview(topicNews(snapshot, slug), lastReviewed);
+  if (count === 0) return null;
+  const short = lastReviewed.replace(/,? \d{4}$/, "");
+  return (
+    <div className="news-strip shell">
+      <span className="live-dot" aria-hidden="true" />
+      <p>
+        <strong>Since {short}: {count} {count === 1 ? "update" : "updates"}</strong> from monitored newsrooms and official records{tagged > 0 && <>, {tagged} bearing on open questions</>}. Not yet part of the reviewed record.
+      </p>
+      <a href="#latest">See latest developments <span aria-hidden="true">↓</span></a>
+    </div>
+  );
+}
+
+export function DossierNews({ slug, lastReviewed, questions = [] }: { slug: string; lastReviewed: string; questions?: QuestionRef[] }) {
   const now = useNow();
   const [official, setOfficial] = useState<NewsItem[] | null>(null);
   const loadOfficial = useCallback(async () => {
@@ -101,8 +144,7 @@ export function DossierNews({ slug, lastReviewed }: { slug: string; lastReviewed
 
   const news = topicNews(snapshot, slug);
   const officialItems = official ? mergeNews(official, news.official.filter((item) => !item.outlet.startsWith("Federal Register")), 5) : news.official;
-  const reviewed = Date.parse(lastReviewed);
-  const sinceReview = [...news.reporting, ...officialItems].filter((item) => Date.parse(item.published) > reviewed).length;
+  const { count: fresh } = sinceReview({ reporting: news.reporting, official: officialItems }, lastReviewed);
 
   return (
     <section className="news-section" id="latest" aria-labelledby="latest-heading">
@@ -110,16 +152,16 @@ export function DossierNews({ slug, lastReviewed }: { slug: string; lastReviewed
         <div className="section-intro">
           <span className="section-number">Now</span>
           <div><span className="kicker">Since the last review</span><h2 id="latest-heading">Latest developments</h2></div>
-          <p>Headlines matched to this question from public media, nonprofit newsrooms, trade press, and official records. They are not yet part of the reviewed record below.{sinceReview > 0 && <> <strong>{sinceReview} new since {lastReviewed}.</strong></>}</p>
+          <p>Headlines matched to this question from newsrooms across the spectrum, policy research, trade press, and official records. They are not yet part of the reviewed record above; where one speaks to an open question, we say which.{fresh > 0 && <> <strong>{fresh} new since {lastReviewed}.</strong></>}</p>
         </div>
         <div className="news-columns">
           <div>
             <h3 className="news-heading">Reporting</h3>
-            <NewsList items={news.reporting} now={now} empty="No matching reports from our monitored newsrooms in the past few weeks." />
+            <NewsList items={news.reporting} now={now} questions={questions} empty="No matching reports from our monitored newsrooms in the past few weeks." />
           </div>
           <div>
             <h3 className="news-heading">Official actions</h3>
-            <NewsList items={officialItems} now={now} dateOnly empty="No new federal rules, orders, or reports on this question in the past year." />
+            <NewsList items={officialItems} now={now} dateOnly questions={questions} empty="No new federal rules, orders, or reports on this question in the past year." />
           </div>
         </div>
         <UpdatedLine snapshot={snapshot} now={now} checking={checking} refresh={refresh} extra={official ? " · Federal Register checked live" : ""} />
@@ -141,7 +183,7 @@ export function HomeNews({ dossiers }: { dossiers: { slug: string; shortTitle: s
     <section className="home-news shell" id="latest" aria-labelledby="home-news-heading">
       <div className="home-news-head">
         <div><span className="kicker">In the news</span><h2 id="home-news-heading">What’s new on these questions</h2></div>
-        <p>Fresh reporting from trusted newsrooms, filed under the question it bears on. Open a dossier to see the record behind the headline.</p>
+        <p>Fresh reporting from newsrooms across the spectrum, filed under the question it bears on. Open a dossier to see the record behind the headline.</p>
       </div>
       {items.length === 0
         ? <p className="news-empty">No new reporting on these questions yet. Check back soon.</p>
@@ -151,7 +193,11 @@ export function HomeNews({ dossiers }: { dossiers: { slug: string; shortTitle: s
               <li key={item.url}>
                 <Link className="home-news-topic" href={`/debates/${item.dossier.slug}#latest`}>{item.dossier.shortTitle}</Link>
                 <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}<span className="sr-only"> (opens in a new tab)</span></a>
-                <div className="news-meta"><span className="news-outlet">{item.outlet}</span><When iso={item.published} now={now} /></div>
+                <div className="news-meta">
+                  <span className="news-outlet">{item.outlet}</span>
+                  {item.kind && item.kind !== "Official record" && <span className="news-kind">{item.kind}</span>}
+                  <When iso={item.published} now={now} />
+                </div>
               </li>
             ))}
           </ol>

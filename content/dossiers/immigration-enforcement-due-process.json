@@ -1,0 +1,269 @@
+{
+  "slug": "immigration-enforcement-due-process",
+  "number": "01",
+  "category": "Rights & government",
+  "shortTitle": "Immigration enforcement and due process",
+  "title": "Immigration enforcement and due process",
+  "question": "How should the United States enforce immigration law while protecting due process?",
+  "deck": "The argument is often framed as enforcement versus compassion. The harder question is how much process is workable, and constitutionally required, when the government exercises a sweeping civil power.",
+  "commonGround": "The federal government has broad statutory authority to arrest, detain, and remove noncitizens. That authority is not unlimited: constitutional protections and federal law constrain how enforcement may be carried out.",
+  "accent": "rust",
+  "readTime": "8 min read",
+  "lastReviewed": "August 15, 2026",
+  "documented": [
+    {
+      "title": "Interior enforcement is primarily a federal responsibility.",
+      "text": "Immigration and Customs Enforcement is the principal agency responsible for immigration enforcement inside the United States, with authority grounded in the Immigration and Nationality Act.",
+      "sources": [
+        "imm-crs-arrests",
+        "imm-usc-1357"
+      ]
+    },
+    {
+      "title": "Expedited removal can bypass a full immigration-court hearing.",
+      "text": "For certain people found inadmissible, federal law permits an immigration officer to issue a removal order without the ordinary hearing and administrative-review process.",
+      "sources": [
+        "imm-crs-expedited",
+        "imm-usc-1225"
+      ]
+    },
+    {
+      "title": "Enforcement authority has constitutional limits.",
+      "text": "Congressional Research Service analysis identifies Fourth Amendment constraints on immigration arrests and ongoing Fifth Amendment questions involving detention and removal procedures. In 2025 the Supreme Court held that people detained for removal under the Alien Enemies Act must receive notice and a real opportunity to seek habeas review.",
+      "sources": [
+        "imm-crs-arrests",
+        "imm-crs-detention",
+        "imm-scotus-jgg"
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "title": "Both enforcement and procedural accuracy serve legitimate public purposes.",
+      "text": "A functioning immigration system must be able to execute lawful decisions, distinguish between legally different cases, and correct consequential errors.",
+      "sources": [
+        "imm-crs-arrests",
+        "imm-crs-expedited"
+      ]
+    },
+    {
+      "title": "The legal rules differ by posture and circumstance.",
+      "text": "The process available can depend on factors including admission status, time in the country, the statutory basis for detention, and whether a protection claim is raised.",
+      "sources": [
+        "imm-crs-expedited",
+        "imm-crs-detention"
+      ]
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "fast-track-procedure",
+      "title": "How much procedure is enough in fast-track cases?",
+      "text": "Courts continue to weigh what process the Constitution requires for people subject to expanded expedited-removal procedures.",
+      "sources": [
+        "imm-crs-expedited"
+      ]
+    },
+    {
+      "id": "speed-vs-error",
+      "title": "What is the real-world tradeoff between speed and error?",
+      "text": "The public record does not yield one stable, system-wide estimate of how added review would affect processing time, detention, mistaken removals, or absconding.",
+      "sources": [
+        "imm-crs-arrests",
+        "imm-crs-detention",
+        "imm-eoir-stats"
+      ]
+    }
+  ],
+  "perspectives": [
+    {
+      "name": "Make lawful removal credible",
+      "thesis": "A system that cannot promptly carry out final or clearly authorized removal decisions weakens the rule of law and encourages further irregular migration.",
+      "case": [
+        "Congress has already granted significant enforcement authority; the executive should be able to use it consistently.",
+        "Long, duplicative proceedings can impose public costs and make final decisions practically unenforceable.",
+        "Procedural safeguards should target genuine risk of error without turning every case into years of litigation."
+      ],
+      "values": [
+        "Rule of law",
+        "State capacity",
+        "Deterrence"
+      ],
+      "sources": [
+        "imm-crs-arrests",
+        "imm-crs-expedited"
+      ],
+      "worry": "That lawful removal decisions go unenforced, weakening the rule of law and encouraging further irregular migration."
+    },
+    {
+      "name": "Build accuracy into enforcement",
+      "thesis": "When detention or removal can separate families or return someone to danger, meaningful notice, counsel access, and neutral review are essential protections rather than obstacles.",
+      "case": [
+        "Immigration categories are complex, and a rapid encounter may not surface citizenship, lawful status, or a protection claim.",
+        "Government power is more legitimate when people can understand and contest the case against them.",
+        "Efficiency should come from better administration, not from eliminating review where the cost of error is severe."
+      ],
+      "values": [
+        "Due process",
+        "Human dignity",
+        "Error prevention"
+      ],
+      "sources": [
+        "imm-crs-expedited",
+        "imm-crs-detention"
+      ],
+      "worry": "That someone is wrongly detained or removed—separated from family or returned to danger—without a real chance to contest it."
+    },
+    {
+      "name": "Triage by risk and case strength",
+      "thesis": "Enforcement resources and procedural depth should vary with public-safety risk, flight risk, legal complexity, and the consequences of a mistaken decision.",
+      "case": [
+        "Uniformly maximal enforcement and uniformly maximal process both ignore meaningful differences among cases.",
+        "Clear cases can move quickly while complex protection or status claims receive more review.",
+        "Transparent priorities make a resource-constrained system more predictable and accountable."
+      ],
+      "values": [
+        "Proportionality",
+        "Pragmatism",
+        "Accountability"
+      ],
+      "sources": [
+        "imm-crs-arrests",
+        "imm-crs-expedited"
+      ],
+      "worry": "That one-size-fits-all rules spend scarce resources and process in the wrong places, slowing clear cases and shortchanging complex ones."
+    }
+  ],
+  "drivers": [
+    {
+      "name": "Cost of error",
+      "explanation": "People weigh mistaken release, prolonged detention, and wrongful removal differently.",
+      "questions": [
+        "speed-vs-error",
+        "watch-1"
+      ],
+      "stances": [
+        "Mistaken release and unenforceable orders are costly errors too; safeguards should target genuine risk of error.",
+        "Wrongful detention or removal can be severe and hard to reverse, so meaningful review is worth its cost.",
+        "Procedural depth should scale with the consequences of a mistaken decision in each case."
+      ]
+    },
+    {
+      "name": "Meaning of due process",
+      "explanation": "The dispute is partly about which safeguards are constitutionally required versus prudent policy choices.",
+      "questions": [
+        "fast-track-procedure",
+        "watch-2"
+      ],
+      "stances": [
+        "Congress has granted significant enforcement authority; the executive should be able to use it consistently.",
+        "Notice, counsel access, and neutral review are essential protections rather than obstacles.",
+        "Clear cases can move quickly while complex protection or status claims receive more review."
+      ]
+    },
+    {
+      "name": "Institutional trust",
+      "explanation": "Confidence in agencies, courts, and elected officials changes how much discretion people are willing to grant.",
+      "questions": [
+        "speed-vs-error",
+        "watch-1"
+      ],
+      "stances": [
+        "Long, duplicative proceedings can make final decisions practically unenforceable.",
+        "Government power is more legitimate when people can understand and contest the case against them.",
+        "Transparent priorities make a resource-constrained system more predictable and accountable."
+      ]
+    },
+    {
+      "name": "Predicted behavior",
+      "explanation": "Sides make different forecasts about whether speed, detention, or review most affects future migration and compliance.",
+      "questions": [
+        "speed-vs-error",
+        "watch-3"
+      ],
+      "stances": [
+        "A system that cannot promptly carry out removal decisions encourages further irregular migration.",
+        "Efficiency should come from better administration, not from eliminating review.",
+        "Varying enforcement and process by risk and case strength uses limited capacity where it matters most."
+      ]
+    }
+  ],
+  "resolutionConditions": [
+    "Comparable public data on case outcomes, processing time, detention, appearance rates, and identified errors.",
+    "Clearer court rulings on due-process requirements in expanded expedited removal.",
+    "Field-tested procedures that measurably improve speed without increasing consequential mistakes."
+  ],
+  "sources": [
+    {
+      "id": "imm-crs-arrests",
+      "title": "Immigration Arrests in the Interior of the United States: A Primer",
+      "publisher": "Congressional Research Service",
+      "url": "https://www.congress.gov/crs-products/product/pdf/LSB/LSB10362/4",
+      "type": "Government analysis",
+      "published": "June 13, 2025"
+    },
+    {
+      "id": "imm-crs-expedited",
+      "title": "The Department of Homeland Security’s Authority to Expand Expedited Removal",
+      "publisher": "Congressional Research Service",
+      "url": "https://www.congress.gov/crs-products/product/pdf/LSB/LSB10336/7",
+      "type": "Government analysis",
+      "published": "September 18, 2025"
+    },
+    {
+      "id": "imm-usc-1225",
+      "title": "8 U.S.C. § 1225 — Inspection by immigration officers; expedited removal",
+      "publisher": "U.S. Code (via Cornell Legal Information Institute)",
+      "url": "https://www.law.cornell.edu/uscode/text/8/1225",
+      "type": "Primary source",
+      "published": "Current law"
+    },
+    {
+      "id": "imm-usc-1357",
+      "title": "8 U.S.C. § 1357 — Powers of immigration officers and employees",
+      "publisher": "U.S. Code (via Cornell Legal Information Institute)",
+      "url": "https://www.law.cornell.edu/uscode/text/8/1357",
+      "type": "Primary source",
+      "published": "Current law"
+    },
+    {
+      "id": "imm-scotus-jgg",
+      "title": "Trump v. J.G.G., No. 24A931 (per curiam)",
+      "publisher": "Supreme Court of the United States",
+      "url": "https://www.supremecourt.gov/opinions/24pdf/24a931_2c83.pdf",
+      "type": "Primary source",
+      "published": "April 7, 2025"
+    },
+    {
+      "id": "imm-eoir-stats",
+      "title": "Workload and Adjudication Statistics",
+      "publisher": "Executive Office for Immigration Review, U.S. Department of Justice",
+      "url": "https://www.justice.gov/eoir/workload-and-adjudication-statistics",
+      "type": "Primary source",
+      "published": "Updated regularly"
+    },
+    {
+      "id": "imm-crs-detention",
+      "title": "Immigration Detention: A Legal Overview",
+      "publisher": "Congressional Research Service",
+      "url": "https://www.congress.gov/crs_external_products/R/PDF/R45915/R45915.1.pdf",
+      "type": "Government analysis",
+      "published": "Updated 2025"
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-11-04",
+      "tiers": [
+        "Documented",
+        "Still unresolved"
+      ],
+      "summary": "Added primary sources: 8 U.S.C. §§ 1225 and 1357, the Supreme Court’s 2025 per curiam order in Trump v. J.G.G., and EOIR workload statistics. The Documented claim on constitutional limits now notes the J.G.G. holding on notice and habeas review."
+    },
+    {
+      "date": "2026-08-15",
+      "tiers": [],
+      "summary": "First published."
+    }
+  ]
+}
