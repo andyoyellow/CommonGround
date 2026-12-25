@@ -37,7 +37,7 @@ function EvidenceGroup({ title, note, items, tone, slug }: { title: string; note
       </div>
       <div className="evidence-items">
         {items.map((item) => (
-          <article key={item.title} id={item.id ? `q-${item.id}` : undefined}>
+          <article key={item.id} id={`q-${item.id}`}>
             <h4>{item.title} <SourceRefs ids={item.sources} slug={slug} /></h4>
             <p>{item.text}</p>
           </article>

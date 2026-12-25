@@ -9,7 +9,9 @@ const files = (await readdir(dir)).filter((name) => name.endsWith(".json"));
 const dossiers = await Promise.all(files.map(async (name) => ({ name, data: JSON.parse(await readFile(new URL(name, dir), "utf8")) })));
 const config = JSON.parse(await readFile(new URL("../app/news/config.json", import.meta.url), "utf8"));
 
-const SOURCE_TYPES = new Set(["Primary source", "Government analysis", "Expert consensus", "Independent research"]);
+const record = async (name) => JSON.parse(await readFile(new URL(`../content/record/${name}.json`, import.meta.url), "utf8"));
+
+const SOURCE_TYPES = new Set(["Primary source", "Government analysis", "Expert consensus", "Independent research", "News reporting"]);
 const TIERS = new Set(["Documented", "Broadly supported", "Still unresolved"]);
 const questionIds = (d) => new Set([...d.uncertainties.map((u) => u.id), ...d.resolutionConditions.map((_, i) => `watch-${i + 1}`)]);
 
@@ -67,4 +69,39 @@ test("revision logs are dated, newest first, and name real tiers", () => {
 
 test("every dossier has news matching rules", () => {
   for (const { data } of dossiers) assert.ok(config.topics[data.slug], `${data.slug}: add a topic to app/news/config.json`);
+});
+
+test("every claim has a unique permanent id", () => {
+  for (const { data } of dossiers) {
+    const claims = [...data.documented, ...data.consensus, ...data.uncertainties];
+    for (const claim of claims) assert.match(claim.id ?? "", /^[a-z0-9-]+$/, `${data.slug}: "${claim.title}" needs an id`);
+    const ids = claims.map((claim) => claim.id);
+    assert.equal(new Set(ids).size, ids.length, `${data.slug}: duplicate claim ids`);
+    assert.ok(!ids.includes("common-ground"), `${data.slug}: "common-ground" is reserved for the summary`);
+  }
+});
+
+test("the approved source list is valid", async () => {
+  const sources = await record("sources");
+  assert.ok(sources.length >= 1 && sources.length <= 64, "the web tools accept at most 64 domains");
+  assert.equal(new Set(sources.map((s) => s.domain)).size, sources.length);
+  for (const { domain, kind, owner } of sources) {
+    assert.match(domain, /^[a-z0-9-]+(\.[a-z0-9-]+)+$/, `${domain}: plain domain only`);
+    assert.ok(["primary", "research", "newsroom"].includes(kind), `${domain}: unknown kind`);
+    assert.ok(owner?.trim(), `${domain}: needs an owner`);
+  }
+});
+
+test("every current source is on the approved list", async () => {
+  const domains = (await record("sources")).map((s) => s.domain);
+  for (const { data } of dossiers) {
+    for (const { url } of data.sources) {
+      const host = new URL(url).hostname;
+      assert.ok(domains.some((d) => host === d || host.endsWith(`.${d}`)), `${data.slug}: ${host} is not approved`);
+    }
+  }
+});
+
+test("the updater starts in a safe state", async () => {
+  assert.equal((await record("config")).mode, "trial");
 });

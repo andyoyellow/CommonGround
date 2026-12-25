@@ -12,6 +12,7 @@
   "lastReviewed": "August 15, 2026",
   "documented": [
     {
+      "id": "near-universal-use",
       "title": "Teen social-media use is close to universal.",
       "text": "The U.S. Surgeon General reports that up to 95% of people ages 13–17 use a social-media platform, with roughly one-third reporting near-constant use. Pew Research Center’s 2025 survey finds YouTube is used by nearly all teens, and about six in ten or more use TikTok and Instagram.",
       "sources": [
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "id": "benefits-and-harms",
       "title": "Benefits and harms can coexist.",
       "text": "The National Academies found risks including exposure to harmful content, distraction, exploitation, and harassment, alongside benefits such as community, expression, and support—especially for some marginalized young people.",
       "sources": [
@@ -27,6 +29,7 @@
       ]
     },
     {
+      "id": "causal-claim",
       "title": "The strongest causal claim remains unsettled.",
       "text": "The National Academies’ review did not support concluding that social media causes population-level changes in adolescent health, while also finding that some features can harm some young people.",
       "sources": [
@@ -36,6 +39,7 @@
   ],
   "consensus": [
     {
+      "id": "category-too-broad",
       "title": "The category “social media” is too broad for one effect size.",
       "text": "Outcomes differ by platform feature, content, intensity, age, vulnerability, and whether use displaces sleep, exercise, or in-person connection.",
       "sources": [
@@ -45,6 +49,7 @@
       ]
     },
     {
+      "id": "design-reduces-risk",
       "title": "Platforms can reduce foreseeable risks through design and transparency.",
       "text": "Both the Surgeon General and National Academies recommend stronger safety standards, researcher access, privacy protections, and age-appropriate product design.",
       "sources": [

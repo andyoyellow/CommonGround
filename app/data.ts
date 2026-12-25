@@ -5,7 +5,7 @@ import immigration from "../content/dossiers/immigration-enforcement-due-process
 import youthSocialMedia from "../content/dossiers/youth-social-media-restrictions.json";
 import aiEnergy from "../content/dossiers/ai-data-centers-energy-demand.json";
 
-export type SourceType = "Primary source" | "Government analysis" | "Expert consensus" | "Independent research";
+export type SourceType = "Primary source" | "Government analysis" | "Expert consensus" | "Independent research" | "News reporting";
 
 export type Source = {
   id: string;
@@ -17,12 +17,17 @@ export type Source = {
 };
 
 export type EvidenceItem = {
-  /** Stable anchor; required for "Still unresolved" items so headlines and drivers can point at them. */
-  id?: string;
+  /** Permanent: anchors, drivers, news rules and the automatic updater refer to it. */
+  id: string;
   title: string;
   text: string;
   sources: string[];
+  /** Set when evidence casts doubt on the claim but no replacement has passed the checks. */
+  flag?: { since: string; reason: string };
 };
+
+/** A claim as it stood before or after a logged change. */
+export type ClaimText = { title: string; text: string; tier: string | null };
 
 export type Perspective = {
   name: string;
@@ -49,6 +54,16 @@ export type Revision = {
   /** Evidence tiers the change touched. */
   tiers: string[];
   summary: string;
+  /** Present on entries written by the automatic updater. */
+  id?: string;
+  by?: "automatic" | "correction";
+  changes?: {
+    claimId: string;
+    action: string;
+    before: ClaimText | null;
+    after: ClaimText | null;
+    evidence: { sourceId: string; url: string; passage: string }[];
+  }[];
 };
 
 export type Dossier = {
@@ -65,7 +80,7 @@ export type Dossier = {
   lastReviewed: string;
   documented: EvidenceItem[];
   consensus: EvidenceItem[];
-  uncertainties: (EvidenceItem & { id: string })[];
+  uncertainties: EvidenceItem[];
   perspectives: Perspective[];
   drivers: Driver[];
   resolutionConditions: string[];

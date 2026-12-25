@@ -12,6 +12,7 @@
   "lastReviewed": "August 15, 2026",
   "documented": [
     {
+      "id": "federal-responsibility",
       "title": "Interior enforcement is primarily a federal responsibility.",
       "text": "Immigration and Customs Enforcement is the principal agency responsible for immigration enforcement inside the United States, with authority grounded in the Immigration and Nationality Act.",
       "sources": [
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "id": "expedited-removal",
       "title": "Expedited removal can bypass a full immigration-court hearing.",
       "text": "For certain people found inadmissible, federal law permits an immigration officer to issue a removal order without the ordinary hearing and administrative-review process.",
       "sources": [
@@ -28,6 +30,7 @@
       ]
     },
     {
+      "id": "constitutional-limits",
       "title": "Enforcement authority has constitutional limits.",
       "text": "Congressional Research Service analysis identifies Fourth Amendment constraints on immigration arrests and ongoing Fifth Amendment questions involving detention and removal procedures. In 2025 the Supreme Court held that people detained for removal under the Alien Enemies Act must receive notice and a real opportunity to seek habeas review.",
       "sources": [
@@ -39,6 +42,7 @@
   ],
   "consensus": [
     {
+      "id": "shared-purposes",
       "title": "Both enforcement and procedural accuracy serve legitimate public purposes.",
       "text": "A functioning immigration system must be able to execute lawful decisions, distinguish between legally different cases, and correct consequential errors.",
       "sources": [
@@ -47,6 +51,7 @@
       ]
     },
     {
+      "id": "rules-vary",
       "title": "The legal rules differ by posture and circumstance.",
       "text": "The process available can depend on factors including admission status, time in the country, the statutory basis for detention, and whether a protection claim is raised.",
       "sources": [
