@@ -12,7 +12,7 @@
     "prebuild": "node scripts/fetch-news.mjs",
     "build": "next build",
     "preview": "npx --yes serve@14.2.4 out",
-    "test": "npm run build && node --test tests/*.test.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs tests/record/*.test.mjs",
     "lint": "eslint . --ignore-pattern out --ignore-pattern .next",
     "check-links": "node scripts/check-links.mjs"
   },
