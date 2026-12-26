@@ -1,14 +1,15 @@
 // Command line for the record updater, run by .github/workflows/record-updater.yml:
-//   node scripts/record/publish.mjs publish | run | pause | resume | undo <id> | setup | probe
+//   node scripts/record/publish.mjs publish | run | pause | resume | undo <id> | setup | probe | planted
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { undoChange } from "./apply.mjs";
 import { createNotifier, createRepo } from "./github.mjs";
+import { loadPlanted, runPlanted } from "./planted.mjs";
 import { asFile, publishOnce } from "./publisher.mjs";
 import { createService, setup } from "./service.mjs";
 import { pacificDay } from "./state.mjs";
 
-const ACTIONS = ["publish", "run", "pause", "resume", "undo", "setup", "probe"];
+const ACTIONS = ["publish", "run", "pause", "resume", "undo", "setup", "probe", "planted"];
 const STATE_PATH = "content/record/state.json";
 const AUDIENCE = "https://api.anthropic.com";
 
@@ -103,6 +104,11 @@ async function main() {
     const { dossiers } = await repo.read();
     const probe = await service.startProbe(probeUrls(dossiers));
     log({ ...probe, pages: await service.pageShapes(probe.sessionId) });
+  } else if (command.action === "planted") {
+    const cases = await loadPlanted();
+    const result = await runPlanted({ service, sources, dossiers: (await repo.read()).dossiers, cases });
+    log(result);
+    if (!result.passed) throw new Error("A planted proposal was not rejected as expected. Do not go live.");
   } else if (command.action === "publish") {
     log(await publishOnce({ service, repo, now, config, sources, newsQuestions, notify: createNotifier({ repository: process.env.GITHUB_REPOSITORY }) }));
   } else {

@@ -100,7 +100,8 @@ to `main`. It is in trial mode.
 with a change id reverses one change and stops it from coming back, `pause` and
 `resume` control the schedule, `run` starts a check now, `publish` handles
 finished checks now, `setup` creates or updates the agents after a change to
-their prompts or the approved sites, and `probe` tests how pages are read.
+their prompts or the approved sites, `probe` tests how pages are read, and
+`planted` sends six deliberately bad proposals through the checks; all must fail.
 
 **Cost limits** are in `content/record/config.json`, in US cents: each research
 run, each second review, and a monthly total that pauses the schedule. The

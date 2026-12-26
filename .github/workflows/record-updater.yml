@@ -21,7 +21,7 @@ on:
         description: What to do
         type: choice
         default: publish
-        options: [publish, run, pause, resume, undo, setup, probe]
+        options: [publish, run, pause, resume, undo, setup, probe, planted]
       change_id:
         description: The change to reverse (for "undo" only)
         type: string

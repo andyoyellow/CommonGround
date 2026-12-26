@@ -29,6 +29,7 @@ test("only known commands and real change ids are accepted", () => {
   assert.deepEqual(parseCommand(["publish"]), { action: "publish" });
   assert.deepEqual(parseCommand(["publish", ""]), { action: "publish" });
   assert.deepEqual(parseCommand(["undo", ID]), { action: "undo", id: ID });
+  assert.deepEqual(parseCommand(["planted"]), { action: "planted" });
   for (const args of [[], ["deploy"], ["undo"], ["undo", "x; rm -rf /"], ["undo", ID.toUpperCase()], ["undo", `${ID}\n`]]) assert.throws(() => parseCommand(args));
 });
 
