@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { Perspective } from "./data";
 
 const letter = (index: number) => String.fromCharCode(65 + index);
@@ -9,6 +9,18 @@ const letter = (index: number) => String.fromCharCode(65 + index);
 export default function PerspectiveExplorer({ perspectives, refs }: { perspectives: Perspective[]; refs: ReactNode[] }) {
   const [mode, setMode] = useState<"cards" | "compare">("cards");
   const [pair, setPair] = useState<[number, number]>([0, 1]);
+
+  // Links in the disagreement section should also work while comparing a pair.
+  useEffect(() => {
+    if (mode !== "compare") return;
+    const showPosition = () => {
+      if (!location.hash.startsWith("#position-")) return;
+      setMode("cards");
+      requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+    };
+    window.addEventListener("hashchange", showPosition);
+    return () => window.removeEventListener("hashchange", showPosition);
+  }, [mode]);
 
   const choose = (side: 0 | 1, value: number) => setPair((current) => {
     const next: [number, number] = [...current];

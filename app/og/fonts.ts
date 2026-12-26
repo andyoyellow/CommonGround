@@ -1,6 +1,6 @@
 // Fonts for generated share images. Satori (next/og) needs TTF/OTF data, so we
-// fetch the site's serif from Google Fonts at build time—the same source
-// next/font uses. If the network is down, images fall back to the built-in font.
+// fetch the site's serif from Google Fonts at build time—the browser
+// uses locally packaged variable fonts. If the network is down, images fall back to the built-in font.
 
 type Font = { name: string; data: ArrayBuffer; weight: 400 | 600 | 700; style: "normal" };
 
@@ -19,7 +19,7 @@ async function googleFont(family: string, weight: 400 | 600 | 700): Promise<Font
 
 let cached: Promise<Font[]> | null = null;
 export function shareFonts() {
-  cached ??= Promise.all([googleFont("Cormorant Garamond", 600), googleFont("DM Sans", 700)])
+  cached ??= Promise.all([googleFont("Newsreader", 600), googleFont("DM Sans", 700)])
     .then((fonts) => fonts.filter((font): font is Font => font !== null));
   return cached;
 }

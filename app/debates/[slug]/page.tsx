@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CORRECTIONS_EMAIL, SiteFooter, SiteHeader, SourceRefs } from "../../components";
 import { dossiers, formatDay, getDossier, lastChecked, openQuestion, type EvidenceItem } from "../../data";
+import { Cover, Mark } from "../../Art";
 import DriverExplorer from "../../DriverExplorer";
 import FeedbackForm from "../../FeedbackForm";
 import { DossierNews, NewsStrip } from "../../LiveNews";
@@ -10,6 +11,7 @@ import PerspectiveExplorer from "../../PerspectiveExplorer";
 import { checkedDay } from "../../record";
 import { ClaimFlag, RevisionBody } from "../../RecordChanges";
 import { RecordStatus } from "../../RecordStatus";
+import ReadingNav from "../../ReadingNav";
 import ShareButton from "../../ShareButton";
 
 export function generateStaticParams() {
@@ -61,22 +63,22 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
   return (
     <>
     <SiteHeader />
-    <main id="content" className={`dossier-page accent-${dossier.accent}`}>
+    <main id="content" className="dossier-page">
       <nav className="shell dossier-breadcrumb" aria-label="Breadcrumb"><Link href="/#debates">All debates</Link><span aria-hidden="true">/</span><span aria-current="page">{dossier.category}</span></nav>
 
       <header className="dossier-hero shell">
-        <div className="dossier-number">Dossier {dossier.number}</div>
         <div className="dossier-title-block">
-          <span className="kicker">{dossier.category}</span>
+          <span className="eyebrow">Dossier {dossier.number}</span>
           <h1>{dossier.question}</h1>
           <p>{dossier.deck}</p>
-          <div className="dossier-meta"><span>{dossier.readTime}</span><RecordStatus lastChecked={lastChecked} lastChanged={dossier.revisions[0].date} lastReviewed={dossier.lastReviewed} /><a href="#revisions">What changed</a><a href="#sources">{dossier.sources.length} sources</a><ShareButton title={dossier.title} /></div>
         </div>
+        <Cover slug={dossier.slug} />
+        <div className="dossier-meta"><span>{dossier.readTime}</span><RecordStatus lastChecked={lastChecked} lastChanged={dossier.revisions[0].date} lastReviewed={dossier.lastReviewed} /><a href="#revisions">What changed</a><a href="#sources">{dossier.sources.length} sources</a><ShareButton title={dossier.title} /></div>
       </header>
 
       <section className="shared-banner">
         <div className="shell shared-inner">
-          <div><span className="common-symbol" aria-hidden="true">◎</span><span className="kicker">The common record</span></div>
+          <div><Mark /><span className="kicker">The common record</span></div>
           <div className="shared-text">
             <p>{dossier.commonGround}{dossier.commonGroundSources && <SourceRefs ids={dossier.commonGroundSources} slug={dossier.slug} />}</p>
             <ClaimFlag flag={dossier.commonGroundFlag} />
@@ -84,12 +86,14 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
+      <ReadingNav />
+
       <NewsStrip slug={dossier.slug} since={since} />
 
       <section className="dossier-section shell" id="record">
         <div className="section-intro">
           <span className="section-number">01</span>
-          <div><span className="kicker">First, establish the record</span><h2>What we know—and how well we know it</h2></div>
+          <div><span className="kicker">First, establish the record</span><h2>What the evidence shows</h2></div>
           <p>These tiers distinguish direct documentation, broad expert interpretation, and questions the evidence cannot yet settle.</p>
         </div>
         <div className="evidence-stack">
@@ -99,18 +103,18 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <section className="perspective-section">
+      <section className="perspective-section" id="perspectives">
         <div className="shell">
           <div className="section-intro light">
             <span className="section-number">02</span>
             <div><span className="kicker">Where views diverge</span><h2>Each side’s strongest case</h2></div>
-            <p>These are argument families, not political identities. A person may agree with parts of more than one.</p>
+            <p>These positions can overlap. You may recognize parts of your own view in more than one.</p>
           </div>
           <PerspectiveExplorer perspectives={dossier.perspectives} refs={dossier.perspectives.map((perspective) => <SourceRefs key={perspective.name} ids={perspective.sources} slug={dossier.slug} />)} />
         </div>
       </section>
 
-      <section className="dossier-section shell">
+      <section className="dossier-section shell" id="divides">
         <div className="section-intro">
           <span className="section-number">03</span>
           <div><span className="kicker">Beneath the talking points</span><h2>Why the disagreement persists</h2></div>
@@ -138,7 +142,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
         <div className="section-intro">
           <span className="section-number">Log</span>
           <div><span className="kicker">How the record has changed</span><h2>What changed</h2></div>
-          <p>Every change to the reviewed record is dated here. Headlines in Latest developments are not listed until an editor adds them to the record.</p>
+          <p>Each entry explains when and why the record changed. For recent headlines, see <a href="#latest">Latest developments</a>.</p>
         </div>
         <ol className="revision-log">
           {dossier.revisions.map((revision) => (

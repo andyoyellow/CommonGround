@@ -101,3 +101,21 @@ test("keeps the feed ids of entries published before automatic updates", async (
   const escaped = summary.slice(0, 40).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   assert.ok(feed.includes(`<guid isPermaLink="false">${dossier.slug}:${date}:${escaped}</guid>`));
 });
+
+test("ships the front-page artwork and resolves the in-guide navigation", async () => {
+  const home = await page("");
+  for (const name of ["meeting", "courthouse", "connection", "power"]) {
+    const asset = `art/${name}.webp`;
+    assert.ok(home.includes(asset));
+    await access(new URL(asset, outRoot));
+  }
+  for (const slug of ["immigration-enforcement-due-process", "youth-social-media-restrictions", "ai-data-centers-energy-demand"]) {
+    const html = await page(`debates/${slug}/`);
+    const nav = html.match(/<nav class="reading-nav".*?<\/nav>/s)?.[0];
+    assert.ok(nav, slug);
+    for (const section of ["record", "perspectives", "divides", "latest", "revisions", "sources"]) {
+      assert.ok(nav.includes(`href="#${section}"`));
+      assert.ok(html.includes(`id="${section}"`));
+    }
+  }
+});

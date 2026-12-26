@@ -1,3 +1,5 @@
+import recordConfig from "../../content/record/config.json";
+import { Light } from "../Art";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components";
@@ -26,10 +28,13 @@ export default function MethodologyPage() {
     <>
     <SiteHeader />
     <main id="content" className="method-page">
-      <header className="method-hero shell">
-        <span className="eyebrow">Our methodology</span>
-        <h1>Neutrality is a<br />{" "}<em>practice,</em> not a pose.</h1>
-        <p>Common Ground does not manufacture a midpoint between claims. We separate evidence from interpretation, represent competing arguments fairly, and show readers where our confidence ends.</p>
+      <header className="method-hero">
+        <div className="shell">
+          <Light />
+          <span className="eyebrow">Our methodology</span>
+          <h1>Neutrality is a<br /> <em>practice.</em></h1>
+          <p>We separate evidence from interpretation, present each argument fairly, and show where our confidence ends.</p>
+        </div>
       </header>
 
       <section className="method-thesis">
@@ -82,19 +87,21 @@ export default function MethodologyPage() {
           <section id="workflow">
             <span className="section-number">04</span>
             <h2>How a dossier is reviewed</h2>
-            <p className="lead">The current prototype is hand-authored. A future AI-assisted workflow will keep human judgment at every publication boundary.</p>
+            <p className="lead">{recordConfig.mode === "trial"
+              ? "Editors write the dossiers. Automatic fact checks are in trial mode. Their proposed changes stay separate from the public record."
+              : "Editors write the dossiers. An automated system can publish factual updates without individual approval from an editor."}</p>
             <ol className="workflow-list">
-              <li><span>Gather</span><p>An editor chooses a bounded set of credible sources from curated feeds and primary records.</p></li>
-              <li><span>Structure</span><p>AI may extract claims, proposed perspectives, source links, and points of contradiction into a private draft.</p></li>
-              <li><span>Challenge</span><p>An editor checks every evidence-bearing claim, searches for missing context, and steel-mans each perspective.</p></li>
-              <li><span>Publish & revise</span><p>The dossier receives a review date, correction path, and updates when the record materially changes. Every change is dated in the dossier’s “What changed” log and in our <Link href="/updates/">record updates</Link> feed.</p></li>
+              <li><span>Gather</span><p>Editors start with primary records and studies, then look for analysis that puts them in context.</p></li>
+              <li><span>Structure</span><p>Editors link claims to sources, identify open questions, and make the strongest fair case for each position.</p></li>
+              <li><span>Challenge</span><p>For an automated change, one AI agent proposes a revision with supporting passages. Software checks the passages against the sources, and a second agent tries to disprove the revision.</p></li>
+              <li><span>Publish & revise</span><p>Each published revision appears in the dossier’s “What changed” log with a date. Automatic revisions carry a label and show the old text, new text, and evidence. You can follow the <Link href="/updates/">record updates</Link> feed.</p></li>
             </ol>
           </section>
 
           <section id="monitoring">
             <span className="section-number">05</span>
             <h2>How we monitor the news</h2>
-            <p className="lead">Each dossier shows the latest developments, updated automatically from a fixed list of sources. Headlines are context, not verdicts: they enter the reviewed record only after an editor checks them.</p>
+            <p className="lead">We match headlines to each dossier automatically. A headline appearing in “Latest developments” does not change the factual record.</p>
             <ul className="standards-list">
               <li><strong>Selection:</strong> newsrooms with published standards, a corrections process, and named editors; research institutions that publish their methods and authors; and official records published by the government itself.</li>
               <li><strong>Range across the spectrum:</strong> we deliberately monitor outlets read and trusted by different audiences—public media alongside commercial newsrooms such as The Wall Street Journal, The Dispatch, and the Deseret News, and policy research from the American Enterprise Institute, the Cato Institute, and the Bipartisan Policy Center—plus specialist trade and legal press and primary federal sources, so no single outlet or worldview sets the agenda.</li>

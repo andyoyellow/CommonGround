@@ -12,26 +12,20 @@ type DriverView = { name: string; explanation: string; stances: string[]; questi
  */
 export default function DriverExplorer({ drivers, positions }: { drivers: DriverView[]; positions: string[] }) {
   const [active, setActive] = useState<number | null>(null);
-  const driver = active === null ? null : drivers[active];
-
   return (
     <div className="driver-explorer">
-      <div className="driver-grid" role="group" aria-label="Which consideration matters most to you?">
-        {drivers.map((item, index) => (
-          <button type="button" key={item.name} aria-pressed={active === index} onClick={() => setActive(active === index ? null : index)}>
-            <span>0{index + 1}</span>
-            <h3>{item.name}</h3>
-            <p>{item.explanation}</p>
-            <em>{active === index ? "Showing how each position answers this" : "This matters most to me"}</em>
-          </button>
-        ))}
-      </div>
-
-      <div className="driver-answer" aria-live="polite">
-        {driver ? (
-          <>
-            <h3>If <strong>{driver.name.toLowerCase()}</strong> matters most to you</h3>
-            <p className="driver-note">Here is how each position answers it. None is marked as the right answer: that depends on how you weigh it.</p>
+      <p className="driver-note">Choose a consideration to see how each position approaches it.</p>
+      {drivers.map((driver, index) => (
+        <div className="driver" key={driver.name}>
+          <h3>
+            <button type="button" aria-expanded={active === index} aria-controls={`driver-${index}`}
+              onClick={() => setActive(active === index ? null : index)}>
+              <span>0{index + 1}</span>{driver.name}
+              <span aria-hidden="true">{active === index ? "−" : "+"}</span>
+            </button>
+          </h3>
+          <p>{driver.explanation}</p>
+          <div className="driver-answer" hidden={active !== index} id={`driver-${index}`}>
             <ol className="driver-stances">
               {driver.stances.map((stance, index) => (
                 <li key={positions[index]}>
@@ -44,11 +38,9 @@ export default function DriverExplorer({ drivers, positions }: { drivers: Driver
               <span>Open questions that would inform it</span>
               <ul>{driver.questions.map((question) => <li key={question.id}><a href={question.anchor}>{question.label}</a> <small>{question.kind}</small></li>)}</ul>
             </div>
-          </>
-        ) : (
-          <p className="driver-note">Where do you weigh the tradeoff? Pick the consideration that matters most to you to see how each position answers it.</p>
-        )}
-      </div>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

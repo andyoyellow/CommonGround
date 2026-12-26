@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getDossier } from "./data";
+import { Mark } from "./Art";
+import Navigation from "./Navigation";
 import SourcePopover from "./SourcePopover";
 
 import { CORRECTIONS_EMAIL } from "./constants";
@@ -10,16 +12,14 @@ export function SiteHeader() {
   return (
     <>
       <a className="skip-link" href="#content">Skip to content</a>
-      <header className="site-header shell">
-        <Link className="wordmark" href="/" aria-label="Common Ground home">
-          <span className="mark" aria-hidden="true">CG</span>
-          <span>Common Ground</span>
-        </Link>
-        <nav aria-label="Main navigation">
-          <Link href="/#debates">Debates</Link>
-          <Link className="nav-latest" href="/#latest">Latest</Link>
-          <Link href="/methodology" aria-label="Our method"><span className="nav-long">Our method</span><span className="nav-short">Method</span></Link>
-        </nav>
+      <header className="site-header">
+        <div className="shell">
+          <Link className="wordmark" href="/" aria-label="Common Ground home">
+            <Mark />
+            <span>Common Ground</span>
+          </Link>
+          <Navigation />
+        </div>
       </header>
     </>
   );
@@ -31,7 +31,7 @@ export function SiteFooter() {
       <div className="shell footer-grid">
         <div>
           <Link className="wordmark footer-mark" href="/">
-            <span className="mark" aria-hidden="true">CG</span>
+            <Mark />
             <span>Common Ground</span>
           </Link>
           <p>Start with what we share.</p>

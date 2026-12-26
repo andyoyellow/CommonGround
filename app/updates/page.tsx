@@ -1,3 +1,4 @@
+import { Cover } from "../Art";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components";
@@ -22,13 +23,13 @@ export default function UpdatesPage() {
       <main id="content" className="updates-page shell">
         <header className="updates-hero">
           <span className="eyebrow">Record updates</span>
-          <h1>How the record has changed</h1>
-          <p>Each entry is a change an editor made to a dossier’s reviewed record. Automatic headlines are not listed here. Follow along with the <a href={feed}>RSS feed</a>.</p>
+          <h1>How the record <em>has changed</em></h1>
+          <p>This log tracks changes to the facts in each dossier. For recent headlines, see <Link href="/#latest">Latest news</Link>. Follow revisions with the <a href={feed}>RSS feed</a>.</p>
         </header>
         <ol className="revision-log updates-log">
           {entries.map(({ dossier, revision }) => (
             <li key={dossier.slug + (revision.id ?? revision.date + revision.summary)}>
-              <time dateTime={revision.date}>{formatDay(revision.date)}</time>
+              <div className="revision-date"><time dateTime={revision.date}>{formatDay(revision.date)}</time><Cover slug={dossier.slug} /></div>
               <div>
                 <Link className="home-news-topic" href={`/debates/${dossier.slug}#revisions`}>{dossier.shortTitle}</Link>
                 <RevisionBody revision={revision} />
