@@ -1,0 +1,258 @@
+{
+  "slug": "youth-social-media-restrictions",
+  "number": "02",
+  "category": "Youth & society",
+  "shortTitle": "Youth social-media restrictions",
+  "title": "Youth and social-media restrictions",
+  "question": "Should governments restrict young people’s access to social media?",
+  "deck": "Concern about youth well-being is widespread. The evidence supports neither complacency nor a single simple ban—because different designs, uses, and young people can produce very different outcomes.",
+  "commonGround": "Social media is nearly universal among U.S. teenagers. It can expose young people to real harms and provide real connection; the size and direction of effects vary, and population-level causation remains difficult to establish.",
+  "accent": "ochre",
+  "readTime": "7 min read",
+  "lastReviewed": "August 15, 2026",
+  "documented": [
+    {
+      "title": "Teen social-media use is close to universal.",
+      "text": "The U.S. Surgeon General reports that up to 95% of people ages 13–17 use a social-media platform, with roughly one-third reporting near-constant use. Pew Research Center’s 2025 survey finds YouTube is used by nearly all teens, and about six in ten or more use TikTok and Instagram.",
+      "sources": [
+        "social-hhs",
+        "social-pew-2025"
+      ]
+    },
+    {
+      "title": "Benefits and harms can coexist.",
+      "text": "The National Academies found risks including exposure to harmful content, distraction, exploitation, and harassment, alongside benefits such as community, expression, and support—especially for some marginalized young people.",
+      "sources": [
+        "social-nasem"
+      ]
+    },
+    {
+      "title": "The strongest causal claim remains unsettled.",
+      "text": "The National Academies’ review did not support concluding that social media causes population-level changes in adolescent health, while also finding that some features can harm some young people.",
+      "sources": [
+        "social-nasem"
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "title": "The category “social media” is too broad for one effect size.",
+      "text": "Outcomes differ by platform feature, content, intensity, age, vulnerability, and whether use displaces sleep, exercise, or in-person connection.",
+      "sources": [
+        "social-nasem",
+        "social-hhs",
+        "social-apa"
+      ]
+    },
+    {
+      "title": "Platforms can reduce foreseeable risks through design and transparency.",
+      "text": "Both the Surgeon General and National Academies recommend stronger safety standards, researcher access, privacy protections, and age-appropriate product design.",
+      "sources": [
+        "social-hhs",
+        "social-nasem"
+      ]
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "age-limits",
+      "title": "Would age-based access limits improve overall well-being?",
+      "text": "Evidence is not yet sufficient to predict the net effects of broad restrictions, including displacement to less visible services or loss of beneficial communities.",
+      "sources": [
+        "social-nasem"
+      ]
+    },
+    {
+      "id": "age-assurance-privacy",
+      "title": "Can age assurance work without creating new privacy risks?",
+      "text": "Reliable age checks may require collecting identifying information; the practical balance among accuracy, inclusion, and data minimization remains unresolved.",
+      "sources": [
+        "social-ftc",
+        "social-coppa-2025"
+      ]
+    }
+  ],
+  "perspectives": [
+    {
+      "name": "Set a firm access floor",
+      "thesis": "When a product’s safety for children has not been demonstrated, society should delay access or require verified parental consent rather than wait for conclusive proof of harm.",
+      "case": [
+        "Children are developmentally vulnerable, while engagement systems are optimized and tested at enormous scale.",
+        "Families cannot individually evaluate opaque algorithms or negotiate with dominant platforms.",
+        "A clear age rule is easier to understand and enforce than dozens of feature-level restrictions."
+      ],
+      "values": [
+        "Precaution",
+        "Child protection",
+        "Clear rules"
+      ],
+      "sources": [
+        "social-hhs"
+      ],
+      "worry": "That children are exposed to engagement-optimized products before their safety has been shown, while families cannot evaluate them alone."
+    },
+    {
+      "name": "Regulate harmful design, not access",
+      "thesis": "Policy should target manipulative features, unsafe defaults, and data practices because the evidence does not show that all social-media use affects all young people the same way.",
+      "case": [
+        "Feature-specific rules match the evidence better than a broad category ban.",
+        "Design standards can protect young people who are online without forcing them to surrender identity documents.",
+        "Audits and researcher access can make platforms accountable as the evidence improves."
+      ],
+      "values": [
+        "Proportionality",
+        "Privacy",
+        "Evidence-led policy"
+      ],
+      "sources": [
+        "social-nasem",
+        "social-ftc"
+      ],
+      "worry": "That broad bans miss the specific features that cause harm and force young people to hand over identity documents."
+    },
+    {
+      "name": "Preserve family and youth agency",
+      "thesis": "Government should provide tools, literacy, and enforceable safety duties while leaving families and maturing teenagers meaningful control over communication and community.",
+      "case": [
+        "For some young people, online communities provide belonging and access to help that may not exist locally.",
+        "Uniform restrictions overlook differences in maturity, need, and family circumstances.",
+        "Digital literacy and safer defaults can build durable judgment rather than relying entirely on exclusion."
+      ],
+      "values": [
+        "Autonomy",
+        "Connection",
+        "Family authority"
+      ],
+      "sources": [
+        "social-nasem"
+      ],
+      "worry": "That uniform restrictions cut young people off from community and help, and override family judgment."
+    }
+  ],
+  "drivers": [
+    {
+      "name": "Evidence threshold",
+      "explanation": "People disagree on how much causal certainty is needed before acting to protect children.",
+      "questions": [
+        "age-limits",
+        "watch-1"
+      ],
+      "stances": [
+        "When a product’s safety for children has not been demonstrated, act rather than wait for conclusive proof.",
+        "Rules should follow what the evidence shows about specific features, not the whole category.",
+        "Build literacy and safer defaults while the evidence matures, rather than relying on exclusion."
+      ]
+    },
+    {
+      "name": "Baseline comparison",
+      "explanation": "The alternative to social media may be healthier activity, another digital service, or deeper isolation.",
+      "questions": [
+        "age-limits",
+        "watch-2"
+      ],
+      "stances": [
+        "Delaying access spares children engagement systems that are optimized and tested at enormous scale.",
+        "Design standards can protect young people who are online without removing what works for them.",
+        "For some young people, the alternative to online community is losing belonging and help that may not exist locally."
+      ]
+    },
+    {
+      "name": "Rights and agency",
+      "explanation": "The debate assigns different weight to youth expression, parental authority, privacy, and state responsibility.",
+      "questions": [
+        "age-assurance-privacy",
+        "watch-3"
+      ],
+      "stances": [
+        "Families cannot individually evaluate opaque algorithms or negotiate with dominant platforms.",
+        "Protection should not require young people to surrender identity documents.",
+        "Families and maturing teenagers should keep meaningful control over communication and community."
+      ]
+    },
+    {
+      "name": "Policy precision",
+      "explanation": "A simple age rule may be easier to enforce; targeted design rules may better fit the varied evidence.",
+      "questions": [
+        "age-limits",
+        "age-assurance-privacy",
+        "watch-2"
+      ],
+      "stances": [
+        "A clear age rule is easier to understand and enforce than dozens of feature-level restrictions.",
+        "Feature-specific rules match the evidence better than a broad category ban.",
+        "Uniform restrictions overlook differences in maturity, need, and family circumstances."
+      ]
+    }
+  ],
+  "resolutionConditions": [
+    "Independent longitudinal and experimental research with feature-level usage data from platforms.",
+    "Transparent evaluations of age restrictions already adopted in major jurisdictions.",
+    "Privacy-preserving age-assurance methods tested for accuracy, exclusion, and real-world circumvention."
+  ],
+  "sources": [
+    {
+      "id": "social-hhs",
+      "title": "Social Media and Youth Mental Health",
+      "publisher": "U.S. Surgeon General",
+      "url": "https://www.hhs.gov/surgeongeneral/reports-and-publications/youth-mental-health/social-media/index.html",
+      "type": "Government analysis",
+      "published": "Reviewed February 19, 2025"
+    },
+    {
+      "id": "social-nasem",
+      "title": "Social Media and Adolescent Health",
+      "publisher": "National Academies of Sciences, Engineering, and Medicine",
+      "url": "https://www.nationalacademies.org/read/27396",
+      "type": "Expert consensus",
+      "published": "2024"
+    },
+    {
+      "id": "social-pew-2025",
+      "title": "Teens, Social Media and AI Chatbots 2025",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/",
+      "type": "Independent research",
+      "published": "December 9, 2025"
+    },
+    {
+      "id": "social-apa",
+      "title": "Health Advisory on Social Media Use in Adolescence",
+      "publisher": "American Psychological Association",
+      "url": "https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use",
+      "type": "Expert consensus",
+      "published": "May 2023"
+    },
+    {
+      "id": "social-coppa-2025",
+      "title": "Children’s Online Privacy Protection Rule (final rule amendments)",
+      "publisher": "Federal Trade Commission, Federal Register",
+      "url": "https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule",
+      "type": "Primary source",
+      "published": "April 22, 2025"
+    },
+    {
+      "id": "social-ftc",
+      "title": "Protecting Kids from Stealth Advertising in Digital Media",
+      "publisher": "Federal Trade Commission",
+      "url": "https://www.ftc.gov/business-guidance/resources/protecting-kids-stealth-advertising-digital-media",
+      "type": "Government analysis",
+      "published": "2023"
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-11-04",
+      "tiers": [
+        "Documented",
+        "Broadly supported",
+        "Still unresolved"
+      ],
+      "summary": "Added Pew Research Center’s 2025 teen survey to the Documented usage figures, the APA health advisory to the feature-level synthesis, and the FTC’s 2025 COPPA rule amendments to the age-assurance question."
+    },
+    {
+      "date": "2026-08-15",
+      "tiers": [],
+      "summary": "First published."
+    }
+  ]
+}

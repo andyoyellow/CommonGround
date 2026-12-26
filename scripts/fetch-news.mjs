@@ -76,10 +76,47 @@ function hits(rules, text) {
   return direct + combined;
 }
 
+// Drop sponsored/advertorial posts and opinion/editorial pieces so the
+// reporting column stays focused on straight news and analysis.
+const excludedUrl = /\/(spons|sponsored|partner-content|paid-post|brand-studio|opinion|opinions|editorial|editorials|op-ed|commentary|letters)\b/i;
+const excludedTitle = /^(sponsored|opinion|editorial|op-ed|commentary|letter to the editor)\s*[:|—–-]/i;
+
+export function isExcluded(item) {
+  return excludedUrl.test(item.url) || excludedTitle.test(item.title);
+}
+
 // A headline match is enough. A match only in the summary needs two separate
 // signals, so passing mentions don't pull in unrelated stories.
 export function matches(rules, item) {
+  if (isExcluded(item)) return false;
   return hits(rules, item.title) > 0 || hits(rules, item.summary) >= 2;
+}
+
+/**
+ * Everything a topic needs to file a headline: the match rules above, plus
+ * optional gates (`require`: one of these must appear in the title or
+ * summary; `excludeTitle`: off-topic patterns) and the open questions a
+ * headline can be tagged with.
+ */
+export function compileTopic(topic) {
+  return {
+    match: compile(topic.match),
+    require: topic.require ? compile({ any: topic.require.any }) : null,
+    excludeTitle: topic.excludeTitle ? new RegExp(topic.excludeTitle, "i") : null,
+    questions: (topic.questions ?? []).map((question) => ({ id: question.id, rules: compile(question) })),
+  };
+}
+
+export function relevant(topic, item) {
+  if (!matches(topic.match, item)) return false;
+  if (topic.excludeTitle?.test(item.title)) return false;
+  return !topic.require || hits(topic.require, `${item.title} ${item.summary ?? ""}`) > 0;
+}
+
+/** Ids of the dossier's open questions this headline speaks to. */
+export function tagQuestions(topic, item) {
+  const text = `${item.title} ${item.summary ?? ""}`;
+  return topic.questions.filter((question) => hits(question.rules, text) > 0).map((question) => question.id);
 }
 
 const normalize = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -98,7 +135,7 @@ function pick(items, limit, perOutlet = 2) {
     result.push(item);
     if (result.length >= limit) break;
   }
-  return result.map(({ title, url, outlet, kind, published }) => ({ title, url, outlet, kind, published: new Date(published).toISOString() }));
+  return result.map(({ title, url, outlet, kind, published, bearsOn }) => ({ title, url, outlet, kind, published: new Date(published).toISOString(), ...(bearsOn?.length ? { bearsOn } : {}) }));
 }
 
 // ---------- fetching ----------
@@ -120,7 +157,7 @@ export function federalRegisterUrl(params, sinceDays = 365) {
 }
 
 async function main() {
-  const topics = Object.entries(config.topics).map(([slug, topic]) => ({ slug, topic, rules: compile(topic.match) }));
+  const topics = Object.entries(config.topics).map(([slug, topic]) => ({ slug, topic, rules: compileTopic(topic) }));
   const oldestCutoff = now - Math.max(config.maxAgeDays, ...topics.map(({ topic }) => topic.maxAgeDays ?? 0)) * DAY;
 
   const feedResults = await Promise.all(config.feeds.map(async (feed) => {
@@ -137,9 +174,11 @@ async function main() {
       const data = JSON.parse(await get(federalRegisterUrl(topic.federalRegister.params)));
       const title = new RegExp(topic.federalRegister.title, "i");
       const exclude = topic.federalRegister.exclude ? new RegExp(topic.federalRegister.exclude, "i") : null;
+      const rules = compileTopic(topic);
       const items = (data.results ?? []).filter((doc) => title.test(doc.title) && !exclude?.test(doc.title)).map((doc) => ({
         title: doc.title, url: doc.html_url, outlet: `Federal Register · ${doc.type}`, kind: "Official record",
         published: new Date(`${doc.publication_date}T12:00:00Z`).getTime(),
+        bearsOn: tagQuestions(rules, { title: doc.title }),
       }));
       return { slug, items, ok: true };
     } catch (error) {
@@ -164,7 +203,7 @@ async function main() {
   for (const { slug, topic, rules } of topics) {
     const cutoff = now - (topic.maxAgeDays ?? config.maxAgeDays) * DAY;
     const candidates = feedResults.flatMap(({ feed, items }) => (!feed.topics || feed.topics.includes(slug))
-      ? items.filter((item) => item.published >= cutoff && matches(rules, item)).map((item) => ({ ...item, outlet: feed.outlet, kind: feed.kind }))
+      ? items.filter((item) => item.published >= cutoff && relevant(rules, item)).map((item) => ({ ...item, outlet: feed.outlet, kind: feed.kind, bearsOn: tagQuestions(rules, item) }))
       : []);
     const federal = federalResults.find((result) => result.slug === slug)?.items ?? [];
     output.topics[slug] = {

@@ -3,20 +3,25 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Dossier } from "./data";
-import { buildSnapshot, topicNews } from "./news";
+import { useLiveNews } from "./LiveNews";
+import { topicNews, type NewsSnapshot } from "./news";
 
 const ALL = "All topics";
 const WEEK = 7 * 864e5;
+// Topic tabs only help once there are enough dossiers to need filtering.
+const MIN_FOR_TABS = 6;
 
 /** Reports filed in the week before the snapshot was taken (stable between server and browser). */
-function recentCount(slug: string) {
-  const cutoff = Date.parse(buildSnapshot.generatedAt) - WEEK;
-  return topicNews(buildSnapshot, slug).reporting.filter((item) => Date.parse(item.published) >= cutoff).length;
+function recentCount(snapshot: NewsSnapshot, slug: string) {
+  const cutoff = Date.parse(snapshot.generatedAt) - WEEK;
+  return topicNews(snapshot, slug).reporting.filter((item) => Date.parse(item.published) >= cutoff).length;
 }
 
 export default function HomeClient({ dossiers }: { dossiers: Dossier[] }) {
   const [category, setCategory] = useState(ALL);
   const [query, setQuery] = useState("");
+  // The same live snapshot the "In the news" list below uses, so the badges agree with it.
+  const { snapshot } = useLiveNews();
   const categories = useMemo(() => [ALL, ...new Set(dossiers.map((dossier) => dossier.category))], [dossiers]);
 
   const filtered = useMemo(() => {
@@ -34,11 +39,13 @@ export default function HomeClient({ dossiers }: { dossiers: Dossier[] }) {
   return (
     <>
       <div className="explore-tools">
-        <div className="category-tabs" role="group" aria-label="Filter by topic">
-          {categories.map((item) => (
-            <button type="button" key={item} className={category === item ? "active" : ""} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>
-          ))}
-        </div>
+        {dossiers.length >= MIN_FOR_TABS ? (
+          <div className="category-tabs" role="group" aria-label="Filter by topic">
+            {categories.map((item) => (
+              <button type="button" key={item} className={category === item ? "active" : ""} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>
+            ))}
+          </div>
+        ) : <span className="explore-count">{dossiers.length} dossiers</span>}
         <label className="search-field">
           <span className="sr-only">Search the dossiers</span>
           <span aria-hidden="true">⌕</span>
@@ -50,7 +57,7 @@ export default function HomeClient({ dossiers }: { dossiers: Dossier[] }) {
       {filtered.length > 0 && (
         <div className="debate-grid">
           {filtered.map((dossier) => {
-            const fresh = recentCount(dossier.slug);
+            const fresh = recentCount(snapshot, dossier.slug);
             return (
               <article className={`debate-card ${dossier.accent}`} key={dossier.slug}>
                 <div className="card-topline"><span>{dossier.category}</span><span>{dossier.number}</span></div>

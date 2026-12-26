@@ -1,0 +1,258 @@
+{
+  "slug": "ai-data-centers-energy-demand",
+  "number": "03",
+  "category": "Technology & economy",
+  "shortTitle": "AI data centers and energy demand",
+  "title": "AI data centers and the energy system",
+  "question": "How should communities meet AI’s growing electricity demand?",
+  "deck": "AI’s energy footprint is rising quickly but unevenly. The central policy choice is not simply growth or restraint—it is who builds, who pays, which power sources respond, and how fast grids can adapt.",
+  "commonGround": "Data-center electricity use is growing faster than overall electricity demand, with AI a major driver. The global share remains limited, but concentrated projects can create significant local challenges for grids, costs, water, and generation.",
+  "accent": "green",
+  "readTime": "7 min read",
+  "lastReviewed": "August 15, 2026",
+  "documented": [
+    {
+      "title": "Data centers used about 1.5% of global electricity in 2024.",
+      "text": "The International Energy Agency estimates roughly 415 terawatt-hours of data-center electricity consumption in 2024 and projects around 945 TWh by 2030 in its base case.",
+      "sources": [
+        "ai-iea-demand"
+      ]
+    },
+    {
+      "title": "Demand accelerated in 2025.",
+      "text": "The IEA reports that global data-center electricity use grew 17% in 2025, while electricity use at AI-focused facilities rose even faster.",
+      "sources": [
+        "ai-iea-2026"
+      ]
+    },
+    {
+      "title": "New demand will be met by a mix of power sources.",
+      "text": "IEA projections have renewables meeting nearly half of added data-center demand through 2030, with natural gas, coal, and later nuclear power also contributing.",
+      "sources": [
+        "ai-iea-supply"
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "title": "Location matters as much as the global total.",
+      "text": "Large facilities are geographically concentrated, so local grid constraints and generation choices can be substantial even when data centers remain a modest share of global demand. In the U.S., Lawrence Berkeley National Laboratory estimates data centers used 4.4% of electricity in 2023 and could reach 6.7–12% by 2028.",
+      "sources": [
+        "ai-iea-demand",
+        "ai-doe",
+        "ai-lbnl"
+      ]
+    },
+    {
+      "title": "Efficiency alone may not reduce total consumption.",
+      "text": "Power use per AI task is falling rapidly, but expanding adoption and more energy-intensive uses can outweigh those savings in aggregate.",
+      "sources": [
+        "ai-iea-2026"
+      ]
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "demand-projections",
+      "title": "How closely will projections match actual deployment?",
+      "text": "Demand depends on model efficiency, hardware, utilization, investment, grid queues, supply chains, and how quickly AI use expands.",
+      "sources": [
+        "ai-iea-demand",
+        "ai-iea-2026",
+        "ai-lbnl"
+      ]
+    },
+    {
+      "id": "who-pays",
+      "title": "Who will bear grid and generation costs?",
+      "text": "Rate design and utility regulation will determine whether infrastructure costs are absorbed by data-center operators, shared across customers, or offset by wider system benefits.",
+      "sources": [
+        "ai-doe"
+      ]
+    }
+  ],
+  "perspectives": [
+    {
+      "name": "Build power and compute together",
+      "thesis": "AI infrastructure is a strategic economic asset; regions should accelerate generation, transmission, and permitting so electricity constraints do not push investment elsewhere.",
+      "case": [
+        "Compute capacity can support productivity, research, national security, and high-value investment.",
+        "The durable answer to new demand is greater energy abundance rather than rationing promising uses.",
+        "Large, creditworthy customers can help anchor investment in grids and new generation."
+      ],
+      "values": [
+        "Innovation",
+        "Abundance",
+        "Competitiveness"
+      ],
+      "sources": [
+        "ai-iea-demand",
+        "ai-doe",
+        "ai-eo-permitting"
+      ],
+      "worry": "That power shortages and slow permitting push AI investment, and its economic benefits, elsewhere."
+    },
+    {
+      "name": "Make growth pay its full costs",
+      "thesis": "New data centers should proceed only with clear protections against higher household bills, dirtier generation, water stress, and infrastructure costs shifted to the public.",
+      "case": [
+        "A project can impose local costs even when its global footprint appears modest.",
+        "Contracts and rate structures should place new infrastructure risk on the companies creating demand.",
+        "Clean-energy and water commitments should be measurable in the places and hours where consumption occurs."
+      ],
+      "values": [
+        "Accountability",
+        "Affordability",
+        "Environmental stewardship"
+      ],
+      "sources": [
+        "ai-iea-supply",
+        "ai-doe"
+      ],
+      "worry": "That households and the public absorb higher bills, dirtier generation, water stress, and infrastructure costs created by new demand."
+    },
+    {
+      "name": "Use flexibility before adding supply",
+      "thesis": "Efficiency, flexible computing schedules, better siting, and existing grid capacity should be exhausted before committing customers to long-lived generation and transmission.",
+      "case": [
+        "Some computing loads can shift across hours or locations more readily than traditional industrial demand.",
+        "Fast-changing hardware and demand forecasts increase the risk of overbuilding durable infrastructure.",
+        "Transparent grid queues and performance incentives can reward operators that reduce system peaks."
+      ],
+      "values": [
+        "Efficiency",
+        "Optionality",
+        "System reliability"
+      ],
+      "sources": [
+        "ai-iea-2026",
+        "ai-doe"
+      ],
+      "worry": "That customers are locked into long-lived infrastructure built for forecasts that may not materialize."
+    }
+  ],
+  "drivers": [
+    {
+      "name": "Forecasts",
+      "explanation": "Small differences in adoption and efficiency assumptions produce very different infrastructure needs.",
+      "questions": [
+        "demand-projections",
+        "watch-1"
+      ],
+      "stances": [
+        "The durable answer to new demand is greater energy abundance rather than rationing promising uses.",
+        "Whatever the forecast, the companies creating demand should carry its infrastructure risk.",
+        "Fast-changing hardware and demand forecasts increase the risk of overbuilding durable infrastructure."
+      ]
+    },
+    {
+      "name": "Who pays",
+      "explanation": "The same project looks different depending on whether costs and risks fall on operators, utilities, or ratepayers.",
+      "questions": [
+        "who-pays",
+        "watch-2"
+      ],
+      "stances": [
+        "Large, creditworthy customers can help anchor investment in grids and new generation.",
+        "Contracts and rate structures should place new infrastructure risk on the companies creating demand.",
+        "Transparent grid queues and performance incentives can reward operators that reduce system peaks."
+      ]
+    },
+    {
+      "name": "Time horizon",
+      "explanation": "Near-term grid constraints and long-term economic benefits are weighed differently.",
+      "questions": [
+        "demand-projections",
+        "watch-3"
+      ],
+      "stances": [
+        "Compute capacity can support productivity, research, and national security over the long run.",
+        "Projects should proceed only once protections for bills, emissions, and water are in place.",
+        "Exhaust efficiency and existing capacity before committing customers to long-lived assets."
+      ]
+    },
+    {
+      "name": "System boundary",
+      "explanation": "Global electricity shares can look modest while local grid, water, and emissions effects are concentrated.",
+      "questions": [
+        "who-pays",
+        "watch-1"
+      ],
+      "stances": [
+        "Regions that cannot supply power risk losing strategic investment to other places.",
+        "A project can impose local costs even when its global footprint appears modest.",
+        "Some computing loads can shift across hours or locations to ease local grid peaks."
+      ]
+    }
+  ],
+  "resolutionConditions": [
+    "Facility-level reporting of electricity, water, emissions, flexibility, and forecast-versus-actual demand.",
+    "Transparent utility rate cases showing who pays for dedicated and shared infrastructure.",
+    "Real-world demonstrations of flexible AI workloads and clean, reliable 24/7 power procurement."
+  ],
+  "sources": [
+    {
+      "id": "ai-iea-demand",
+      "title": "Energy demand from AI",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai",
+      "type": "Independent research",
+      "published": "April 10, 2025"
+    },
+    {
+      "id": "ai-iea-supply",
+      "title": "Energy supply for AI",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/reports/energy-and-ai/energy-supply-for-ai",
+      "type": "Independent research",
+      "published": "April 10, 2025"
+    },
+    {
+      "id": "ai-iea-2026",
+      "title": "Data centre electricity use surged in 2025",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions",
+      "type": "Independent research",
+      "published": "April 16, 2026"
+    },
+    {
+      "id": "ai-lbnl",
+      "title": "2024 United States Data Center Energy Usage Report",
+      "publisher": "Lawrence Berkeley National Laboratory",
+      "url": "https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report_1.pdf",
+      "type": "Government analysis",
+      "published": "December 2024"
+    },
+    {
+      "id": "ai-eo-permitting",
+      "title": "Executive Order: Accelerating Federal Permitting of Data Center Infrastructure",
+      "publisher": "Executive Office of the President, Federal Register",
+      "url": "https://www.federalregister.gov/documents/2025/07/28/2025-14212/accelerating-federal-permitting-of-data-center-infrastructure",
+      "type": "Primary source",
+      "published": "July 28, 2025"
+    },
+    {
+      "id": "ai-doe",
+      "title": "DOE Releases New Report Evaluating Increase in Electricity Demand from Data Centers",
+      "publisher": "U.S. Department of Energy",
+      "url": "https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers",
+      "type": "Government analysis",
+      "published": "December 20, 2024"
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-11-04",
+      "tiers": [
+        "Broadly supported",
+        "Still unresolved"
+      ],
+      "summary": "Added Lawrence Berkeley National Laboratory’s 2024 U.S. data-center report, including its estimate of a 4.4% U.S. electricity share in 2023 and 6.7–12% by 2028, and the July 2025 executive order on data-center permitting."
+    },
+    {
+      "date": "2026-08-15",
+      "tiers": [],
+      "summary": "First published."
+    }
+  ]
+}

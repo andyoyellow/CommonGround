@@ -78,6 +78,56 @@
       "url": "https://rss.politico.com/politics-news.xml"
     },
     {
+      "outlet": "The Wall Street Journal",
+      "kind": "Newsroom",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSUSnews"
+    },
+    {
+      "outlet": "The Wall Street Journal",
+      "kind": "Newsroom",
+      "url": "https://feeds.content.dowjones.io/public/rss/socialpoliticsfeed"
+    },
+    {
+      "outlet": "The Wall Street Journal",
+      "kind": "Newsroom",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWSJD"
+    },
+    {
+      "outlet": "The Dispatch",
+      "kind": "Newsroom",
+      "url": "https://thedispatch.com/feed/"
+    },
+    {
+      "outlet": "Washington Examiner",
+      "kind": "Newsroom",
+      "url": "https://www.washingtonexaminer.com/feed/"
+    },
+    {
+      "outlet": "Deseret News",
+      "kind": "Newsroom",
+      "url": "https://www.deseret.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "outlet": "Reason",
+      "kind": "Magazine",
+      "url": "https://reason.com/latest/feed/"
+    },
+    {
+      "outlet": "American Enterprise Institute",
+      "kind": "Policy research",
+      "url": "https://www.aei.org/feed/"
+    },
+    {
+      "outlet": "Cato Institute",
+      "kind": "Policy research",
+      "url": "https://www.cato.org/rss/blog"
+    },
+    {
+      "outlet": "Bipartisan Policy Center",
+      "kind": "Policy research",
+      "url": "https://bipartisanpolicy.org/feed/"
+    },
+    {
       "outlet": "ProPublica",
       "kind": "Nonprofit newsroom",
       "url": "https://www.propublica.org/feeds/propublica/main"
@@ -252,6 +302,92 @@
           ]
         ],
         "title": "immigra|asylum|refugee|expedited removal|removal proceeding|deport|noncitizen|\\baliens?\\b|employment authorization|\\bparole\\b|detention|\\bvisas?\\b|naturaliz|temporary protected|border"
+      },
+      "questions": [
+        {
+          "id": "fast-track-procedure",
+          "any": [
+            "expedited removal",
+            "due process",
+            "habeas",
+            "immigration (court|judge)",
+            "fast[- ]track",
+            "without (a )?hearing"
+          ]
+        },
+        {
+          "id": "speed-vs-error",
+          "any": [
+            "wrongful(ly)?",
+            "mistaken(ly)?",
+            "in error",
+            "citizens? (were |was |are )?(detained|deported|arrested)",
+            "detain(ed|s)? (a |an )?u\\.?s\\.? citizen",
+            "backlog",
+            "mandatory detention"
+          ]
+        },
+        {
+          "id": "watch-1",
+          "any": [
+            "data (show|shows|reveal)",
+            "statistics",
+            "\\bGAO\\b",
+            "inspector general",
+            "audit",
+            "report finds",
+            "watchdog"
+          ]
+        },
+        {
+          "id": "watch-2",
+          "any": [
+            "(court|judge|justices|ruling|ruled).{0,80}expedited removal",
+            "expedited removal.{0,80}(court|judge|justices|ruling|ruled|lawsuit)"
+          ]
+        }
+      ],
+      "require": {
+        "note": "U.S. context: this dossier is about enforcement inside the United States.",
+        "any": [
+          "\\b(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming)\\b",
+          "\\bU\\.?S\\.?\\b",
+          "united states",
+          "america",
+          "federal",
+          "congress",
+          "senate",
+          "\\bhouse\\b",
+          "white house",
+          "trump",
+          "governor",
+          "legislat",
+          "county",
+          "city council",
+          "midterm",
+          "voters?\\b",
+          "ratepayer",
+          "utility commission",
+          "public service commission",
+          "\\bpuc\\b",
+          "ferc",
+          "\\bpjm\\b",
+          "ercot",
+          "\\bmiso\\b",
+          "\\bdoe\\b",
+          "\\beia\\b",
+          "nerc",
+          "\\bICE\\b",
+          "\\bCBP\\b",
+          "\\bDHS\\b",
+          "\\bUSCIS\\b",
+          "\\bTPS\\b",
+          "\\bDACA\\b",
+          "homeland security",
+          "border patrol",
+          "administration",
+          "supreme court"
+        ]
       }
     },
     "youth-social-media-restrictions": {
@@ -322,7 +458,58 @@
         ],
         "title": "COPPA|age verification|online safety|children's online|social media|(child|children|kids|minors|teens|youth)[^.]*(online|privacy|internet|digital|social|app|device|phone|screen)"
       },
-      "maxAgeDays": 60
+      "maxAgeDays": 60,
+      "questions": [
+        {
+          "id": "age-limits",
+          "any": [
+            "cell ?phone bans?",
+            "phone bans?",
+            "phone[- ]free",
+            "bell[- ]to[- ]bell",
+            "under[- ]1[3-8]",
+            "(ban|bans|banning|limit|limits|restrict\\w*) (on )?(social media|smartphones?|phones?).{0,40}(teens?|minors|children|kids|students)",
+            "(teens?|minors|children|kids).{0,40}(ban|bans|banned) from social media"
+          ]
+        },
+        {
+          "id": "age-assurance-privacy",
+          "any": [
+            "age[- ]verification",
+            "age assurance",
+            "age checks?",
+            "verify (their |users'? )?ages?",
+            "\\bCOPPA\\b",
+            "children'?s privacy"
+          ]
+        },
+        {
+          "id": "watch-1",
+          "any": [
+            "\\bstud(y|ies)\\b",
+            "researchers?",
+            "longitudinal",
+            "randomi[sz]ed",
+            "survey finds"
+          ]
+        },
+        {
+          "id": "watch-2",
+          "any": [
+            "australia.{0,80}(ban|under[- ]16|social media)",
+            "under[- ]16 ban"
+          ]
+        },
+        {
+          "id": "watch-3",
+          "any": [
+            "privacy[- ]preserving",
+            "age estimation",
+            "facial (age|analysis)",
+            "digital id"
+          ]
+        }
+      ]
     },
     "ai-data-centers-energy-demand": {
       "match": {
@@ -377,7 +564,97 @@
         ],
         "title": "data cent(er|re)s?|large[- ]loads?|hyperscal|(artificial intelligence|\\bAI\\b) (infrastructure|data cent|energy|power)",
         "exclude": "self-regulatory organizations|information collection|flight data center|emergency medical services"
-      }
+      },
+      "require": {
+        "note": "U.S. and policy context: the dossier asks how American communities meet the demand.",
+        "any": [
+          "\\b(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming)\\b",
+          "\\bU\\.?S\\.?\\b",
+          "united states",
+          "america",
+          "federal",
+          "congress",
+          "senate",
+          "\\bhouse\\b",
+          "white house",
+          "trump",
+          "governor",
+          "legislat",
+          "county",
+          "city council",
+          "midterm",
+          "voters?\\b",
+          "ratepayer",
+          "utility commission",
+          "public service commission",
+          "\\bpuc\\b",
+          "ferc",
+          "\\bpjm\\b",
+          "ercot",
+          "\\bmiso\\b",
+          "\\bdoe\\b",
+          "\\beia\\b",
+          "nerc"
+        ]
+      },
+      "excludeTitle": "\\bin space\\b|satellites?|orbit(al)?\\b|tops? out|breaks? ground|groundbreaking|credit ratings?|downgrade|acquires|acquisition|funding round|raises \\$|\\bIPO\\b|earnings|stock|shares (rise|fall|jump|drop)|\\bsolutions?\\b|unveils?",
+      "questions": [
+        {
+          "id": "demand-projections",
+          "any": [
+            "forecast",
+            "projection",
+            "projected",
+            "demand (growth|surge|could|will|to)",
+            "obsolete",
+            "bubble",
+            "overbuil"
+          ]
+        },
+        {
+          "id": "who-pays",
+          "any": [
+            "ratepayers?",
+            "electric(ity)? (bills?|rates?|prices?)",
+            "(power|utility|energy) bills?",
+            "rate case",
+            "tax breaks?",
+            "incentives?",
+            "subsid",
+            "who pays",
+            "large[- ]load tariff",
+            "cost[- ]shift"
+          ]
+        },
+        {
+          "id": "watch-1",
+          "any": [
+            "water use",
+            "emissions",
+            "disclos",
+            "reporting requirement"
+          ]
+        },
+        {
+          "id": "watch-2",
+          "any": [
+            "rate case",
+            "(public utilit(y|ies)|public service) commission",
+            "\\bPUC\\b",
+            "tariff"
+          ]
+        },
+        {
+          "id": "watch-3",
+          "any": [
+            "flexib",
+            "demand response",
+            "curtail",
+            "24/7",
+            "clean (power|energy) (deal|contract|purchase|procurement)"
+          ]
+        }
+      ]
     }
   }
 }

@@ -33,7 +33,7 @@ test("renders dossier-specific content and metadata", async () => {
     assert.match(html, /id="latest"/);
     assert.match(html, /Latest developments/);
     assert.match(html, /Official actions/);
-    assert.doesNotMatch(html, /og\.png/);
+    assert.match(html, /opengraph-image/);
   }
 });
 

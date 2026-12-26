@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: { title: "Our methodology — Common Ground", description: "How we build a common record without pretending every question has a settled answer." },
 };
 
-const kindOrder = ["Public media", "Independent newsroom", "Newsroom", "Nonprofit newsroom", "Legal reporting", "Trade press", "Academic analysis", "Nonpartisan research", "Official record"];
+const kindOrder = ["Public media", "Newsroom", "Independent newsroom", "Nonprofit newsroom", "Magazine", "Legal reporting", "Trade press", "Academic analysis", "Nonpartisan research", "Policy research", "Official record"];
 const outletGroups = kindOrder
   .map((kind) => ({ kind, outlets: monitoredOutlets.filter((item) => item.kind === kind).map((item) => item.outlet) }))
   .filter((group) => group.outlets.length > 0);
@@ -87,7 +87,7 @@ export default function MethodologyPage() {
               <li><span>Gather</span><p>An editor chooses a bounded set of credible sources from curated feeds and primary records.</p></li>
               <li><span>Structure</span><p>AI may extract claims, proposed perspectives, source links, and points of contradiction into a private draft.</p></li>
               <li><span>Challenge</span><p>An editor checks every evidence-bearing claim, searches for missing context, and steel-mans each perspective.</p></li>
-              <li><span>Publish & revise</span><p>The dossier receives a review date, correction path, and updates when the record materially changes.</p></li>
+              <li><span>Publish & revise</span><p>The dossier receives a review date, correction path, and updates when the record materially changes. Every change is dated in the dossier’s “What changed” log and in our <Link href="/updates/">record updates</Link> feed.</p></li>
             </ol>
           </section>
 
@@ -96,10 +96,14 @@ export default function MethodologyPage() {
             <h2>How we monitor the news</h2>
             <p className="lead">Each dossier shows the latest developments, updated automatically from a fixed list of sources. Headlines are context, not verdicts: they enter the reviewed record only after an editor checks them.</p>
             <ul className="standards-list">
-              <li><strong>Selection:</strong> newsrooms with published standards, a corrections process, and named editors; nonpartisan research groups; and official records published by the government itself.</li>
-              <li><strong>Range:</strong> public media, independent and nonprofit newsrooms, specialist trade and legal press, and primary federal sources, so no single outlet sets the agenda.</li>
+              <li><strong>Selection:</strong> newsrooms with published standards, a corrections process, and named editors; research institutions that publish their methods and authors; and official records published by the government itself.</li>
+              <li><strong>Range across the spectrum:</strong> we deliberately monitor outlets read and trusted by different audiences—public media alongside commercial newsrooms such as The Wall Street Journal, The Dispatch, and the Deseret News, and policy research from the American Enterprise Institute, the Cato Institute, and the Bipartisan Policy Center—plus specialist trade and legal press and primary federal sources, so no single outlet or worldview sets the agenda.</li>
+              <li><strong>Not included:</strong> opinion and editorial sections, sponsored content, outlets without a public corrections process, and campaign or party sources. A newsroom is removed if it repeatedly publishes uncorrected factual errors.</li>
+              <li><strong>Relevance:</strong> beyond keywords, each dossier has gates that keep its scope—for example, the AI-and-energy dossier only files stories with U.S. or policy context, and drops product launches and deal announcements.</li>
+              <li><strong>Linked to open questions:</strong> when a headline speaks to one of a dossier’s open questions or “evidence worth watching”, we say which, using published rules. That is a pointer, not a judgment that the story settles anything.</li>
               <li><strong>Matching:</strong> headlines are filed under a dossier by transparent keyword rules. No single newsroom may fill more than two of a dossier’s reporting slots.</li>
               <li><strong>Freshness:</strong> headlines refresh on a schedule and while a page is open. Federal Register rules and orders are checked live.</li>
+              <li><strong>Suggest a source:</strong> the full list and matching rules are public in our repository. If you think a credible outlet is missing, use the feedback form on any dossier.</li>
             </ul>
             <div className="outlet-groups">
               {outletGroups.map((group) => (
