@@ -62,7 +62,9 @@ export type Revision = {
     action: string;
     before: ClaimText | null;
     after: ClaimText | null;
-    evidence: { sourceId: string; url: string; passage: string }[];
+    evidence: { sourceId: string; publisher: string; url: string; passage: string }[];
+    /** What scripts/record/apply.mjs needs to restore the earlier claim. */
+    undo?: { index: number | null; claimSources: string[] | null; sources: Source[] };
   }[];
 };
 
@@ -75,6 +77,9 @@ export type Dossier = {
   question: string;
   deck: string;
   commonGround: string;
+  /** Set by the automatic updater when it revises or doubts the common record. */
+  commonGroundSources?: string[];
+  commonGroundFlag?: { since: string; reason: string };
   accent: "rust" | "ochre" | "green";
   readTime: string;
   lastReviewed: string;

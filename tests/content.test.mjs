@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
+import { assertCitations, assertClaimIds, assertRevisions } from "./helpers/dossier-checks.mjs";
 
 // Validates content/dossiers/*.json: every citation resolves, every open
 // question id resolves, and the interactive sections have what they need.
@@ -11,8 +12,6 @@ const config = JSON.parse(await readFile(new URL("../app/news/config.json", impo
 
 const record = async (name) => JSON.parse(await readFile(new URL(`../content/record/${name}.json`, import.meta.url), "utf8"));
 
-const SOURCE_TYPES = new Set(["Primary source", "Government analysis", "Expert consensus", "Independent research", "News reporting"]);
-const TIERS = new Set(["Documented", "Broadly supported", "Still unresolved"]);
 const questionIds = (d) => new Set([...d.uncertainties.map((u) => u.id), ...d.resolutionConditions.map((_, i) => `watch-${i + 1}`)]);
 
 test("each dossier file is named after its slug, and numbers are unique", () => {
@@ -23,17 +22,7 @@ test("each dossier file is named after its slug, and numbers are unique", () => 
 });
 
 test("every cited source id exists, and every source is cited", () => {
-  for (const { data } of dossiers) {
-    const ids = new Set(data.sources.map((s) => s.id));
-    assert.equal(ids.size, data.sources.length, `${data.slug}: duplicate source ids`);
-    const cited = [...data.documented, ...data.consensus, ...data.uncertainties, ...data.perspectives].flatMap((item) => item.sources);
-    for (const id of cited) assert.ok(ids.has(id), `${data.slug}: cites unknown source "${id}"`);
-    for (const id of ids) assert.ok(cited.includes(id), `${data.slug}: source "${id}" is never cited`);
-    for (const source of data.sources) {
-      assert.ok(SOURCE_TYPES.has(source.type), `${data.slug}/${source.id}: unknown type "${source.type}"`);
-      assert.match(source.url, /^https:\/\//, `${data.slug}/${source.id}: url must be https`);
-    }
-  }
+  for (const { data } of dossiers) assertCitations(data);
 });
 
 test("open questions have unique ids that drivers and news rules resolve", () => {
@@ -58,11 +47,7 @@ test("every position states a worry, and every driver has one stance per positio
 
 test("revision logs are dated, newest first, and name real tiers", () => {
   for (const { data } of dossiers) {
-    assert.ok(data.revisions.length > 0, `${data.slug}: needs a revision log`);
-    const dates = data.revisions.map((r) => r.date);
-    for (const date of dates) assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
-    assert.deepEqual(dates, [...dates].sort().reverse(), `${data.slug}: revisions must be newest first`);
-    for (const r of data.revisions) for (const tier of r.tiers) assert.ok(TIERS.has(tier), `${data.slug}: unknown tier "${tier}"`);
+    assertRevisions(data);
     assert.ok(!Number.isNaN(Date.parse(data.lastReviewed)), `${data.slug}: lastReviewed must be a date`);
   }
 });
@@ -72,13 +57,7 @@ test("every dossier has news matching rules", () => {
 });
 
 test("every claim has a unique permanent id", () => {
-  for (const { data } of dossiers) {
-    const claims = [...data.documented, ...data.consensus, ...data.uncertainties];
-    for (const claim of claims) assert.match(claim.id ?? "", /^[a-z0-9-]+$/, `${data.slug}: "${claim.title}" needs an id`);
-    const ids = claims.map((claim) => claim.id);
-    assert.equal(new Set(ids).size, ids.length, `${data.slug}: duplicate claim ids`);
-    assert.ok(!ids.includes("common-ground"), `${data.slug}: "common-ground" is reserved for the summary`);
-  }
+  for (const { data } of dossiers) assertClaimIds(data);
 });
 
 test("the approved source list is valid", async () => {
