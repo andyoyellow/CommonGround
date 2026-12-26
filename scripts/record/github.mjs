@@ -48,7 +48,7 @@ export function createRepo({ root, branch, siteUrl, env = process.env, checks = 
       return { dossiers, state, head };
     },
 
-    /** Runs the site's own checks on the written files, with no credentials in reach. */
+    /** Runs the site's own checks on the written files, with no credentials in the environment. */
     async verify() {
       const safeEnv = Object.fromEntries(Object.entries(env).filter(([key]) => !SECRET.test(key)));
       for (const [command, args] of checks) {

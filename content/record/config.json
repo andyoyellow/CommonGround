@@ -1,15 +1,11 @@
 {
   "mode": "trial",
+  "startAfter": null,
+  "siteUrl": "https://common-ground-five-wheat.vercel.app",
   "limits": {
     "changesPerRun": 3,
     "researchCents": 150,
     "challengeCents": 50,
     "monthlyPauseCents": 7500
-  },
-  "service": {
-    "environmentId": null,
-    "researcherId": null,
-    "challengerId": null,
-    "deploymentId": null
   }
 }
