@@ -2,11 +2,14 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CORRECTIONS_EMAIL, SiteFooter, SiteHeader, SourceRefs } from "../../components";
-import { dossiers, formatDay, getDossier, openQuestion, type EvidenceItem } from "../../data";
+import { dossiers, formatDay, getDossier, lastChecked, openQuestion, type EvidenceItem } from "../../data";
 import DriverExplorer from "../../DriverExplorer";
 import FeedbackForm from "../../FeedbackForm";
 import { DossierNews, NewsStrip } from "../../LiveNews";
 import PerspectiveExplorer from "../../PerspectiveExplorer";
+import { checkedDay } from "../../record";
+import { ClaimFlag, RevisionBody } from "../../RecordChanges";
+import { RecordStatus } from "../../RecordStatus";
 import ShareButton from "../../ShareButton";
 
 export function generateStaticParams() {
@@ -40,6 +43,7 @@ function EvidenceGroup({ title, note, items, tone, slug }: { title: string; note
           <article key={item.id} id={`q-${item.id}`}>
             <h4>{item.title} <SourceRefs ids={item.sources} slug={slug} /></h4>
             <p>{item.text}</p>
+            <ClaimFlag flag={item.flag} />
           </article>
         ))}
       </div>
@@ -51,6 +55,8 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const dossier = getDossier(slug);
   if (!dossier) notFound();
+  // Headlines count as new from the last automatic check, or the last review before those began.
+  const since = lastChecked ? checkedDay(lastChecked) : dossier.lastReviewed;
 
   return (
     <>
@@ -64,18 +70,21 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
           <span className="kicker">{dossier.category}</span>
           <h1>{dossier.question}</h1>
           <p>{dossier.deck}</p>
-          <div className="dossier-meta"><span>{dossier.readTime}</span><span>Reviewed {dossier.lastReviewed}</span><a href="#revisions">What changed</a><a href="#sources">{dossier.sources.length} sources</a><ShareButton title={dossier.title} /></div>
+          <div className="dossier-meta"><span>{dossier.readTime}</span><RecordStatus lastChecked={lastChecked} lastChanged={dossier.revisions[0].date} lastReviewed={dossier.lastReviewed} /><a href="#revisions">What changed</a><a href="#sources">{dossier.sources.length} sources</a><ShareButton title={dossier.title} /></div>
         </div>
       </header>
 
       <section className="shared-banner">
         <div className="shell shared-inner">
           <div><span className="common-symbol" aria-hidden="true">◎</span><span className="kicker">The common record</span></div>
-          <p>{dossier.commonGround}</p>
+          <div className="shared-text">
+            <p>{dossier.commonGround}{dossier.commonGroundSources && <SourceRefs ids={dossier.commonGroundSources} slug={dossier.slug} />}</p>
+            <ClaimFlag flag={dossier.commonGroundFlag} />
+          </div>
         </div>
       </section>
 
-      <NewsStrip slug={dossier.slug} lastReviewed={dossier.lastReviewed} />
+      <NewsStrip slug={dossier.slug} since={since} />
 
       <section className="dossier-section shell" id="record">
         <div className="section-intro">
@@ -123,7 +132,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <DossierNews slug={dossier.slug} lastReviewed={dossier.lastReviewed} questions={[...dossier.uncertainties.map((item) => item.id), ...dossier.resolutionConditions.map((_, index) => `watch-${index + 1}`)].map((id) => openQuestion(dossier, id)).filter((question) => question !== null)} />
+      <DossierNews slug={dossier.slug} since={since} checked={lastChecked !== null} questions={[...dossier.uncertainties.map((item) => item.id), ...dossier.resolutionConditions.map((_, index) => `watch-${index + 1}`)].map((id) => openQuestion(dossier, id)).filter((question) => question !== null)} />
 
       <section className="dossier-section shell revisions-section" id="revisions">
         <div className="section-intro">
@@ -133,11 +142,10 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
         </div>
         <ol className="revision-log">
           {dossier.revisions.map((revision) => (
-            <li key={revision.date + revision.summary}>
+            <li key={revision.id ?? revision.date + revision.summary}>
               <time dateTime={revision.date}>{formatDay(revision.date)}</time>
               <div>
-                {revision.tiers.length > 0 && <div className="revision-tiers">{revision.tiers.map((tier) => <span key={tier}>{tier}</span>)}</div>}
-                <p>{revision.summary}</p>
+                <RevisionBody revision={revision} />
               </div>
             </li>
           ))}

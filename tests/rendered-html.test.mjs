@@ -67,3 +67,37 @@ test("ships a host-neutral static site", async () => {
   const packageJson = await readFile(new URL("../package.json", import.meta.url), "utf8");
   assert.doesNotMatch(packageJson, /vinext|wrangler|@openai\/|react-loading-skeleton/);
 });
+
+// These follow the saved state, because the updater runs them on its own changes.
+test("shows check dates only once automatic checks have run", async () => {
+  const { lastChecked } = JSON.parse(await readFile(new URL("../content/record/state.json", import.meta.url), "utf8"));
+  assert.deepEqual(JSON.parse(await readFile(new URL("record-status.json", outRoot), "utf8")), { lastChecked });
+  for (const slug of ["immigration-enforcement-due-process", "youth-social-media-restrictions", "ai-data-centers-energy-demand"]) {
+    const html = await page(`debates/${slug}/`);
+    const meta = /<div class="dossier-meta">.*?<a/s.exec(html)[0];
+    if (lastChecked) assert.match(meta, /Checked/);
+    else {
+      assert.match(meta, /Reviewed/);
+      assert.doesNotMatch(html, /Automatic checks|Automatic update</);
+    }
+  }
+});
+
+test("every logged change and flag in the content reaches its page", async () => {
+  for (const slug of ["immigration-enforcement-due-process", "youth-social-media-restrictions", "ai-data-centers-energy-demand"]) {
+    const dossier = JSON.parse(await readFile(new URL(`../content/dossiers/${slug}.json`, import.meta.url), "utf8"));
+    const html = await page(`debates/${slug}/`);
+    const visible = html.replace(/<script\b.*?<\/script>/gs, "");
+    const flags = [dossier.commonGroundFlag, ...["documented", "consensus", "uncertainties"].flatMap((key) => dossier[key].map(({ flag }) => flag))].filter(Boolean);
+    assert.equal(visible.split("May be out of date").length - 1, flags.length);
+    assert.equal(visible.split(">Automatic update<").length - 1, dossier.revisions.filter(({ by }) => by === "automatic").length);
+  }
+});
+
+test("keeps the feed ids of entries published before automatic updates", async () => {
+  const feed = await readFile(new URL("updates.xml", outRoot), "utf8");
+  const dossier = JSON.parse(await readFile(new URL("../content/dossiers/youth-social-media-restrictions.json", import.meta.url), "utf8"));
+  const { date, summary } = dossier.revisions.at(-1);
+  const escaped = summary.slice(0, 40).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  assert.ok(feed.includes(`<guid isPermaLink="false">${dossier.slug}:${date}:${escaped}</guid>`));
+});

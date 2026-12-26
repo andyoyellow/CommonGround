@@ -1,4 +1,5 @@
 import { dossiers, formatDay } from "../data";
+import { revisionGuid } from "../record";
 import { absolute } from "../site";
 
 // Rendered once at build time into out/updates.xml.
@@ -23,7 +24,7 @@ export function GET() {
 ${items.map(({ dossier, revision }) => `<item>
 <title>${escape(`${dossier.shortTitle}: ${revision.summary.length > 90 ? `${revision.summary.slice(0, 87).replace(/\s+\S*$/, "")}…` : revision.summary}`)}</title>
 <link>${escape(`${link(dossier.slug)}#revisions`)}</link>
-<guid isPermaLink="false">${escape(`${dossier.slug}:${revision.date}:${revision.summary.slice(0, 40)}`)}</guid>
+<guid isPermaLink="false">${escape(revisionGuid(dossier.slug, revision))}</guid>
 <pubDate>${new Date(`${revision.date}T12:00:00Z`).toUTCString()}</pubDate>
 <category>${escape(dossier.category)}</category>
 <description>${escape(`${formatDay(revision.date)}${revision.tiers.length ? ` · ${revision.tiers.join(", ")}` : ""}. ${revision.summary}`)}</description>

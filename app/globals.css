@@ -101,10 +101,11 @@ nav a:hover { color: var(--rust); }
 .share-button { margin-left: auto; padding: 0; border: 0; background: transparent; color: var(--ink); font-size: 13px; font-weight: 800; cursor: pointer; }
 .shared-banner { color: #f7f3eb; background: var(--green-dark); }
 .shared-inner { min-height: 260px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: 30px; }
-.shared-inner > div { display: flex; align-items: center; gap: 18px; }
+.shared-inner > div:first-child { display: flex; align-items: center; gap: 18px; }
 .common-symbol { width: 50px; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.36); border-radius: 50%; font-family: var(--font-serif), serif; font-size: 24px; }
 .shared-inner .kicker { color: #d49a70; }
-.shared-inner > p { margin: 0; font-family: var(--font-serif), serif; font-size: clamp(25px, 3vw, 39px); line-height: 1.18; }
+.shared-text { padding: 36px 0; }
+.shared-text > p:first-child { margin: 0; font-family: var(--font-serif), serif; font-size: clamp(25px, 3vw, 39px); line-height: 1.18; }
 .dossier-section { padding-top: 110px; padding-bottom: 120px; }
 .section-intro { display: grid; grid-template-columns: 100px 1.2fr .75fr; gap: 48px; align-items: start; margin-bottom: 70px; }
 .section-number { padding-top: 5px; color: var(--rust); font-size: 11px; font-weight: 800; letter-spacing: .1em; }
@@ -242,6 +243,20 @@ nav a:hover { color: var(--rust); }
 .revision-log .home-news-topic { display: inline-block; margin-bottom: 4px; }
 .revision-tiers { display: flex; flex-wrap: wrap; gap: 6px; }
 .revision-tiers span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink-soft); font-size: 11px; font-weight: 700; }
+.revision-tiers .revision-by { border-color: var(--green); background: var(--green); color: #fff; font-size: 12px; }
+.revision-details { max-width: 720px; margin-top: 10px; }
+.revision-details summary { width: fit-content; padding: 6px 0; color: var(--rust); font-size: 14px; font-weight: 700; cursor: pointer; }
+.claim-version { margin-top: 10px; padding-left: 16px; border-left: 2px solid var(--line); overflow-wrap: anywhere; }
+.claim-version h4 { margin: 0; font-size: 13px; font-weight: 800; }
+.claim-version p { margin-top: 3px; }
+.claim-version figure { margin: 6px 0 14px; }
+.claim-version blockquote { margin: 0; font-family: var(--font-serif), serif; font-size: 17px; line-height: 1.5; }
+.claim-version figcaption { margin-top: 3px; font-size: 13px; }
+.claim-version a { color: var(--rust); font-weight: 700; }
+.evidence-items .claim-flag, .claim-flag { margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid var(--rust); background: rgba(166, 78, 50, .08); color: var(--ink); font-size: 14px; line-height: 1.5; }
+.shared-text .claim-flag { margin-top: 18px; background: rgba(255, 255, 255, .1); border-color: #d49a70; color: #f7f3eb; }
+.shared-text .source-refs a { background: #f7f3eb; color: var(--green-dark); }
+.checks-behind { color: var(--rust); }
 .revision-follow { margin: 18px 0 0 148px; color: var(--ink-soft); font-size: 14px; }
 .revision-follow a { color: var(--rust); font-weight: 700; }
 .updates-page { padding-bottom: 80px; }
@@ -387,6 +402,7 @@ nav a:hover { color: var(--rust); }
   .footer-bottom { gap: 15px; flex-direction: column; }
   .dossier-hero { grid-template-columns: 1fr; gap: 25px; padding-top: 50px; }
   .shared-inner { padding-top: 50px; padding-bottom: 50px; grid-template-columns: 1fr; }
+  .shared-text { padding: 0; }
   .section-intro { grid-template-columns: 50px 1fr; gap: 20px; }
   .section-intro > p { grid-column: 2; margin-top: 0; }
   .evidence-stack, .driver-grid, .source-list, .corrections-note { margin-left: 0; }

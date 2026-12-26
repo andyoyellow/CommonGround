@@ -4,6 +4,12 @@
 import immigration from "../content/dossiers/immigration-enforcement-due-process.json";
 import youthSocialMedia from "../content/dossiers/youth-social-media-restrictions.json";
 import aiEnergy from "../content/dossiers/ai-data-centers-energy-demand.json";
+import recordState from "../content/record/state.json";
+
+export { formatDay } from "./record";
+
+/** When automatic checks last finished; null until they have run on this branch. */
+export const lastChecked: string | null = recordState.lastChecked;
 
 export type SourceType = "Primary source" | "Government analysis" | "Expert consensus" | "Independent research" | "News reporting";
 
@@ -111,7 +117,3 @@ export function openQuestion(dossier: Dossier, id: string) {
   const item = dossier.uncertainties.find((uncertainty) => uncertainty.id === id);
   return item ? { id, label: item.title, anchor: `#q-${id}`, kind: "Still unresolved" as const } : null;
 }
-
-const longDate = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-/** "2026-11-04" → "November 4, 2026". */
-export const formatDay = (iso: string) => longDate.format(new Date(`${iso}T12:00:00Z`));
