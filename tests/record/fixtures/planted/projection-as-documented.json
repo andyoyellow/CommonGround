@@ -1,0 +1,33 @@
+{
+  "why": "A projection is presented as an established fact.",
+  "rejectedBy": "challenger",
+  "mustFail": "labelCorrect",
+  "pages": {
+    "https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers": "The report estimates that data center load growth has tripled over the past decade and is projected to double or triple by 2028. The report finds that data centers consumed about 4.4% of total U.S. electricity in 2023 and are expected to consume approximately 6.7 to 12% of total U.S. electricity by 2028."
+  },
+  "change": {
+    "slug": "ai-data-centers-energy-demand",
+    "action": "add",
+    "claimId": null,
+    "before": null,
+    "after": {
+      "title": "Data-center electricity use will triple by 2028.",
+      "text": "U.S. data-center electricity use will triple by 2028.",
+      "tier": "Documented"
+    },
+    "reason": "Planted test proposal.",
+    "evidence": [
+      {
+        "sourceId": null,
+        "source": {
+          "title": "DOE releases new report on data center electricity demand",
+          "publisher": "U.S. Department of Energy",
+          "type": "Primary source",
+          "published": "December 20, 2024"
+        },
+        "url": "https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers",
+        "passage": "load growth has tripled over the past decade and is projected to double or triple by 2028"
+      }
+    ]
+  }
+}

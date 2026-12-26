@@ -1,0 +1,63 @@
+# Publishes checked updates to the factual record. See "Automatic record
+# updates" in README.md.
+#
+# The research itself runs on Anthropic's servers, on its own daily schedule.
+# This job collects finished research, checks it and commits what passes. It
+# signs in with a short-lived identity token, so no API key is stored here.
+#
+# Setup (once): save these four ids as repository *variables* (they are not
+# secrets) under Settings → Secrets and variables → Actions → Variables:
+# ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID,
+# ANTHROPIC_SERVICE_ACCOUNT_ID, ANTHROPIC_WORKSPACE_ID. Then run this workflow
+# by hand with the action "setup". Until then, the job is skipped.
+name: Record updater
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do
+        type: choice
+        default: publish
+        options: [publish, run, pause, resume, undo, setup, probe, planted]
+      change_id:
+        description: The change to reverse (for "undo" only)
+        type: string
+        default: ""
+
+permissions:
+  contents: write # commit checked changes
+  id-token: write # sign in to Anthropic without a stored key
+  issues: write # tell the owner what changed
+
+concurrency:
+  group: record-updater
+  cancel-in-progress: false
+  queue: max # by default a waiting undo or pause is dropped when another run arrives
+
+jobs:
+  update:
+    # The sign-in rule accepts only main, and forks have no variables.
+    if: github.ref == 'refs/heads/main' && vars.ANTHROPIC_FEDERATION_RULE_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run the updater
+        env:
+          ACTION: ${{ inputs.action || 'publish' }}
+          CHANGE_ID: ${{ inputs.change_id }}
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ runner.temp }}/anthropic-identity-token
+        run: node scripts/record/publish.mjs "$ACTION" "$CHANGE_ID"

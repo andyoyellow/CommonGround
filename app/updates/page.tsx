@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components";
 import { dossiers, formatDay } from "../data";
 import FeedbackForm from "../FeedbackForm";
+import { RevisionBody } from "../RecordChanges";
 
 export const metadata: Metadata = {
   title: "Record updates — Common Ground",
@@ -26,12 +27,11 @@ export default function UpdatesPage() {
         </header>
         <ol className="revision-log updates-log">
           {entries.map(({ dossier, revision }) => (
-            <li key={dossier.slug + revision.date + revision.summary}>
+            <li key={dossier.slug + (revision.id ?? revision.date + revision.summary)}>
               <time dateTime={revision.date}>{formatDay(revision.date)}</time>
               <div>
                 <Link className="home-news-topic" href={`/debates/${dossier.slug}#revisions`}>{dossier.shortTitle}</Link>
-                {revision.tiers.length > 0 && <div className="revision-tiers">{revision.tiers.map((tier) => <span key={tier}>{tier}</span>)}</div>}
-                <p>{revision.summary}</p>
+                <RevisionBody revision={revision} />
               </div>
             </li>
           ))}

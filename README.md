@@ -75,3 +75,35 @@ newest reporting across all dossiers.
   `BLOB_READ_WRITE_TOKEN` and `VERCEL_DEPLOY_HOOK`, plus `NEXT_PUBLIC_NEWS_URL`
   in Vercel. Setup steps are at the top of that file. Until the Blob token is
   set, it falls back to rebuilding every 30 minutes.
+
+## Automatic record updates
+
+This checks the factual record every day and can publish corrections without a
+person reviewing each one. `content/record/config.json` sets the mode:
+**`trial`** saves results to the `record-trial` branch only, and `live` commits
+to `main`. It is in trial mode.
+
+1. **Research.** A Claude agent hosted by Anthropic (Managed Agents) checks the
+   dossiers daily at 4 AM Pacific and proposes at most three changes, each with
+   word-for-word passages from the sources it opened. It can use only the sites
+   in `content/record/sources.json`, and has no access to this repository.
+2. **Checks.** `.github/workflows/record-updater.yml` runs every three hours.
+   Code confirms that each passage really appears in the page the agent opened
+   and that the change follows the sourcing rules (`scripts/record/rules.mjs`).
+3. **Second review.** A separate agent tries to disprove the change, including
+   the public note that explains it. Any doubt means it is not published.
+   If the current text looks doubtful, the claim is flagged instead.
+4. **Publish.** The site's tests and build must pass. Every change keeps its
+   before and after text and its evidence in the dossier's `revisions`.
+
+**Commands** are in GitHub → Actions → Record updater → Run workflow: `undo`
+with a change id reverses one change and stops it from coming back, `pause` and
+`resume` control the schedule, `run` starts a check now, `publish` handles
+finished checks now, `setup` creates or updates the agents after a change to
+their prompts or the approved sites, `probe` tests how pages are read, and
+`planted` sends deliberately bad proposals through the checks; all must fail.
+
+**Cost limits** are in `content/record/config.json`, in US cents: each research
+run, each second review, and a monthly total that pauses the schedule. The
+monthly total comes from Anthropic's own cost figures and is checked every three hours, so also set a spending limit on the
+Anthropic workspace.

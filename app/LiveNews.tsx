@@ -6,6 +6,7 @@ import {
   buildSnapshot, fetchOfficialActions, fetchSnapshot, mergeNews, relativeTime, shortDate, topicNews,
   type NewsItem, type NewsSnapshot,
 } from "./news";
+import { useNow } from "./useNow";
 
 const REFRESH_MS = 10 * 60 * 1000;
 
@@ -14,18 +15,6 @@ let pending: { at: number; promise: Promise<NewsSnapshot | null> } | null = null
 function sharedSnapshot() {
   if (!pending || Date.now() - pending.at > 30_000) pending = { at: Date.now(), promise: fetchSnapshot() };
   return pending.promise;
-}
-
-/** Ticks once a minute so relative times stay current; null until mounted (avoids hydration mismatch). */
-function useNow() {
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    const tick = () => setNow(Date.now());
-    tick();
-    const id = window.setInterval(tick, 60_000);
-    return () => window.clearInterval(id);
-  }, []);
-  return now;
 }
 
 /**
@@ -109,19 +98,19 @@ function UpdatedLine({ snapshot, now, checking, refresh, extra }: { snapshot: Ne
   );
 }
 
-/** Updates since the last review, newest first, and how many bear on open questions. */
-function sinceReview(news: { reporting: NewsItem[]; official: NewsItem[] }, lastReviewed: string) {
-  const reviewed = Date.parse(lastReviewed);
+/** Updates since the record was last checked or reviewed, and how many bear on open questions. */
+function sinceReview(news: { reporting: NewsItem[]; official: NewsItem[] }, since: string) {
+  const reviewed = Date.parse(since);
   const items = [...news.reporting, ...news.official].filter((item) => Date.parse(item.published) > reviewed);
   return { count: items.length, tagged: items.filter((item) => item.bearsOn?.length).length };
 }
 
 /** A compact line under the common record; the full list sits below the reviewed record. */
-export function NewsStrip({ slug, lastReviewed }: { slug: string; lastReviewed: string }) {
+export function NewsStrip({ slug, since }: { slug: string; since: string }) {
   const { snapshot } = useLiveNews();
-  const { count, tagged } = sinceReview(topicNews(snapshot, slug), lastReviewed);
+  const { count, tagged } = sinceReview(topicNews(snapshot, slug), since);
   if (count === 0) return null;
-  const short = lastReviewed.replace(/,? \d{4}$/, "");
+  const short = since.replace(/,? \d{4}$/, "");
   return (
     <div className="news-strip shell">
       <span className="live-dot" aria-hidden="true" />
@@ -133,7 +122,7 @@ export function NewsStrip({ slug, lastReviewed }: { slug: string; lastReviewed: 
   );
 }
 
-export function DossierNews({ slug, lastReviewed, questions = [] }: { slug: string; lastReviewed: string; questions?: QuestionRef[] }) {
+export function DossierNews({ slug, since, checked, questions = [] }: { slug: string; since: string; checked: boolean; questions?: QuestionRef[] }) {
   const now = useNow();
   const [official, setOfficial] = useState<NewsItem[] | null>(null);
   const loadOfficial = useCallback(async () => {
@@ -144,15 +133,15 @@ export function DossierNews({ slug, lastReviewed, questions = [] }: { slug: stri
 
   const news = topicNews(snapshot, slug);
   const officialItems = official ? mergeNews(official, news.official.filter((item) => !item.outlet.startsWith("Federal Register")), 5) : news.official;
-  const { count: fresh } = sinceReview({ reporting: news.reporting, official: officialItems }, lastReviewed);
+  const { count: fresh } = sinceReview({ reporting: news.reporting, official: officialItems }, since);
 
   return (
     <section className="news-section" id="latest" aria-labelledby="latest-heading">
       <div className="shell">
         <div className="section-intro">
           <span className="section-number">Now</span>
-          <div><span className="kicker">Since the last review</span><h2 id="latest-heading">Latest developments</h2></div>
-          <p>Headlines matched to this question from newsrooms across the spectrum, policy research, trade press, and official records. They are not yet part of the reviewed record above; where one speaks to an open question, we say which.{fresh > 0 && <> <strong>{fresh} new since {lastReviewed}.</strong></>}</p>
+          <div><span className="kicker">Since the last {checked ? "check" : "review"}</span><h2 id="latest-heading">Latest developments</h2></div>
+          <p>Headlines matched to this question from newsrooms across the spectrum, policy research, trade press, and official records. They are not yet part of the reviewed record above; where one speaks to an open question, we say which.{fresh > 0 && <> <strong>{fresh} new since {since}.</strong></>}</p>
         </div>
         <div className="news-columns">
           <div>

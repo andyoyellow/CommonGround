@@ -12,6 +12,7 @@
   "lastReviewed": "August 15, 2026",
   "documented": [
     {
+      "id": "global-share-2024",
       "title": "Data centers used about 1.5% of global electricity in 2024.",
       "text": "The International Energy Agency estimates roughly 415 terawatt-hours of data-center electricity consumption in 2024 and projects around 945 TWh by 2030 in its base case.",
       "sources": [
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "id": "demand-growth-2025",
       "title": "Demand accelerated in 2025.",
       "text": "The IEA reports that global data-center electricity use grew 17% in 2025, while electricity use at AI-focused facilities rose even faster.",
       "sources": [
@@ -26,6 +28,7 @@
       ]
     },
     {
+      "id": "supply-mix",
       "title": "New demand will be met by a mix of power sources.",
       "text": "IEA projections have renewables meeting nearly half of added data-center demand through 2030, with natural gas, coal, and later nuclear power also contributing.",
       "sources": [
@@ -35,6 +38,7 @@
   ],
   "consensus": [
     {
+      "id": "location-matters",
       "title": "Location matters as much as the global total.",
       "text": "Large facilities are geographically concentrated, so local grid constraints and generation choices can be substantial even when data centers remain a modest share of global demand. In the U.S., Lawrence Berkeley National Laboratory estimates data centers used 4.4% of electricity in 2023 and could reach 6.7–12% by 2028.",
       "sources": [
@@ -44,6 +48,7 @@
       ]
     },
     {
+      "id": "efficiency-rebound",
       "title": "Efficiency alone may not reduce total consumption.",
       "text": "Power use per AI task is falling rapidly, but expanding adoption and more energy-intensive uses can outweigh those savings in aggregate.",
       "sources": [
