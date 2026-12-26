@@ -28,6 +28,8 @@ export type EvidenceItem = {
   title: string;
   text: string;
   sources: string[];
+  /** Optional short wording. The updater replaces the whole item on revision. */
+  brief?: string;
   /** Set when evidence casts doubt on the claim but no replacement has passed the checks. */
   flag?: { since: string; reason: string };
 };
@@ -89,6 +91,7 @@ export type Dossier = {
   accent: "rust" | "ochre" | "green";
   readTime: string;
   lastReviewed: string;
+  briefing: { disagreements: [string, string]; question: string };
   documented: EvidenceItem[];
   consensus: EvidenceItem[];
   uncertainties: EvidenceItem[];

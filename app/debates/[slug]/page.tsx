@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CORRECTIONS_EMAIL, SiteFooter, SiteHeader, SourceRefs } from "../../components";
 import { dossiers, formatDay, getDossier, lastChecked, openQuestion, type EvidenceItem } from "../../data";
-import { Cover, Mark } from "../../Art";
+import { ClockIcon, Cover, Mark } from "../../Art";
+import { EvidenceLink } from "../../EvidenceLink";
 import DriverExplorer from "../../DriverExplorer";
 import FeedbackForm from "../../FeedbackForm";
 import { DossierNews, NewsStrip } from "../../LiveNews";
@@ -46,6 +47,7 @@ function EvidenceGroup({ title, note, items, tone, slug }: { title: string; note
             <h4>{item.title} <SourceRefs ids={item.sources} slug={slug} /></h4>
             <p>{item.text}</p>
             <ClaimFlag flag={item.flag} />
+            <EvidenceLink slug={slug} item={item} />
           </article>
         ))}
       </div>
@@ -71,6 +73,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
           <span className="eyebrow">Dossier {dossier.number}</span>
           <h1>{dossier.question}</h1>
           <p>{dossier.deck}</p>
+          <Link className="brief-link" href={`/debates/${slug}/briefing/`}><ClockIcon />60-second briefing</Link>
         </div>
         <Cover slug={dossier.slug} />
         <div className="dossier-meta"><span>{dossier.readTime}</span><RecordStatus lastChecked={lastChecked} lastChanged={dossier.revisions[0].date} lastReviewed={dossier.lastReviewed} /><a href="#revisions">What changed</a><a href="#sources">{dossier.sources.length} sources</a><ShareButton title={dossier.title} /></div>

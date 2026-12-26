@@ -3,6 +3,7 @@ import "@fontsource-variable/newsreader/standard.css";
 import "@fontsource-variable/newsreader/standard-italic.css";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
+import "./briefing.css";
 import { absolute, siteUrl } from "./site";
 
 const image = new URL("og.png", siteUrl).href;

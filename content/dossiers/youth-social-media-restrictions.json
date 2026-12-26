@@ -10,9 +10,17 @@
   "accent": "ochre",
   "readTime": "7 min read",
   "lastReviewed": "August 15, 2026",
+  "briefing": {
+    "disagreements": [
+      "Some favor age limits to protect teens now. Others would regulate features such as default privacy settings so teens can keep their communities.",
+      "Some see verified parental consent as essential. Others worry that checking everyone’s age puts personal information at risk."
+    ],
+    "question": "age-limits"
+  },
   "documented": [
     {
       "id": "near-universal-use",
+      "brief": "The U.S. Surgeon General reported that up to 95% of teens ages 13 to 17 use social media.",
       "title": "Teen social-media use is close to universal.",
       "text": "The U.S. Surgeon General reports that up to 95% of people ages 13–17 use a social-media platform, with roughly one-third reporting near-constant use. Pew Research Center’s 2025 survey finds YouTube is used by nearly all teens, and about six in ten or more use TikTok and Instagram.",
       "sources": [
@@ -22,6 +30,7 @@
     },
     {
       "id": "benefits-and-harms",
+      "brief": "The National Academies found that teens can face harassment and harmful content online while also finding friendship, community, and support.",
       "title": "Benefits and harms can coexist.",
       "text": "The National Academies found risks including exposure to harmful content, distraction, exploitation, and harassment, alongside benefits such as community, expression, and support—especially for some marginalized young people.",
       "sources": [
@@ -30,6 +39,7 @@
     },
     {
       "id": "causal-claim",
+      "brief": "The review found that certain features can harm individual teens. It could not establish that social media caused health changes across the whole teen population.",
       "title": "The strongest causal claim remains unsettled.",
       "text": "The National Academies’ review did not support concluding that social media causes population-level changes in adolescent health, while also finding that some features can harm some young people.",
       "sources": [

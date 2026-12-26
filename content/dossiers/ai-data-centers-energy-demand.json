@@ -10,9 +10,17 @@
   "accent": "green",
   "readTime": "7 min read",
   "lastReviewed": "August 15, 2026",
+  "briefing": {
+    "disagreements": [
+      "Some want to build power plants now to attract investment. Others would first shift computing to hours when demand is lower.",
+      "Some would speed up permits to keep investment local. Others want safeguards for water supplies and air quality before construction starts."
+    ],
+    "question": "who-pays"
+  },
   "documented": [
     {
       "id": "global-share-2024",
+      "brief": "The International Energy Agency estimates that data centers used about 1.5% of the world’s electricity in 2024. That includes computing beyond AI.",
       "title": "Data centers used about 1.5% of global electricity in 2024.",
       "text": "The International Energy Agency estimates roughly 415 terawatt-hours of data-center electricity consumption in 2024 and projects around 945 TWh by 2030 in its base case.",
       "sources": [
@@ -21,6 +29,7 @@
     },
     {
       "id": "demand-growth-2025",
+      "brief": "In 2025, electricity use at data centers rose 17% worldwide. AI-focused facilities saw even faster growth.",
       "title": "Demand accelerated in 2025.",
       "text": "The IEA reports that global data-center electricity use grew 17% in 2025, while electricity use at AI-focused facilities rose even faster.",
       "sources": [
@@ -29,6 +38,7 @@
     },
     {
       "id": "supply-mix",
+      "brief": "The agency projects that renewables will supply nearly half the additional electricity data centers need through 2030. Gas and coal also figure in that forecast.",
       "title": "New demand will be met by a mix of power sources.",
       "text": "IEA projections have renewables meeting nearly half of added data-center demand through 2030, with natural gas, coal, and later nuclear power also contributing.",
       "sources": [

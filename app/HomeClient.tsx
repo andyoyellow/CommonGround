@@ -1,6 +1,6 @@
 "use client";
 
-import { Arrow, Cover } from "./Art";
+import { Arrow, ClockIcon, Cover } from "./Art";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Dossier } from "./data";
@@ -75,7 +75,10 @@ export default function HomeClient({ dossiers }: { dossiers: Dossier[] }) {
                   {dossier.drivers.slice(0, 3).map((driver) => <li key={driver.name}>{driver.name}</li>)}
                 </ul>
                 {fresh > 0 && <Link className="card-fresh" href={`/debates/${dossier.slug}#latest`}><span className="live-dot" aria-hidden="true" />{fresh} new {fresh === 1 ? "report" : "reports"} this week</Link>}
-                <Link className="card-link" href={`/debates/${dossier.slug}`}>Read the dossier<span className="sr-only">: {dossier.title}</span> <Arrow /></Link>
+                <div className="entry-links">
+                  <Link className="brief-link" href={`/debates/${dossier.slug}/briefing/`}><ClockIcon />60-second briefing<span className="sr-only">: {dossier.shortTitle}</span></Link>
+                  <Link className="card-link" href={`/debates/${dossier.slug}`}>Full dossier<span className="sr-only">: {dossier.title}</span> <Arrow /></Link>
+                </div>
               </article>
             );
           })}

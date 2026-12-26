@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export default function ShareButton({ title }: { title: string }) {
+export default function ShareButton({ title, label = "Share dossier", text }: { title: string; label?: string; text?: string }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -17,7 +17,7 @@ export default function ShareButton({ title }: { title: string }) {
     const url = window.location.href.split("#")[0];
     if (navigator.share) {
       try {
-        await navigator.share({ title, url });
+        await navigator.share({ title, text, url });
         return;
       } catch (error) {
         // The reader closed the share sheet: nothing to do.
@@ -32,10 +32,10 @@ export default function ShareButton({ title }: { title: string }) {
     }
   }
 
-  const label = status === "copied" ? "Link copied" : status === "failed" ? "Couldn’t copy link" : "Share dossier";
+  const message = status === "copied" ? "Link copied" : status === "failed" ? "Couldn’t copy link" : label;
   return (
     <button type="button" className="share-button" onClick={share}>
-      <span aria-live="polite">{label}</span> <span aria-hidden="true">↗</span>
+      <span aria-live="polite">{message}</span> <span aria-hidden="true">↗</span>
     </button>
   );
 }

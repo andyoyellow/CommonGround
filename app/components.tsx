@@ -57,14 +57,14 @@ export function SiteFooter() {
   );
 }
 
-export function SourceRefs({ ids, slug }: { ids: string[]; slug: string }) {
+export function SourceRefs({ ids, slug, dossierPath }: { ids: string[]; slug: string; dossierPath?: string }) {
   const sources = getDossier(slug)?.sources ?? [];
   return (
     <span className="source-refs">
       {ids.map((id) => {
         const index = sources.findIndex((source) => source.id === id);
         if (index < 0) return null;
-        return <SourcePopover key={id} source={sources[index]} number={index + 1} />;
+        return <SourcePopover key={id} source={sources[index]} dossierPath={dossierPath} number={index + 1} />;
       })}
     </span>
   );

@@ -8,7 +8,7 @@ import type { Source } from "./data";
  * direct link, so readers can check evidence without leaving their place.
  * Without JavaScript it stays a plain link to the source list.
  */
-export default function SourcePopover({ source, number }: { source: Source; number: number }) {
+export default function SourcePopover({ source, number, dossierPath = "" }: { source: Source; number: number; dossierPath?: string }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLSpanElement>(null);
   const trigger = useRef<HTMLAnchorElement>(null);
@@ -51,7 +51,7 @@ export default function SourcePopover({ source, number }: { source: Source; numb
     <span className="source-ref" ref={root} onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
       <a
         ref={trigger}
-        href={`#source-${source.id}`}
+        href={`${dossierPath}#source-${source.id}`}
         role="button"
         aria-expanded={open}
         aria-controls={id}
@@ -67,7 +67,7 @@ export default function SourcePopover({ source, number }: { source: Source; numb
           <span className="source-card-meta">{source.publisher} · {source.published}</span>
           <span className="source-card-links">
             <a href={source.url} target="_blank" rel="noopener noreferrer">Open source <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
-            <a href={`#source-${source.id}`} onClick={() => setOpen(false)}>In source list</a>
+            <a href={`${dossierPath}#source-${source.id}`} onClick={() => setOpen(false)}>In source list</a>
           </span>
         </span>
       )}

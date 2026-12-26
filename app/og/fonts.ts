@@ -19,7 +19,7 @@ async function googleFont(family: string, weight: 400 | 600 | 700): Promise<Font
 
 let cached: Promise<Font[]> | null = null;
 export function shareFonts() {
-  cached ??= Promise.all([googleFont("Newsreader", 600), googleFont("DM Sans", 700)])
+  cached ??= Promise.all([googleFont("Newsreader", 600), googleFont("DM Sans", 400), googleFont("DM Sans", 700)])
     .then((fonts) => fonts.filter((font): font is Font => font !== null));
   return cached;
 }
