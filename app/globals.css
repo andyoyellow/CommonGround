@@ -371,7 +371,7 @@ p { text-wrap: pretty; }
 
 /* Accessibility helpers */
 .skip-link { position: absolute; left: 16px; top: -60px; z-index: 30; padding: 10px 16px; border-radius: 4px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 700; text-decoration: none; }
-.skip-link:focus { top: 12px; }
+.skip-link:focus-visible { top: 12px; }
 
 /* Live news */
 .live-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px #14635f16; }
