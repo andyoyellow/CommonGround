@@ -4,5 +4,6 @@
   "spendCents": {},
   "paused": null,
   "undone": [],
-  "notified": {}
+  "notified": {},
+  "outbox": []
 }

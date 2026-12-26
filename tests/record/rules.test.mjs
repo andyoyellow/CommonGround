@@ -176,5 +176,17 @@ test("a genuine passage is reported even when another rule fails", () => {
 test("two changes to one claim are both rejected", () => {
   const other = f.change({ claimId: "costs" });
   assert.deepEqual([...rejectConflicts([f.change(), other, f.change()])], [0, 2]);
-  assert.deepEqual([...rejectConflicts([f.addChange("Documented", []), f.addChange("Documented", [])])], []);
+});
+
+test("a new claim cannot repeat one that is already there", () => {
+  const add = (after) => f.addChange("Documented", [f.cite(f.COURT)], { after: { title: "A new claim.", text: "The policy took effect.", tier: "Documented", ...after } });
+  rejects(add({ title: "The policy is  BLOCKED." }), /already/);
+  rejects(add({ text: f.dossier().consensus[0].text }), /already/);
+  passes(add({}));
+});
+
+test("two versions of one new claim are both rejected", () => {
+  const add = (after) => f.addChange("Documented", [f.cite(f.COURT)], { after: { title: "One.", text: "Text one.", tier: "Documented", ...after } });
+  assert.deepEqual([...rejectConflicts([add({}), add({ title: "Two." })])], [0, 1]);
+  assert.deepEqual([...rejectConflicts([add({}), add({ title: "Two.", text: "Text two." })])], []);
 });

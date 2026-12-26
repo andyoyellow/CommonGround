@@ -35,6 +35,7 @@ permissions:
 concurrency:
   group: record-updater
   cancel-in-progress: false
+  queue: max # by default a waiting undo or pause is dropped when another run arrives
 
 jobs:
   update:

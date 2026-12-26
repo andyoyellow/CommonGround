@@ -62,7 +62,8 @@ small publisher script checks its proposal and makes the change.
    finished run and applies the rules in "Publishing rules". No AI is involved.
 3. **Independent challenge (second hosted agent).** For each surviving change, a
    new session receives only the current text, the proposed text and the cited
-   passages with their URLs. It does not see the first agent's reasoning. It can
+   passages with their URLs. It sees only text that would be published, not the first agent's
+   other reasoning. It can
    search the approved sites itself, is asked to disprove the change, and
    returns a structured verdict.
 4. **Publish.** The publisher edits the dossier, adds the log entry, runs the

@@ -90,8 +90,8 @@ to `main`. It is in trial mode.
 2. **Checks.** `.github/workflows/record-updater.yml` runs every three hours.
    Code confirms that each passage really appears in the page the agent opened
    and that the change follows the sourcing rules (`scripts/record/rules.mjs`).
-3. **Second review.** A separate agent, which does not see the first one's
-   reasoning, tries to disprove the change. Any doubt means it is not published.
+3. **Second review.** A separate agent tries to disprove the change, including
+   the public note that explains it. Any doubt means it is not published.
    If the current text looks doubtful, the claim is flagged instead.
 4. **Publish.** The site's tests and build must pass. Every change keeps its
    before and after text and its evidence in the dossier's `revisions`.
@@ -101,9 +101,9 @@ with a change id reverses one change and stops it from coming back, `pause` and
 `resume` control the schedule, `run` starts a check now, `publish` handles
 finished checks now, `setup` creates or updates the agents after a change to
 their prompts or the approved sites, `probe` tests how pages are read, and
-`planted` sends six deliberately bad proposals through the checks; all must fail.
+`planted` sends deliberately bad proposals through the checks; all must fail.
 
 **Cost limits** are in `content/record/config.json`, in US cents: each research
 run, each second review, and a monthly total that pauses the schedule. The
-monthly pause is checked every three hours, so also set a spending limit on the
+monthly total comes from Anthropic's own cost figures and is checked every three hours, so also set a spending limit on the
 Anthropic workspace.

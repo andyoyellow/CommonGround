@@ -306,7 +306,7 @@ interface Repo {
 > AI researches and updates the facts in each dossier. Before a change appears, automated checks confirm that its sources are on our approved list and that the quoted passage is on the cited page, and a second AI review tries to disprove it. No person reviews each change before it is published. These checks can miss errors, including a source that is itself wrong. Every change is logged with its evidence, and we correct mistakes publicly.
 
 - [ ] **Step 6: Rewrite the wording** in every place the spec lists. Also change "An editor reads every note" in the feedback form unless the owner confirms that it is true. Perspectives are described as written separately and not changed automatically.
-- [ ] **Step 7: Go live.** In one pull request, set `mode` to `live`, change the safe-state test to accept it, and include the wording. After the owner merges, reset nothing from the trial branch by hand: run `resume`, then `run`, so the first live changes pass every check again.
+- [ ] **Step 7: Go live.** In one pull request, set `mode` to `live` and `startAfter` to that day's time (so leftover trial runs are ignored), change the safe-state test to accept it, and include the wording. After the owner merges, reset nothing from the trial branch by hand: run `resume`, then `run`, so the first live changes pass every check again.
 - [ ] **Step 8: Verify in production.** The first change appears on the dossier, `/updates/` and `updates.xml`, and `/record-status.json` shows the new check. Then test `pause` and `resume`, and test `undo` on the trial branch rather than on a true live fact.
 
 ## Out of scope, tracked separately

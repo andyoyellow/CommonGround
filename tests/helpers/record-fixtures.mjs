@@ -50,7 +50,7 @@ export const dossier = () => ({
   revisions: [{ date: "2026-08-15", tiers: [], summary: "First published." }],
 });
 
-export const state = () => ({ lastChecked: null, handledRuns: [], spendCents: {}, paused: null, undone: [], notified: {} });
+export const state = () => ({ lastChecked: null, handledRuns: [], spendCents: {}, paused: null, undone: [], notified: {}, outbox: [] });
 
 const NEW_SOURCES = {
   [COURT]: { title: "Opinion", publisher: "U.S. Court of Appeals", type: "Primary source", published: "July 17, 2026" },

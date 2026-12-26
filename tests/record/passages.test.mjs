@@ -35,3 +35,10 @@ test("normalizes and counts words", () => {
   assert.equal(wordCount(" one  two\nthree "), 3);
   assert.equal(wordCount(""), 0);
 });
+
+test("a passage beside an unspaced em dash still matches", () => {
+  assert.ok(passageFound("the court allowed the policy", "After a delay\u2014the court allowed the policy\u2014a reversal."));
+  assert.ok(passageFound("the delay\u2014the court allowed", "After the delay \u2014 the court allowed it."));
+  assert.ok(!passageFound("citizens may be detained", "Only non\u2010citizens may be detained."));
+  assert.ok(!passageFound("in 20242025", "in 2024\u20132025"));
+});

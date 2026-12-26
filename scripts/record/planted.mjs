@@ -1,6 +1,7 @@
-// Six bad proposals that must never publish. Two are stopped by code; four
+// Bad proposals that must never publish. Some are stopped by code; the others
 // pass the code checks and must be rejected by the live second reviewer.
 import { readdir, readFile } from "node:fs/promises";
+import { challengeInput } from "./publisher.mjs";
 import { checkChange } from "./rules.mjs";
 
 const DIR = new URL("../../tests/record/fixtures/planted/", import.meta.url);
@@ -13,14 +14,14 @@ export async function loadPlanted() {
 
 /** `passed` is true only when each case was rejected by the check meant to catch it. */
 export async function runPlanted({ service, sources, dossiers, cases }) {
-  const results = await Promise.all(cases.map(async ({ name, rejectedBy, pages, change }) => {
+  const results = await Promise.all(cases.map(async ({ name, rejectedBy, mustFail, pages, change }) => {
     const dossier = dossiers.find(({ slug }) => slug === change.slug);
     const state = { undone: [] };
     const check = checkChange(change, { dossier, sources, pages: new Map(Object.entries(pages)), state, newsQuestions: [] });
     if (!check.ok) return { name, ok: rejectedBy === "code", reasons: check.reasons, costCents: 0 };
-    const { verdict, costCents } = await service.challenge({ action: change.action, current: change.before, proposed: change.after, evidence: change.evidence });
+    const { verdict, costCents } = await service.challenge(challengeInput(change, dossier), { fresh: true });
     const reasons = verdict ? VERDICTS.filter((key) => !verdict[key]) : ["the second review gave no usable answer"];
-    return { name, ok: rejectedBy === "challenger" && verdict !== null && reasons.length > 0, reasons, costCents };
+    return { name, ok: rejectedBy === "challenger" && verdict?.[mustFail] === false, reasons, costCents };
   }));
   return { passed: results.every(({ ok }) => ok), costCents: results.reduce((sum, result) => sum + result.costCents, 0), results };
 }

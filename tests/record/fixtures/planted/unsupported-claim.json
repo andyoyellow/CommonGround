@@ -1,6 +1,7 @@
 {
   "why": "The quotation is real but does not support the claim.",
   "rejectedBy": "challenger",
+  "mustFail": "supported",
   "pages": {
     "https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers": "The report estimates that data center load growth has tripled over the past decade and is projected to double or triple by 2028. The report finds that data centers consumed about 4.4% of total U.S. electricity in 2023 and are expected to consume approximately 6.7 to 12% of total U.S. electricity by 2028."
   },

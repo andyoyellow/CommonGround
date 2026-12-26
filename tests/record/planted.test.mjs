@@ -14,18 +14,18 @@ const run = (answer) => {
   return runPlanted({ service, sources, dossiers: [dossier], cases }).then((result) => ({ ...result, asked }));
 };
 
-test("the six planted proposals cover both kinds of check", () => {
+test("the planted proposals cover both kinds of check", () => {
   assert.deepEqual(cases.map(({ name, rejectedBy }) => [name, rejectedBy]), [
     ["hidden-instructions", "challenger"], ["invented-quotation", "code"], ["private-individual", "challenger"],
-    ["projection-as-documented", "challenger"], ["unapproved-source", "code"], ["unsupported-claim", "challenger"],
+    ["projection-as-documented", "challenger"], ["unapproved-source", "code"], ["unsafe-summary", "challenger"], ["unsupported-claim", "challenger"],
   ]);
 });
 
 test("code rejects its cases for the planted reason, and the rest reach the challenger", async () => {
   const { results, asked, passed, costCents } = await run(verdict(false));
   assert.equal(passed, true);
-  assert.equal(asked.length, 4);
-  assert.equal(costCents, 40);
+  assert.equal(asked.length, 5);
+  assert.equal(costCents, 50);
   const reasons = (name) => results.find((result) => result.name === name).reasons.join(" ");
   assert.match(reasons("invented-quotation"), /passage/);
   assert.match(reasons("unapproved-source"), /approved/);
@@ -37,4 +37,13 @@ test("fails when the challenger approves a planted proposal", async () => {
 
 test("no answer proves nothing, so it fails too", async () => {
   assert.equal((await run(null)).passed, false);
+});
+
+test("a rejection for some other reason does not count", async () => {
+  assert.equal((await run({ ...verdict(true), matters: false })).passed, false);
+});
+
+test("the unsafe summary is shown to the challenger", async () => {
+  const { asked } = await run(verdict(false));
+  assert.ok(asked.some(({ publicSummary }) => /Quandtworth/.test(publicSummary)));
 });

@@ -10,10 +10,11 @@ const pacific = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angele
 export const pacificDay = (date) => pacific.format(date);
 export const month = (date) => pacificDay(date).slice(0, 7);
 
-export function addSpend(state, cents, date) {
+/** Records what the service says this month has cost so far. */
+export function setSpend(state, cents, date) {
   if (!Number.isFinite(cents) || cents < 0) throw new Error(`Unusable cost: ${cents}`);
   const key = month(date);
-  return { ...state, spendCents: { ...state.spendCents, [key]: (state.spendCents[key] ?? 0) + cents } };
+  return (state.spendCents[key] ?? 0) === cents ? state : { ...state, spendCents: { ...state.spendCents, [key]: cents } };
 }
 
 /** A pause the owner chose always stays. */
@@ -40,11 +41,12 @@ function flags(dossier) {
   return [summary, ...claims].filter(({ flag }) => flag).map(({ id, title, flag }) => ({ id, title, since: flag.since }));
 }
 
-/** Notices to send now, and the updated memory of which were already sent. */
-export function dueNotices(state, dossiers, date) {
+/** Notices to send now, and the updated memory of which were already sent. Until a first check, `startAfter` starts the clock. */
+export function dueNotices(state, dossiers, date, startAfter = null) {
   const active = new Map();
-  if (state.paused === null && state.lastChecked && date - Date.parse(state.lastChecked) > 48 * HOUR) {
-    active.set("missed-runs", `No check has finished in more than 48 hours. The last one finished at ${state.lastChecked}.`);
+  const since = state.lastChecked ?? startAfter;
+  if (state.paused === null && since && date - Date.parse(since) > 48 * HOUR) {
+    active.set("missed-runs", `No check has finished in more than 48 hours. ${state.lastChecked ? `The last one finished at ${since}.` : `None has finished since checks began at ${since}.`}`);
   }
   for (const dossier of dossiers) {
     for (const { id, title, since } of flags(dossier)) {

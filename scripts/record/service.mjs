@@ -1,10 +1,11 @@
 // The connection to Claude Managed Agents: a researcher that runs on a daily
 // schedule, and a challenger that is started for each change. Neither has a
 // shell, credentials or access to the repository.
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 import { claimFlag, COMMON_GROUND, COMMON_TITLE, currentClaim, TIER_KEYS } from "./claims.mjs";
-import { pacificDay } from "./state.mjs";
+import { month, pacificDay } from "./state.mjs";
 
 const MODEL = { id: "claude-opus-5-6", effort: "medium" };
 const NAMES = { researcher: "common-ground-researcher", challenger: "common-ground-challenger", environment: "common-ground-record", deployment: "common-ground-daily" };
@@ -14,7 +15,7 @@ const HOUR = 3_600_000;
 const STUCK_AFTER = 3 * HOUR;
 const LOOK_BACK = 7 * 24 * HOUR;
 const CHALLENGE_POLLS = 120; // 10 seconds apart: 20 minutes
-const PAGE_TOKENS = 25_000; // keeps one long PDF from using up a run's budget
+const PAGE_TOKENS = 25_000; // for web pages; the service does not apply it to PDFs, which only the budget limits
 const VERDICT_KEYS = ["supported", "labelCorrect", "neutral", "peopleSafe", "matters", "castsDoubtOnCurrent"];
 
 const budget = (cents) => ({ type: "limit", max_list_cost: { amount: String(cents), currency: "USD" } });
@@ -147,7 +148,25 @@ export function createService(client, { newsQuestions, config, now = () => new D
     return readings;
   }
 
+  async function earlierReview(agentId, title) {
+    for await (const session of sessions.list({ agent_id: agentId, "created_at[gt]": new Date(now() - LOOK_BACK).toISOString() })) if (session.title === title) return session;
+    return null;
+  }
+
   return {
+    /** What every session of both agents has cost this month, in cents, including failed and test ones. */
+    async monthSpend() {
+      const { researcher, challenger } = await resources();
+      const since = new Date(now() - 32 * 24 * HOUR).toISOString();
+      let cents = 0;
+      for (const [agent, cap] of [[researcher, config.limits.researchCents], [challenger, config.limits.challengeCents]]) {
+        for await (const session of sessions.list({ agent_id: agent.id, "created_at[gt]": since, include_archived: true })) {
+          if (month(new Date(session.created_at)) === month(now())) cents += cost(session, cap);
+        }
+      }
+      return cents;
+    },
+
     async finishedRuns() {
       const { deployment } = await resources();
       const since = new Date(Math.max(now() - LOOK_BACK, config.startAfter ? Date.parse(config.startAfter) : 0));
@@ -187,11 +206,16 @@ export function createService(client, { newsQuestions, config, now = () => new D
       return [...(await openedPages(sessionId))].map(([url, readings]) => ({ url, readings: readings.map((content) => content.map(shape)) }));
     },
 
-    async challenge({ action, current, proposed, evidence }) {
+    /** Asks once per distinct input: after a crash, the review already paid for is read again. */
+    async challenge(input, { fresh = false } = {}) {
       const { challenger, environment } = await resources();
-      const message = `Try to disprove this change.\n\n${JSON.stringify({ action, current, proposed, evidence }, null, 1)}`;
-      const { id } = await sessions.create({
-        agent: challenger.id, environment_id: environment.id, budget: budget(config.limits.challengeCents), initial_events: [userMessage(message)],
+      const title = `review ${createHash("sha256").update(JSON.stringify([challenger.version, input])).digest("hex").slice(0, 32)}`;
+      const { id } = (!fresh && await earlierReview(challenger.id, title)) || await sessions.create({
+        title,
+        agent: challenger.id,
+        environment_id: environment.id,
+        budget: budget(config.limits.challengeCents),
+        initial_events: [userMessage(`Try to disprove this change.\n\n${JSON.stringify(input, null, 1)}`)],
       });
       let session;
       let end = null;

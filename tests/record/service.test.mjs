@@ -165,10 +165,10 @@ test("pages holds only successful fetches, matched to their address", async () =
   assert.ok(!passageFound("court text second copy", pages.get(f.COURT)), "two readings are not one passage");
 });
 
-test("the challenger gets the evidence and a budget, never the reason", async () => {
+test("the challenger gets everything that would be published, and a budget", async () => {
   const { client, named } = fakeClient({ ...existing, events: { challenge: [{ type: "agent.message", content: text("thinking aloud") }, { type: "agent.message", content: text(JSON.stringify(VERDICT)) }, idle("end_turn")] } });
   const change = f.change();
-  const input = { action: change.action, current: change.before, proposed: change.after, evidence: change.evidence };
+  const input = { action: change.action, current: change.before, proposed: change.after, publicSummary: change.reason, evidence: change.evidence };
   const review = await createService(client, options).challenge(input);
   assert.deepEqual(review, { verdict: VERDICT, costCents: 20 });
   const [, params] = named("sessions.create")[0];
@@ -176,7 +176,7 @@ test("the challenger gets the evidence and a budget, never the reason", async ()
   assert.equal(params.budget.max_list_cost.amount, "50");
   const message = params.initial_events[0].content[0].text;
   assert.ok(message.includes(f.PASSAGE) && message.includes(change.after.text));
-  assert.ok(!message.includes(change.reason));
+  assert.ok(message.includes(change.reason));
 });
 
 test("anything but one clean verdict is no verdict", async () => {
@@ -215,4 +215,31 @@ test("old transcripts of both agents are deleted", async () => {
 
 test("explains what to do before setup has run", async () => {
   await assert.rejects(createService(fakeClient().client, options).finishedRuns(), /run "setup"/i);
+});
+
+test("a review that was already bought is read again, not bought again", async () => {
+  const events = { challenge: [{ type: "agent.message", content: text(JSON.stringify(VERDICT)) }, idle("end_turn")] };
+  const input = { action: "revise", evidence: [] };
+  const first = fakeClient({ ...existing, events });
+  await createService(first.client, options).challenge(input);
+  const { title } = first.named("sessions.create")[0][1];
+  const bought = { ...existing, events, sessions: [session({ id: "challenge", title })] };
+
+  const again = fakeClient(bought);
+  assert.deepEqual((await createService(again.client, options).challenge(input)).verdict, VERDICT);
+  assert.equal(again.named("sessions.create").length, 0);
+  assert.equal(again.named("sessions.list")[0][1].agent_id, "a2");
+
+  const other = fakeClient(bought);
+  await createService(other.client, options).challenge({ ...input, action: "remove" });
+  assert.equal(other.named("sessions.create").length, 1, "different text needs its own review");
+  const fresh = fakeClient(bought);
+  await createService(fresh.client, options).challenge(input, { fresh: true });
+  assert.equal(fresh.named("sessions.create").length, 1);
+});
+
+test("month spending counts every session of both agents, this Pacific month", async () => {
+  const sessions = [session(), session({ id: "s2", usage: {} }), session({ id: "s3", created_at: "2026-12-01T07:30:00Z" })];
+  const { client } = fakeClient({ ...existing, sessions });
+  assert.equal(await createService(client, options).monthSpend(), (87 + 150) + (87 + 50), "the fake lists the same sessions for each agent");
 });

@@ -8,7 +8,8 @@ export function normalize(text) {
     .replace(/[\u00ad\u200b-\u200d\ufeff]/g, "")
     .replace(/[\u2018\u2019\u201a\u201b\u2032]/g, "'")
     .replace(/[\u201c\u201d\u201e\u201f\u2033]/g, '"')
-    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/[\u2014\u2015]/g, " - ") // an em dash separates words; it never joins them
+    .replace(/[\u2010-\u2013\u2212]/g, "-")
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();

@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { parseCommand, probeUrls, refreshIdentityToken, runCommand } from "../../scripts/record/publish.mjs";
+import { checkConfig, parseCommand, probeUrls, refreshIdentityToken, runCommand } from "../../scripts/record/publish.mjs";
 import { applyChange } from "../../scripts/record/apply.mjs";
 import * as f from "../helpers/record-fixtures.mjs";
 
@@ -11,7 +11,7 @@ const ID = "aaaaaaaaaaaa";
 const changed = applyChange(f.dossier(), f.change(), { date: "2026-12-26", id: ID });
 
 function world({ dossier = changed, state = f.state(), verifies = true, moved = 0 } = {}) {
-  const log = { commits: [], paused: [], synced: 0, restored: 0, runs: 0 };
+  const log = { commits: [], order: [], paused: [], synced: 0, restored: 0, runs: 0 };
   const deps = {
     now: () => new Date("2026-12-27T20:00:00Z"),
     repo: {
@@ -19,7 +19,7 @@ function world({ dossier = changed, state = f.state(), verifies = true, moved = 
       write: async () => {}, verify: async () => verifies, restore: async () => log.restored++,
       commit: async (files, message) => (moved-- > 0 ? "moved" : (log.commits.push({ files, message }), "ok")),
     },
-    service: { setPaused: async (value) => log.paused.push(value), syncStartMessage: async () => log.synced++, startRun: async () => (log.runs++, "s1") },
+    service: { setPaused: async (value) => (log.order.push("pause"), log.paused.push(value)), syncStartMessage: async () => (log.order.push("sync"), log.synced++), startRun: async () => (log.order.push("run"), log.runs++, "s1") },
   };
   return { log, run: (command) => runCommand(command, deps) };
 }
@@ -71,6 +71,22 @@ test("run starts one check", async () => {
   assert.equal(w.log.runs, 1);
 });
 
+test("a check never starts from an old copy of the record", async () => {
+  const started = world();
+  await started.run({ action: "run" });
+  assert.deepEqual(started.log.order, ["sync", "run"]);
+  const resumed = world();
+  await resumed.run({ action: "resume" });
+  assert.deepEqual(resumed.log.order, ["sync", "pause"]);
+});
+
+test("live mode needs a start date, so trial runs are never published", () => {
+  checkConfig({ mode: "trial", startAfter: null });
+  checkConfig({ mode: "live", startAfter: "2027-01-05T00:00:00Z" });
+  for (const startAfter of [null, undefined, "soon"]) assert.throws(() => checkConfig({ mode: "live", startAfter }), /startAfter/);
+  assert.throws(() => checkConfig({ mode: "Live", startAfter: null }), /mode/);
+});
+
 test("the probe covers one web page and one PDF", () => {
   const dossier = f.dossier();
   dossier.sources.push({ ...dossier.sources[0], id: "p", url: "https://www.uscourts.gov/a.pdf" });
@@ -96,7 +112,7 @@ test("the workflow runs one at a time, on main, with pinned actions and no inlin
   const text = await readFile(new URL("../../.github/workflows/record-updater.yml", import.meta.url), "utf8");
   for (const [, ref] of text.matchAll(/uses: \S+@(\S+)/g)) assert.match(ref, /^[0-9a-f]{40}$/);
   assert.match(text, /cron: "23 \*\/3 \* \* \*"/);
-  assert.match(text, /group: record-updater\n\s+cancel-in-progress: false/);
+  assert.match(text, /group: record-updater\n\s+cancel-in-progress: false\n\s+queue: max/);
   assert.match(text, /permissions:\n\s+contents: write[^\n]*\n\s+id-token: write[^\n]*\n\s+issues: write/);
   assert.match(text, /if: github\.ref == 'refs\/heads\/main'/);
   assert.match(text, /npm ci --ignore-scripts/);

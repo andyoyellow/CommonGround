@@ -20,6 +20,12 @@ export function parseCommand([action, id]) {
   return { action, id };
 }
 
+/** Without a start date, going live would publish what the trial left behind. */
+export function checkConfig({ mode, startAfter }) {
+  if (!["trial", "live"].includes(mode)) throw new Error('config.json: mode must be "trial" or "live"');
+  if (mode === "live" && !(Date.parse(startAfter ?? "") > 0)) throw new Error("config.json: live mode needs startAfter, the time of going live");
+}
+
 /** GitHub's identity tokens last about five minutes, so long jobs refresh the file. */
 export async function refreshIdentityToken(env = process.env, fetchToken = fetch) {
   const response = await fetchToken(`${env.ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${AUDIENCE}`, {
@@ -51,6 +57,8 @@ const setPaused = (repo, paused) => save(repo, paused ? "Pause record checks" : 
   state.paused === paused ? null : { [STATE_PATH]: asFile({ ...state, paused }) });
 
 export async function runCommand({ action, id }, { service, repo, now, log = () => {} }) {
+  // The next check must start from the record as it is now, not from an older or trial copy.
+  if (action === "run" || action === "resume") await service.syncStartMessage((await repo.read()).dossiers);
   if (action === "run") log(`Started check ${await service.startRun()}. Its result is handled by the next "publish".`);
   if (action === "pause") {
     await service.setPaused(true);
@@ -86,6 +94,7 @@ async function main() {
   const json = async (path) => JSON.parse(await readFile(`${root}${path}`, "utf8"));
   const [config, sources, news] = await Promise.all(["content/record/config.json", "content/record/sources.json", "app/news/config.json"].map(json));
   const newsQuestions = Object.fromEntries(Object.entries(news.topics).map(([slug, topic]) => [slug, (topic.questions ?? []).map(({ id }) => id)]));
+  checkConfig(config);
   const now = () => new Date();
 
   await refreshIdentityToken();

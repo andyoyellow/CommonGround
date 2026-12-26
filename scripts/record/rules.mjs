@@ -132,10 +132,13 @@ function checkSupport(change, sites, reasons) {
   if (change.after?.tier === "Broadly supported" && owners.size < 2) reasons.push("Broadly supported needs two different publishers");
 }
 
+const repeats = (a, b) => normalize(a.title) === normalize(b.title) || normalize(a.text) === normalize(b.text);
+
 function checkTarget(change, dossier, newsQuestions, reasons) {
   const { action, claimId, before, after } = change;
   if (action === "add") {
     if (after.tier === null) reasons.push("a new claim needs a tier");
+    if (Object.values(TIER_KEYS).some((key) => dossier[key].some((claim) => repeats(after, claim)))) reasons.push("the record already has this claim");
     return;
   }
   const current = currentClaim(dossier, claimId);
@@ -190,9 +193,8 @@ export function checkChange(change, { dossier, sources, pages, state, newsQuesti
   };
 }
 
-/** Indexes of changes that target the same claim; none of them is safe to apply. */
+/** Indexes of changes that target or add the same claim; none of them is safe to apply. */
 export function rejectConflicts(changes) {
-  const key = ({ slug, claimId }) => `${slug}/${claimId}`;
-  return new Set(changes.flatMap((change, i) =>
-    change.claimId !== null && changes.some((other, j) => i !== j && key(other) === key(change)) ? [i] : []));
+  const clash = (a, b) => a.slug === b.slug && a.claimId === b.claimId && (a.claimId !== null || repeats(a.after, b.after));
+  return new Set(changes.flatMap((change, i) => changes.some((other, j) => i !== j && clash(change, other)) ? [i] : []));
 }
