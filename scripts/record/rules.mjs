@@ -163,7 +163,7 @@ function checkTarget(change, dossier, newsQuestions, reasons) {
   }
 }
 
-function wasUndone(change, undone) {
+export function wasUndone(change, undone) {
   const text = normalize(change.after?.text ?? "");
   const urls = change.evidence.map(({ url }) => pageAddress(url));
   return undone.some((entry) =>
