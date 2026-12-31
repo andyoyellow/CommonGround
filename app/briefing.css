@@ -35,9 +35,9 @@
   letter-spacing: -.026em; margin: 20px 0;
 }
 .brief-hero .cover { aspect-ratio: 1.48; }
-.brief-hero .courthouse img, .evidence-sheet .courthouse img { object-position: 86% center; }
-.brief-hero .connection img { object-position: 30% center; }
-.evidence-sheet .connection img { object-position: 56% center; }
+.brief-hero .courthouse img, .evidence-sheet .courthouse img { object-position: 28% center; }
+.brief-hero .connection img { object-position: 68% center; }
+.evidence-sheet .connection img { object-position: 69% center; }
 .evidence-sheet .power img { object-position: 67% center; }
 .brief-hero a, .differences a, .brief-end a:last-child { color: var(--teal); min-height: 36px; }
 .brief-row { display: grid; grid-template-columns: 30% 1fr; gap: 4%; padding-block: 38px; }
@@ -129,3 +129,9 @@
   .brief-tools a, .brief-tools button { font-size: 12px; }
   .brief-tools svg { display: none; }
 }
+
+.discuss-link, .discussion-invite a { display: inline-flex; align-items: center; gap: 12px; padding: 12px; font-weight: 650; color: var(--teal); font-size: 14px; }
+.discuss-link:hover, .discussion-invite a:hover { text-decoration: underline; }
+.discussion-invite { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-top: 30px; padding: 15px 0; border-block: 1px solid var(--line); }
+.discussion-invite h2 { font: 500 26px/1.15 var(--font-serif); padding-top: 6px; }
+.discussion-invite a { padding-inline: 0; }

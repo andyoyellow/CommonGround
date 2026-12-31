@@ -7,6 +7,11 @@
   "question": "How should the United States enforce immigration law while protecting due process?",
   "deck": "The argument is often framed as enforcement versus compassion. The harder question is how much process is workable, and constitutionally required, when the government exercises a sweeping civil power.",
   "commonGround": "The federal government has broad statutory authority to arrest, detain, and remove noncitizens. That authority is not unlimited: constitutional protections and federal law constrain how enforcement may be carried out.",
+  "commonGroundSources": [
+    "imm-usc-1357",
+    "imm-usc-1225",
+    "imm-scotus-jgg"
+  ],
   "accent": "rust",
   "readTime": "8 min read",
   "lastReviewed": "August 15, 2026",
@@ -267,6 +272,13 @@
     }
   ],
   "revisions": [
+    {
+      "date": "2026-12-29",
+      "tiers": [
+        "Documented"
+      ],
+      "summary": "Added direct citations to the opening summary for federal enforcement powers, removal procedures and the Supreme Court’s notice requirement."
+    },
     {
       "date": "2026-11-04",
       "tiers": [

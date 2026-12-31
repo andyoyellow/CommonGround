@@ -14,7 +14,7 @@ export default function ShareButton({ title, label = "Share dossier", text }: { 
   }
 
   async function share() {
-    const url = window.location.href.split("#")[0];
+    const url = window.location.origin + window.location.pathname;
     if (navigator.share) {
       try {
         await navigator.share({ title, text, url });

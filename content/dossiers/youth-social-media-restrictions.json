@@ -7,6 +7,11 @@
   "question": "Should governments restrict young people’s access to social media?",
   "deck": "Concern about youth well-being is widespread. The evidence supports neither complacency nor a single simple ban—because different designs, uses, and young people can produce very different outcomes.",
   "commonGround": "Social media is nearly universal among U.S. teenagers. It can expose young people to real harms and provide real connection; the size and direction of effects vary, and population-level causation remains difficult to establish.",
+  "commonGroundSources": [
+    "social-hhs",
+    "social-nasem",
+    "social-apa"
+  ],
   "accent": "ochre",
   "readTime": "7 min read",
   "lastReviewed": "August 15, 2026",
@@ -82,7 +87,7 @@
       "title": "Can age assurance work without creating new privacy risks?",
       "text": "Reliable age checks may require collecting identifying information; the practical balance among accuracy, inclusion, and data minimization remains unresolved.",
       "sources": [
-        "social-ftc",
+        "social-ftc-age",
         "social-coppa-2025"
       ]
     }
@@ -249,12 +254,27 @@
       "id": "social-ftc",
       "title": "Protecting Kids from Stealth Advertising in Digital Media",
       "publisher": "Federal Trade Commission",
-      "url": "https://www.ftc.gov/business-guidance/resources/protecting-kids-stealth-advertising-digital-media",
+      "url": "https://www.ftc.gov/reports/protecting-kids-stealth-advertising-digital-media-ftc-staff-perspective",
       "type": "Government analysis",
       "published": "2023"
+    },
+    {
+      "id": "social-ftc-age",
+      "title": "FTC policy statement on age verification technologies and children’s privacy",
+      "publisher": "Federal Trade Commission",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/02/ftc-issues-coppa-policy-statement-incentivize-use-age-verification-technologies-protect-children",
+      "type": "Primary source",
+      "published": "February 2026"
     }
   ],
   "revisions": [
+    {
+      "date": "2026-12-29",
+      "tiers": [
+        "Still unresolved"
+      ],
+      "summary": "Linked the age-check question to the FTC’s guidance on personal information collected during age verification. Restored the separate link to its report on advertising. Added citations to the opening summary."
+    },
     {
       "date": "2026-11-04",
       "tiers": [

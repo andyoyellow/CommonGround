@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const dossier = getDossier(slug);
   if (!dossier) return {};
   const title = `${dossier.title} — Common Ground`;
-  const description = dossier.commonGround;
+  const description = dossier.commonGroundFlag ? dossier.question : dossier.commonGround;
   return {
     title,
     description,
@@ -74,6 +74,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
           <h1>{dossier.question}</h1>
           <p>{dossier.deck}</p>
           <Link className="brief-link" href={`/debates/${slug}/briefing/`}><ClockIcon />60-second briefing</Link>
+          <Link className="discuss-link" href={`/debates/${slug}/discuss/`}>Discussion guide →</Link>
         </div>
         <Cover slug={dossier.slug} />
         <div className="dossier-meta"><span>{dossier.readTime}</span><RecordStatus lastChecked={lastChecked} lastChanged={dossier.revisions[0].date} lastReviewed={dossier.lastReviewed} /><a href="#revisions">What changed</a><a href="#sources">{dossier.sources.length} sources</a><ShareButton title={dossier.title} /></div>
@@ -81,7 +82,7 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
 
       <section className="shared-banner">
         <div className="shell shared-inner">
-          <div><Mark /><span className="kicker">The common record</span></div>
+          <div><Mark light /><span className="kicker">The common record</span></div>
           <div className="shared-text">
             <p>{dossier.commonGround}{dossier.commonGroundSources && <SourceRefs ids={dossier.commonGroundSources} slug={dossier.slug} />}</p>
             <ClaimFlag flag={dossier.commonGroundFlag} />

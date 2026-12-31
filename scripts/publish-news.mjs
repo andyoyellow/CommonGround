@@ -11,7 +11,12 @@ if (!process.env.BLOB_READ_WRITE_TOKEN) {
 }
 
 const body = await readFile(new URL("../public/news.json", import.meta.url), "utf8");
-JSON.parse(body); // never publish a broken file
+const snapshot = JSON.parse(body);
+// A clean CI checkout has no previous snapshot. A network outage on that
+// runner must not replace the last good public feed with an empty file.
+if (!snapshot.outlets?.length) {
+  throw new Error("[news] No sources reached. Keeping the previous public snapshot.");
+}
 
 const blob = await put("news/news.json", body, {
   access: "public",

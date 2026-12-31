@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   buildSnapshot, fetchOfficialActions, fetchSnapshot, mergeNews, relativeTime, shortDate, topicNews,
   type NewsItem, type NewsSnapshot,
@@ -11,18 +11,47 @@ import { useNow } from "./useNow";
 const REFRESH_MS = 10 * 60 * 1000;
 
 // Several components on a page share one request per refresh.
-let pending: { at: number; promise: Promise<NewsSnapshot | null> } | null = null;
+let pending: Promise<NewsSnapshot | null> | undefined;
+let current = buildSnapshot;
+const listeners = new Set<() => void>();
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
 function sharedSnapshot() {
-  if (!pending || Date.now() - pending.at > 30_000) pending = { at: Date.now(), promise: fetchSnapshot() };
-  return pending.promise;
+  pending ??= fetchSnapshot(AbortSignal.timeout(12000)).then(next => {
+    if (!next || Date.parse(next.generatedAt) > Date.now() + 300000 || Date.parse(next.generatedAt) < Date.parse(current.generatedAt)) return null;
+    current = next;
+    listeners.forEach(listener => listener());
+    return next;
+  }).finally(() => { pending = undefined; });
+  return pending;
+}
+
+function useSnapshot() {
+  return useSyncExternalStore(subscribe, () => current, () => buildSnapshot);
+}
+
+// HomeNews and DossierNews own polling. Badges and the strip only subscribe.
+export function RecentReporting({ slug }: { slug: string }) {
+  const snapshot = useSnapshot();
+  const now = useNow();
+  if (now === null) return null;
+  const count = topicNews(snapshot, slug).reporting.filter(item => {
+    const age = now - Date.parse(item.published);
+    return age >= 0 && age < 7 * 86400000;
+  }).length;
+  if (!count) return null;
+  return <Link href={`/debates/${slug}/#latest`}><span className="live-dot" aria-hidden="true" />{count} {count === 1 ? "report" : "reports"} in the last 7 days</Link>;
 }
 
 /**
  * Starts from the build-time snapshot, then refreshes while the tab is open:
  * every 10 minutes, and whenever the reader returns to a stale tab.
  */
-export function useLiveNews(onRefresh?: () => Promise<void>) {
-  const [snapshot, setSnapshot] = useState<NewsSnapshot>(buildSnapshot);
+function useLiveNews(onRefresh?: () => Promise<void>) {
+  const snapshot = useSnapshot();
+  const [failed, setFailed] = useState(false);
   const [checking, setChecking] = useState(false);
   const lastCheck = useRef(0);
   const extra = useRef(onRefresh);
@@ -31,9 +60,14 @@ export function useLiveNews(onRefresh?: () => Promise<void>) {
   const refresh = useCallback(async () => {
     lastCheck.current = Date.now();
     setChecking(true);
-    const [next] = await Promise.all([sharedSnapshot(), extra.current?.()]);
-    if (next && Date.parse(next.generatedAt) >= Date.parse(buildSnapshot.generatedAt)) setSnapshot(next);
-    setChecking(false);
+    try {
+      const [next] = await Promise.all([sharedSnapshot(), extra.current?.()]);
+      setFailed(!next);
+    } catch {
+      setFailed(true);
+    } finally {
+      setChecking(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -45,7 +79,7 @@ export function useLiveNews(onRefresh?: () => Promise<void>) {
     return () => { window.clearTimeout(first); window.clearInterval(id); document.removeEventListener("visibilitychange", onVisible); };
   }, [refresh]);
 
-  return { snapshot, checking, refresh };
+  return { snapshot, checking, failed, refresh };
 }
 
 function When({ iso, now, dateOnly = false }: { iso: string; now: number | null; dateOnly?: boolean }) {
@@ -85,13 +119,20 @@ function BearsOn({ ids, questions }: { ids?: string[]; questions: QuestionRef[] 
   );
 }
 
-function UpdatedLine({ snapshot, now, checking, refresh, extra }: { snapshot: NewsSnapshot; now: number | null; checking: boolean; refresh: () => void; extra?: string }) {
+function UpdatedLine({ snapshot, now, checking, failed, refresh, extra }: { snapshot: NewsSnapshot; now: number | null; checking: boolean; failed: boolean; refresh: () => void; extra?: string }) {
+  const stale = now !== null && now - Date.parse(snapshot.generatedAt) > 86400000;
   return (
     <div className="news-status" role="status">
-      <span className={`live-dot ${checking ? "checking" : ""}`} aria-hidden="true" />
+      <span className={`live-dot ${checking || failed || stale ? "checking" : ""}`} aria-hidden="true" />
       <span>
-        {checking ? "Checking for updates…" : <>Headlines updated <When iso={snapshot.generatedAt} now={now} /></>}
-        {" · "}{snapshot.outlets.length} newsrooms and agencies monitored{extra}
+        {checking ? "Checking for updates…" : <>
+          {failed && "Couldn’t refresh headlines. "}
+          {!snapshot.outlets.length ? "No feeds available." : <>
+            {stale || failed ? "Showing saved headlines from " : "Headlines updated "}
+            <When iso={snapshot.generatedAt} now={now} dateOnly={stale || failed} />
+          </>}
+        </>}
+        {" · "}{snapshot.outlets.length} sources reached{extra}
       </span>
       <button type="button" onClick={refresh} disabled={checking}>Refresh</button>
     </div>
@@ -107,15 +148,16 @@ function sinceReview(news: { reporting: NewsItem[]; official: NewsItem[] }, sinc
 
 /** A compact line under the common record; the full list sits below the reviewed record. */
 export function NewsStrip({ slug, since }: { slug: string; since: string }) {
-  const { snapshot } = useLiveNews();
-  const { count, tagged } = sinceReview(topicNews(snapshot, slug), since);
+  const snapshot = useSnapshot();
+  // The separate Federal Register request can change the official list.
+  // Count reporting here so this number stays true after that request.
+  const { count, tagged } = sinceReview({ reporting: topicNews(snapshot, slug).reporting, official: [] }, since);
   if (count === 0) return null;
-  const short = since.replace(/,? \d{4}$/, "");
   return (
     <div className="news-strip shell">
       <span className="live-dot" aria-hidden="true" />
       <p>
-        <strong>Since {short}: {count} {count === 1 ? "update" : "updates"}</strong> from monitored newsrooms and official records{tagged > 0 && <>, {tagged} bearing on open questions</>}. Not yet part of the reviewed record.
+        <strong>{count} {count === 1 ? "report" : "reports"} since {since}</strong>{tagged > 0 && <>, {tagged} linked to open questions</>}. These headlines sit outside the reviewed record.
       </p>
       <a href="#latest">See latest developments <span aria-hidden="true">↓</span></a>
     </div>
@@ -126,13 +168,13 @@ export function DossierNews({ slug, since, checked, questions = [] }: { slug: st
   const now = useNow();
   const [official, setOfficial] = useState<NewsItem[] | null>(null);
   const loadOfficial = useCallback(async () => {
-    const live = await fetchOfficialActions(slug);
-    if (live) setOfficial(live);
+    const live = await fetchOfficialActions(slug, AbortSignal.timeout(12000));
+    setOfficial(live);
   }, [slug]);
-  const { snapshot, checking, refresh } = useLiveNews(loadOfficial);
+  const { snapshot, checking, failed, refresh } = useLiveNews(loadOfficial);
 
   const news = topicNews(snapshot, slug);
-  const officialItems = official ? mergeNews(official, news.official.filter((item) => !item.outlet.startsWith("Federal Register")), 5) : news.official;
+  const officialItems = official ? mergeNews(news.official, official, 5) : news.official;
   const { count: fresh } = sinceReview({ reporting: news.reporting, official: officialItems }, since);
 
   return (
@@ -146,14 +188,14 @@ export function DossierNews({ slug, since, checked, questions = [] }: { slug: st
         <div className="news-columns">
           <div>
             <h3 className="news-heading">Reporting</h3>
-            <NewsList items={news.reporting} now={now} questions={questions} empty="No matching reports from our monitored newsrooms in the past few weeks." />
+            <NewsList items={news.reporting} now={now} questions={questions} empty="No matching reports in the available feeds." />
           </div>
           <div>
             <h3 className="news-heading">Official actions</h3>
-            <NewsList items={officialItems} now={now} dateOnly questions={questions} empty="No new federal rules, orders, or reports on this question in the past year." />
+            <NewsList items={officialItems} now={now} dateOnly questions={questions} empty="No matching official actions in the available feeds." />
           </div>
         </div>
-        <UpdatedLine snapshot={snapshot} now={now} checking={checking} refresh={refresh} extra={official ? " · Federal Register checked live" : ""} />
+        <UpdatedLine snapshot={snapshot} now={now} checking={checking} failed={failed} refresh={refresh} extra={official ? " · Federal Register checked live" : ""} />
       </div>
     </section>
   );
@@ -161,7 +203,7 @@ export function DossierNews({ slug, since, checked, questions = [] }: { slug: st
 
 export function HomeNews({ dossiers }: { dossiers: { slug: string; shortTitle: string }[] }) {
   const now = useNow();
-  const { snapshot, checking, refresh } = useLiveNews();
+  const { snapshot, checking, failed, refresh } = useLiveNews();
 
   // Newest two reports per dossier, so one busy topic can't crowd out the rest.
   const items = dossiers
@@ -172,14 +214,14 @@ export function HomeNews({ dossiers }: { dossiers: { slug: string; shortTitle: s
     <section className="home-news shell" id="latest" aria-labelledby="home-news-heading">
       <div className="home-news-head">
         <div><span className="kicker">In the news</span><h2 id="home-news-heading">What’s new on these questions</h2></div>
-        <p>Fresh reporting from newsrooms across the spectrum, filed under the question it bears on. Open a dossier to see the record behind the headline.</p>
+        <p>Headlines are matched automatically. They haven’t been added to the reviewed record. <Link href="/check/">Find evidence behind a claim</Link>.</p>
       </div>
       {items.length === 0
         ? <p className="news-empty">No new reporting on these questions yet. Check back soon.</p>
         : (
           <ol className="home-news-list">
             {items.map((item) => (
-              <li key={item.url}>
+              <li key={item.dossier.slug + item.url}>
                 <Link className="home-news-topic" href={`/debates/${item.dossier.slug}#latest`}>{item.dossier.shortTitle}</Link>
                 <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}<span className="sr-only"> (opens in a new tab)</span></a>
                 <div className="news-meta">
@@ -191,7 +233,7 @@ export function HomeNews({ dossiers }: { dossiers: { slug: string; shortTitle: s
             ))}
           </ol>
         )}
-      <UpdatedLine snapshot={snapshot} now={now} checking={checking} refresh={refresh} />
+      <UpdatedLine snapshot={snapshot} now={now} checking={checking} failed={failed} refresh={refresh} />
     </section>
   );
 }

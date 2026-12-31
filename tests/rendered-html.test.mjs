@@ -10,6 +10,8 @@ test("renders the Common Ground homepage", async () => {
   const html = await page("");
   assert.match(html, /Common Ground/);
   assert.match(html, /Start with what/);
+  assert.match(html, /Shared facts\./);
+  assert.match(html, /Different views\./);
   assert.match(html, /Immigration enforcement and due process/);
   assert.match(html, /Youth social-media restrictions/);
   assert.match(html, /AI data centers and energy demand/);
@@ -104,7 +106,7 @@ test("keeps the feed ids of entries published before automatic updates", async (
 
 test("ships the front-page artwork and resolves the in-guide navigation", async () => {
   const home = await page("");
-  for (const name of ["meeting", "courthouse", "connection", "power"]) {
+  for (const name of ["common-ground", "courthouse", "connection", "power"]) {
     const asset = `art/${name}.webp`;
     assert.ok(home.includes(asset));
     await access(new URL(asset, outRoot));

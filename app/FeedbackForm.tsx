@@ -40,7 +40,7 @@ export default function FeedbackForm({ dossier }: { dossier?: string }) {
   }
 
   if (status === "sent") {
-    return <div className="feedback-form" role="status"><strong>Thank you.</strong> An editor reads every note. If it changes the record, you’ll see it in the revision log.</div>;
+    return <div className="feedback-form" role="status"><strong>Thank you.</strong> Your note was sent. Changes to the record appear in the revision log.</div>;
   }
 
   return (

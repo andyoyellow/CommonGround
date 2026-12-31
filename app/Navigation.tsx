@@ -15,6 +15,7 @@ function Links() {
         </svg>
         Our method
       </Link>
+      <Link href="/check/" className="nav-check">Check a claim</Link>
     </>
   );
 }

@@ -49,7 +49,7 @@ export default async function EvidencePage({ params }: CardParams) {
         </nav>
         <article className="evidence-sheet">
           <div className="sheet-copy">
-            <div className="sheet-brand"><Mark /> Common Ground</div>
+            <div className="sheet-brand"><Mark light /> Common Ground</div>
             <Link className="sheet-topic" href={full}>{dossier.shortTitle}</Link>
             <div className="sheet-tier">{tier}</div>
             <ClaimFlag flag={item.flag} />

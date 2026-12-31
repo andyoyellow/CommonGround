@@ -1,5 +1,5 @@
 import recordConfig from "../../content/record/config.json";
-import { Light } from "../Art";
+import { BookArt } from "../Art";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components";
@@ -28,12 +28,14 @@ export default function MethodologyPage() {
     <>
     <SiteHeader />
     <main id="content" className="method-page">
-      <header className="method-hero">
+      <header className="hero method-hero">
         <div className="shell">
-          <Light />
+          <div>
           <span className="eyebrow">Our methodology</span>
           <h1>Neutrality is a<br /> <em>practice.</em></h1>
-          <p>We separate evidence from interpretation, present each argument fairly, and show where our confidence ends.</p>
+          <p className="hero-copy">We separate evidence from interpretation, present each argument fairly, and show where our confidence ends.</p>
+          </div>
+          <BookArt />
         </div>
       </header>
 
@@ -51,6 +53,7 @@ export default function MethodologyPage() {
           <a href="#sources">Source selection</a>
           <a href="#perspectives">Perspective standard</a>
           <a href="#workflow">Review workflow</a>
+          <a href="#matching">Claim matching</a>
           <a href="#monitoring">News monitoring</a>
         </div>
         <div className="method-main">
@@ -86,9 +89,9 @@ export default function MethodologyPage() {
 
           <section id="workflow">
             <span className="section-number">04</span>
-            <h2>How a dossier is reviewed</h2>
+            <h2>How a guide is reviewed</h2>
             <p className="lead">{recordConfig.mode === "trial"
-              ? "Editors write the dossiers. Automatic fact checks are in trial mode. Their proposed changes stay separate from the public record."
+              ? "The record updater is in trial mode. Proposed changes stay separate from the public record. A revision date shows when a guide changed. The review date shows when someone last reviewed the whole guide."
               : "Editors write the dossiers. An automated system can publish factual updates without individual approval from an editor."}</p>
             <ol className="workflow-list">
               <li><span>Gather</span><p>Editors start with primary records and studies, then look for analysis that puts them in context.</p></li>
@@ -98,8 +101,14 @@ export default function MethodologyPage() {
             </ol>
           </section>
 
-          <section id="monitoring">
+          <section id="matching">
             <span className="section-number">05</span>
+            <h2>What happens when you check a claim</h2>
+            <p className="lead"><Link href="/check/">Check a claim</Link> matches English keywords in your browser. Your text stays on your device. The site neither opens links you paste nor sends your words to an AI service.</p>
+            <p>A match points to related evidence. Opposite claims can lead to the same reading because they share a topic. Compare dates, places and populations before drawing conclusions. The results omit flagged findings. A missing match means the guides may have no relevant material.</p>
+          </section>
+          <section id="monitoring">
+            <span className="section-number">06</span>
             <h2>How we monitor the news</h2>
             <p className="lead">We match headlines to each dossier automatically. A headline appearing in “Latest developments” does not change the factual record.</p>
             <ul className="standards-list">
@@ -109,8 +118,8 @@ export default function MethodologyPage() {
               <li><strong>Relevance:</strong> beyond keywords, each dossier has gates that keep its scope—for example, the AI-and-energy dossier only files stories with U.S. or policy context, and drops product launches and deal announcements.</li>
               <li><strong>Linked to open questions:</strong> when a headline speaks to one of a dossier’s open questions or “evidence worth watching”, we say which, using published rules. That is a pointer, not a judgment that the story settles anything.</li>
               <li><strong>Matching:</strong> headlines are filed under a dossier by transparent keyword rules. No single newsroom may fill more than two of a dossier’s reporting slots.</li>
-              <li><strong>Freshness:</strong> headlines refresh on a schedule and while a page is open. Federal Register rules and orders are checked live.</li>
-              <li><strong>Suggest a source:</strong> the full list and matching rules are public in our repository. If you think a credible outlet is missing, use the feedback form on any dossier.</li>
+              <li><strong>Freshness:</strong> open pages check for new headlines every ten minutes. Guides also request Federal Register updates. If a request fails, readers can still see the saved results.</li>
+              <li><strong>Suggest a source:</strong> the sources we monitor are listed below. To suggest another one, use the feedback form on any guide.</li>
             </ul>
             <div className="outlet-groups">
               {outletGroups.map((group) => (

@@ -6,6 +6,22 @@ and every side's strongest case.
 Built with Next.js as a fully static site. `npm run build` writes plain
 HTML/CSS/JS to `out/`, which any static host can serve.
 
+The [design, product and engineering review](docs/review-2026-12-30/README.md)
+includes the December 2026 comparison and desktop and mobile previews.
+
+## Reader tools
+
+- `/check/` matches English phrases to issues defined in `app/check/match.ts`.
+  It runs locally in the browser. Opposing claims can match the same topic.
+  Each path has a question to ask about the original story, current evidence,
+  a disagreement and an open question. Keep personal input out of URLs and logs.
+- Each guide links to `briefing/`, `discuss/` and `evidence/<id>/` under its
+  debate path. The printable discussion sheet resolves its fact and question
+  from the current record. Check print layout when modifying text or positions.
+- For new debates, add a cover mapping and corresponding standard and small
+  WebP files, a JPEG for social images, a discussion prompt, matching rules
+  and an example. Run the discovery tests with the full build.
+
 ## Local development
 
 Requires Node.js `>=22.13.0`.
@@ -66,8 +82,8 @@ newest reporting across all dossiers.
   and `public/news.json`. Both are generated, so they are not committed. If no
   source is reachable, it keeps the last snapshot and the build still succeeds.
 - **In the browser**, pages re-check `news.json` every 10 minutes while open,
-  and query the Federal Register API directly, so official actions are always
-  current.
+  and query the Federal Register API directly, with saved results available if a refresh fails. The publisher preserves the
+  previous public snapshot when no sources respond.
 - **Scheduled refresh**: `.github/workflows/refresh-news.yml` fetches the news
   every 30 minutes and uploads `news.json` to Vercel Blob
   (`scripts/publish-news.mjs`), so open pages update without a deploy; the

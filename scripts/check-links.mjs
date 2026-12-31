@@ -34,13 +34,15 @@ const results = await Promise.all(sources.map(async (source) => {
   return { source, status: code, siteBlocks };
 }));
 let broken = 0;
+let unverified = 0;
 for (const { source, status: code, siteBlocks } of results) {
   const blocked = siteBlocks || code === 401 || code === 403 || code === 429;
   const ok = typeof code === "number" && code < 400;
   if (!ok) {
-    if (!blocked) broken += 1;
-    console.log(`${blocked ? "WARN" : "FAIL"} ${code}${siteBlocks ? " (site blocks automated checks)" : ""}  ${source.slug}/${source.id}  ${source.url}`);
+    if (blocked) unverified += 1;
+    else broken += 1;
+    console.log(`${blocked ? "WARN" : "FAIL"} ${code}${siteBlocks ? " (site unreachable to checker)" : ""}  ${source.slug}/${source.id}  ${source.url}`);
   }
 }
-console.log(`${results.length - broken} of ${results.length} source links resolve${broken ? `; ${broken} broken` : ""}.`);
+console.log(`${results.length - broken - unverified} of ${results.length} source links resolve, ${unverified} unverified, ${broken} broken.`);
 process.exitCode = broken ? 1 : 0;

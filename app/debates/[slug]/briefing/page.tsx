@@ -44,6 +44,7 @@ export default async function Briefing({ params }: Props) {
   if (!dossier) notFound();
   const { facts, question } = briefingItems(dossier);
   const full = `/debates/${slug}/`;
+  const sourcePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + full;
   return (
     <>
       <SiteHeader />
@@ -65,7 +66,7 @@ export default async function Briefing({ params }: Props) {
           <div>
             {facts.map(item => (
               <article key={item.id}>
-                <p>{item.brief ?? item.text} <SourceRefs slug={slug} ids={item.sources} dossierPath={full} /></p>
+                <p>{item.brief ?? item.text} <SourceRefs slug={slug} ids={item.sources} dossierPath={sourcePath} /></p>
                 <EvidenceLink slug={slug} item={item} />
               </article>
             ))}
@@ -90,6 +91,10 @@ export default async function Briefing({ params }: Props) {
             ) : <Link href={full + "#record"}>Check the latest record</Link>}
           </div>
         </section>
+        <aside className="discussion-invite">
+          <h2>Want to talk it through?</h2>
+          <Link href={full + "discuss/"}>Open the printable discussion guide <Arrow /></Link>
+        </aside>
         <div className="brief-end">
           <Link href={full + "#revisions"}>Record updated {formatDay(dossier.revisions[0].date)}</Link>
           <Link href={full}>Read the full dossier <Arrow /></Link>

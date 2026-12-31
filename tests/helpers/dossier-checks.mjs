@@ -8,6 +8,7 @@ export function assertCitations(data) {
   const ids = new Set(data.sources.map((s) => s.id));
   assert.equal(ids.size, data.sources.length, `${data.slug}: duplicate source ids`);
   const cited = [...data.documented, ...data.consensus, ...data.uncertainties, ...data.perspectives].flatMap((item) => item.sources);
+  for (const id of data.commonGroundSources ?? []) assert.ok(ids.has(id), `${data.slug}: unknown summary source "${id}"`);
   for (const id of cited) assert.ok(ids.has(id), `${data.slug}: cites unknown source "${id}"`);
   for (const id of ids) assert.ok(cited.includes(id) || data.commonGroundSources?.includes(id), `${data.slug}: source "${id}" is never cited`);
   for (const source of data.sources) {

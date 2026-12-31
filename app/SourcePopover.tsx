@@ -9,7 +9,8 @@ import type { Source } from "./data";
  * Without JavaScript it stays a plain link to the source list.
  */
 export default function SourcePopover({ source, number, dossierPath = "" }: { source: Source; number: number; dossierPath?: string }) {
-  const [open, setOpen] = useState(false);
+  const [display, setDisplay] = useState<"closed" | "hover" | "pinned">("closed");
+  const open = display !== "closed";
   const root = useRef<HTMLSpanElement>(null);
   const trigger = useRef<HTMLAnchorElement>(null);
   const card = useRef<HTMLSpanElement>(null);
@@ -30,9 +31,9 @@ export default function SourcePopover({ source, number, dossierPath = "" }: { so
 
   useEffect(() => {
     if (!open) return;
-    const onPointer = (event: PointerEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
+    const onPointer = (event: PointerEvent) => { if (!root.current?.contains(event.target as Node)) setDisplay("closed"); };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setOpen(false); trigger.current?.focus(); }
+      if (event.key === "Escape") { setDisplay("closed"); trigger.current?.focus(); }
     };
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
@@ -44,19 +45,27 @@ export default function SourcePopover({ source, number, dossierPath = "" }: { so
   const hover = (next: boolean) => (event: React.PointerEvent) => {
     if (event.pointerType !== "mouse") return;
     window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = window.setTimeout(() => setOpen(next), next ? 150 : 250);
+    hoverTimer.current = window.setTimeout(() => {
+      if (!next && card.current?.contains(document.activeElement)) return;
+      setDisplay(value => value === "pinned" ? value : next ? "hover" : "closed");
+    }, next ? 150 : 250);
   };
 
   return (
-    <span className="source-ref" ref={root} onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
+    <span className="source-ref" ref={root} onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setDisplay("closed");
+    }} onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
       <a
+        onKeyDown={event => {
+          if (event.key === " ") { event.preventDefault(); event.currentTarget.click(); }
+        }}
         ref={trigger}
         href={`${dossierPath}#source-${source.id}`}
         role="button"
         aria-expanded={open}
-        aria-controls={id}
+        aria-controls={open ? id : undefined}
         aria-label={`Source ${number}: ${source.title}`}
-        onClick={(event) => { event.preventDefault(); setOpen((value) => !value); }}
+        onClick={(event) => { event.preventDefault(); window.clearTimeout(hoverTimer.current); setDisplay(value => value === "pinned" ? "closed" : "pinned"); }}
       >
         {number}
       </a>
@@ -67,7 +76,7 @@ export default function SourcePopover({ source, number, dossierPath = "" }: { so
           <span className="source-card-meta">{source.publisher} · {source.published}</span>
           <span className="source-card-links">
             <a href={source.url} target="_blank" rel="noopener noreferrer">Open source <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
-            <a href={`${dossierPath}#source-${source.id}`} onClick={() => setOpen(false)}>In source list</a>
+            <a href={`${dossierPath}#source-${source.id}`} onClick={() => setDisplay("closed")}>In source list</a>
           </span>
         </span>
       )}

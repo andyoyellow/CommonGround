@@ -1,0 +1,41 @@
+.discussion { max-width: 980px; padding-bottom: 70px; }
+.discussion button { cursor: pointer; font-size: 14px; font-weight: 650; }
+.discussion button:first-of-type { margin-left: auto; margin-right: 18px; }
+.discussion .share-button { margin: 0; }
+.discussion header, .discussion section { display: grid; align-items: start; grid-template-columns: 28% 1fr; gap: 5%; border-bottom: 1px solid var(--line); padding: 34px 0; }
+.discussion header { grid-template-columns: 1fr 32%; align-items: center; border-color: var(--ink); padding-top: 10px; }
+.discussion header .cover { aspect-ratio: 1.15; }
+.discussion h1 { font: 510 clamp(34px,3.3vw,46px)/1.09 var(--font-serif); letter-spacing: -.03em; margin-block: 18px; }
+.discussion h2 { font: 515 28px/1.14 var(--font-serif); }
+.discussion p { font-size: 17px; line-height: 1.55; }
+.discussion section a, .discussion footer a { font-size: 15px; font-weight: 650; color: var(--teal); display: inline-block; padding: 6px 0; }
+.discussion a:hover, .discussion button:hover { text-decoration: underline; }
+.discussion-sources { display: flex; gap: 2px 16px; flex-wrap: wrap; margin-top: 8px; }
+.discussion-sources a { text-decoration: underline; }
+.discussion li { padding-left: 16px; border-left: 3px solid #efb03c; margin-top: 20px; }
+.discussion li a { font-size: 17px; }
+.discussion footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; font-size: 14px; flex-wrap: wrap; }
+.print-address { display: none; }
+@media screen and (max-width: 720px) {
+  .discussion header, .discussion section { grid-template-columns: 1fr; gap: 14px; padding: 24px 0; }
+  .discussion header .cover { aspect-ratio: 3; }
+  .discussion button:first-of-type { margin: 0; }
+  .discussion .brief-tools :is(button,a) { font-size: 12px; }
+}
+@media print {
+  body:has(.discussion) { background: white; color: black; }
+  body:has(.discussion) :is(.site-footer,.skip-link,nav,.cover) { display: none; }
+  body:has(.discussion) .site-header { background: transparent; }
+  body:has(.discussion) .site-header .shell { width: 100%; height: 42pt; }
+  .discussion { width: 100%; max-width: none; padding: 0; }
+  .discussion header, .discussion section { padding: 13pt 0; gap: 3%; }
+  .discussion header { display: block; }
+  .discussion h1 { font-size: 21pt; margin: 8pt 0; }
+  .discussion h2 { font-size: 15pt; }
+  .discussion p, .discussion li a { font-size: 11pt; line-height: 1.35; }
+  .discussion li { margin-top: 9pt; }
+  .discussion section a, .discussion footer { font-size: 10pt; padding: 2pt 0; }
+  .discussion footer { gap: 5pt; margin-top: 10pt; }
+  .discussion footer a, .discussion .discussion-sources + a { display: none; }
+  .discussion .print-address { display: block; overflow-wrap: anywhere; }
+}

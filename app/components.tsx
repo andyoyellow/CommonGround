@@ -31,14 +31,15 @@ export function SiteFooter() {
       <div className="shell footer-grid">
         <div>
           <Link className="wordmark footer-mark" href="/">
-            <Mark />
+            <Mark light />
             <span>Common Ground</span>
           </Link>
-          <p>Start with what we share.</p>
+          <p>Start with what we share. Explore where we differ.</p>
         </div>
         <div>
           <span className="footer-label">Explore</span>
           <Link href="/#debates">Current debates</Link>
+          <Link href="/check/">Check a claim</Link>
           <Link href="/#latest">Latest developments</Link>
           <Link href="/methodology">Our methodology</Link>
           <Link href="/updates/">Record updates</Link>
@@ -46,11 +47,11 @@ export function SiteFooter() {
         </div>
         <div>
           <span className="footer-label">Editorial note</span>
-          <p>We do not decide who is right. We clarify what is known, what remains open, and why people disagree.</p>
+          <p>We link claims to sources, flag uncertainty and explain the strongest arguments for each position.</p>
         </div>
       </div>
       <div className="shell footer-bottom">
-        <span>Common Ground prototype · 2026</span>
+        <span>Common Ground · A civic guide by Beauty of Commons</span>
         <span>Corrections: <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a></span>
       </div>
     </footer>

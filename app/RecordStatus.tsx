@@ -9,7 +9,10 @@ import { useNow } from "./useNow";
  */
 export function RecordStatus({ lastChecked, lastChanged, lastReviewed }: { lastChecked: string | null; lastChanged: string; lastReviewed: string }) {
   const now = useNow();
-  if (!lastChecked) return <span>Reviewed {lastReviewed}</span>;
+  if (!lastChecked) return <>
+    <span>Reviewed {lastReviewed}</span>
+    <span>Last changed <time dateTime={lastChanged}>{formatDay(lastChanged)}</time></span>
+  </>;
   return (
     <>
       <span>Checked <time dateTime={lastChecked}>{checkedDay(lastChecked)}</time></span>

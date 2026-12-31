@@ -1,3 +1,4 @@
+import { isItem, validSnapshot } from "./validate";
 import config from "./config.json";
 import snapshot from "./latest.json";
 
@@ -40,7 +41,9 @@ export const newsJsonUrl = process.env.NEXT_PUBLIC_NEWS_URL || `${process.env.NE
 export async function fetchSnapshot(signal?: AbortSignal): Promise<NewsSnapshot | null> {
   try {
     const response = await fetch(newsJsonUrl, { cache: "no-store", signal });
-    return response.ok ? ((await response.json()) as NewsSnapshot) : null;
+    if (!response.ok) return null;
+    const data: unknown = await response.json();
+    return validSnapshot(data, Object.keys(config.topics)) ? data : null;
   } catch {
     return null;
   }
@@ -50,7 +53,7 @@ type FederalRegisterDoc = { title: string; html_url: string; publication_date: s
 
 /**
  * Queries the Federal Register API directly from the browser (it allows
- * cross-origin requests), so official actions are current to the minute.
+ * cross-origin requests). The saved actions remain available on failure.
  */
 export async function fetchOfficialActions(slug: string, signal?: AbortSignal): Promise<NewsItem[] | null> {
   const topic = (config.topics as Record<string, { federalRegister: { params: string[][]; title: string; exclude?: string } }>)[slug];
@@ -67,7 +70,8 @@ export async function fetchOfficialActions(slug: string, signal?: AbortSignal): 
     const data = (await response.json()) as { results?: FederalRegisterDoc[] };
     const title = new RegExp(topic.federalRegister.title, "i");
     const exclude = topic.federalRegister.exclude ? new RegExp(topic.federalRegister.exclude, "i") : null;
-    return (data.results ?? [])
+    if (!Array.isArray(data.results)) return null;
+    return data.results
       .filter((doc) => title.test(doc.title) && !exclude?.test(doc.title))
       .map((doc) => ({
         title: doc.title,
@@ -75,7 +79,7 @@ export async function fetchOfficialActions(slug: string, signal?: AbortSignal): 
         outlet: `Federal Register · ${doc.type}`,
         kind: "Official record",
         published: new Date(`${doc.publication_date}T12:00:00Z`).toISOString(),
-      }));
+      })).filter(isItem);
   } catch {
     return null;
   }
@@ -98,6 +102,7 @@ export const shortDate = (iso: string) => dateFormat.format(new Date(iso));
 /** "just now", "12 min ago", "3 hr ago", "2 days ago", then the date. */
 export function relativeTime(iso: string, now: number) {
   const minutes = Math.round((now - Date.parse(iso)) / 60000);
+  if (minutes < -1) return shortDate(iso);
   if (minutes < 2) return "just now";
   if (minutes < 60) return `${minutes} min ago`;
   const hours = Math.round(minutes / 60);

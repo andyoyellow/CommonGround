@@ -6,24 +6,24 @@ export function Cover({ slug }: { slug: string }) {
   const name = covers[slug] ?? "meeting";
   return (
     <div className={`cover ${name}`}>
-      <Image alt="" src={`${base}/art/${name}.webp`} width={1120} height={560} />
+      <picture>
+        {covers[slug] && <source media="(max-width: 480px)" srcSet={`${base}/art/${name}-small.webp`} />}
+        <Image alt="" src={`${base}/art/${name}.webp`} width={1024} height={512} />
+      </picture>
     </div>
   );
 }
 
-export function Light() {
-  return <Image className="hero-light" alt="" src={`${base}/art/meeting.webp`} width={1848} height={1142} priority />;
-}
-
-export function Mark() {
+export function BookArt() {
   return (
-    <svg className="mark" viewBox="0 0 52 32" fill="none" aria-hidden="true">
-      <circle cx="16" cy="16" r="15" stroke="#ffadcf" strokeWidth="1.8" />
-      <circle cx="36" cy="16" r="15" stroke="#92e8de" strokeWidth="1.8" />
-      <path d="M26 4.82a15 15 0 0 1 0 22.36 15 15 0 0 1 0-22.36Z" fill="#ffebce" stroke="#ffebce" strokeWidth="1.7" />
-    </svg>
+    <picture className="hero-art">
+      <source media="(max-width: 720px)" srcSet={`${base}/art/common-ground-small.webp`} />
+      <Image src={`${base}/art/common-ground.webp`} width={1392} height={928} alt="" loading="eager" fetchPriority="high" />
+    </picture>
   );
 }
+
+export { default as Mark } from "./Mark";
 
 export function Arrow({ down = false }: { down?: boolean }) {
   return (

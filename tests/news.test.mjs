@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { compile, matches, parseFeed } from "../scripts/fetch-news.mjs";
+import { compile, compileTopic, matches, parseFeed, relevant } from "../scripts/fetch-news.mjs";
 
 const config = JSON.parse(await readFile(new URL("../app/news/config.json", import.meta.url), "utf8"));
 const rules = (slug) => compile(config.topics[slug].match);
@@ -51,4 +51,14 @@ test("a summary-only match needs two separate signals", () => {
   const immigration = rules("immigration-enforcement-due-process");
   assert.ok(!matches(immigration, item("Senator hospitalized", "He has criticized ICE in the past.")));
   assert.ok(matches(immigration, item("Senate vote tonight", "The bill funds ICE and changes asylum rules.")));
+});
+
+test("stories need an enforcement or energy angle as well as a topic and location", () => {
+  const immigration = compileTopic(config.topics["immigration-enforcement-due-process"]);
+  const energy = compileTopic(config.topics["ai-data-centers-energy-demand"]);
+  assert.ok(!relevant(immigration, item("US immigrant entrepreneur builds a thriving business")));
+  assert.ok(relevant(immigration, item("US immigration court hears appeals")));
+  assert.ok(!relevant(energy, item("Traffic rises at Texas data center construction site")));
+  assert.ok(relevant(energy, item("Texas data center proposed", "Can the local power grid handle it?")));
+  assert.ok(relevant(energy, item("PJM capacity shortfall grows as data centers expand")));
 });

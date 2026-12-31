@@ -245,6 +245,10 @@
   ],
   "topics": {
     "immigration-enforcement-due-process": {
+      "focus": [
+        "\\b(enforc|deport|detain|detent|arrest|custody|raids?\\b|asylum|removal|expuls|warrants?\\b|immigration (?:court|judge|polic|law|agent|officer)|due process|border patrol|daca\\b|sanctuary |habeas|alien enemies|temporary protected status)",
+        "\\b(ICE|CBP|USCIS)\\b"
+      ],
       "match": {
         "any": [
           "immigra",
@@ -512,6 +516,10 @@
       ]
     },
     "ai-data-centers-energy-demand": {
+      "focus": [
+        "\\b(electric|power\\b|grid\\b|utilities\\b|utility\\b|ratepayer|rates?\\b|substation|transmission|capacity\\b|supply\\b|blackout|demand\\b|energy\\b|water (use|demand|consumption)|emissions?\\b|nuclear|renewable|solar|gas plant|tariff|kilowatt|megawatt|gigawatt)",
+        "\\b(PJM|ERCOT|FERC|MISO|[GMT]Wh?)\\b"
+      ],
       "match": {
         "any": [
           "data ?cent(er|re)s?",

@@ -1,3 +1,4 @@
+import Mark from "../Mark";
 import { readFile } from "node:fs/promises";
 import { ImageResponse } from "next/og";
 import { covers } from "../covers";
@@ -25,11 +26,7 @@ export async function renderCard({ dossier, item, tier, sources }: Card) {
     <div style={{ display: "flex", width: "100%", height: "100%", background: "#190d28", color: "#fffaf4", fontFamily: sans }}>
       <div style={{ display: "flex", width: 910, padding: "38px 48px", flexDirection: "column" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 15 }}>
-          <svg width="52" height="32" viewBox="0 0 52 32" fill="none">
-            <circle cx="16" cy="16" r="15" stroke="#ffadcf" strokeWidth="2" />
-            <circle cx="36" cy="16" r="15" stroke="#92e8de" strokeWidth="2" />
-            <path d="M26 4.82a15 15 0 0 1 0 22.36 15 15 0 0 1 0-22.36Z" fill="#ffebce" />
-          </svg>
+          <Mark light />
           <span style={{ fontSize: 31, fontFamily: serif }}>Common Ground</span>
           <span style={{ marginLeft: "auto", color: accent, fontSize: 19, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase" }}>{item.flag ? "Caution" : tier}</span>
         </div>

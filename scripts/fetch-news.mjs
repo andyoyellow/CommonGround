@@ -101,6 +101,9 @@ export function matches(rules, item) {
 export function compileTopic(topic) {
   return {
     match: compile(topic.match),
+    // A company profile or a construction story may mention the topic in
+    // passing. Check for the policy question independently of geography.
+    focus: topic.focus?.map(pattern => new RegExp(pattern, "i")),
     require: topic.require ? compile({ any: topic.require.any }) : null,
     excludeTitle: topic.excludeTitle ? new RegExp(topic.excludeTitle, "i") : null,
     questions: (topic.questions ?? []).map((question) => ({ id: question.id, rules: compile(question) })),
@@ -110,7 +113,9 @@ export function compileTopic(topic) {
 export function relevant(topic, item) {
   if (!matches(topic.match, item)) return false;
   if (topic.excludeTitle?.test(item.title)) return false;
-  return !topic.require || hits(topic.require, `${item.title} ${item.summary ?? ""}`) > 0;
+  const text = `${item.title} ${item.summary ?? ""}`;
+  if (topic.focus && !topic.focus.some(pattern => pattern.test(text))) return false;
+  return !topic.require || hits(topic.require, text) > 0;
 }
 
 /** Ids of the dossier's open questions this headline speaks to. */
