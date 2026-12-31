@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CORRECTIONS_EMAIL, SiteFooter, SiteHeader, SourceRefs } from "../../components";
+import { CORRECTIONS_EMAIL, feedbackEnabled } from "../../constants";
+import { SiteFooter, SiteHeader, SourceRefs } from "../../components";
 import { dossiers, formatDay, getDossier, lastChecked, openQuestion, type EvidenceItem } from "../../data";
 import { ClockIcon, Cover, Mark } from "../../Art";
 import { EvidenceLink } from "../../EvidenceLink";
@@ -174,11 +175,13 @@ export default async function DossierPage({ params }: { params: Promise<{ slug: 
         </div>
         <div className="feedback-block" id="feedback">
           <div>
-            <span className="kicker">Help improve the record</span>
-            <h3>See something missing or wrong?</h3>
-            <p>This dossier was last reviewed on {dossier.lastReviewed}. The “Latest developments” headlines update automatically and are not reviewed claims. We revise claims when stronger evidence or legal developments change the record, and log every change above. You can also write to <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a>.</p>
+            <span className="kicker">Editorial review</span>
+            <h3>{feedbackEnabled ? "See something missing or wrong?" : "How we update this guide"}</h3>
+            <p>This dossier was last reviewed on {dossier.lastReviewed}. The “Latest developments” headlines update automatically and are not reviewed claims. We revise claims when stronger evidence or legal developments change the record, and log every change above.{CORRECTIONS_EMAIL && <> You can also write to <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a>.</>}</p>
           </div>
-          <FeedbackForm dossier={dossier.title} />
+          {feedbackEnabled ? <FeedbackForm dossier={dossier.title} /> : (
+            <p>See <a href="#revisions">what changed in this guide</a> or read <Link href="/methodology/">how we evaluate sources</Link>.</p>
+          )}
         </div>
       </section>
 

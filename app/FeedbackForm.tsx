@@ -1,19 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { CORRECTIONS_EMAIL } from "./constants";
+import { CORRECTIONS_EMAIL, FEEDBACK_ENDPOINT as endpoint, feedbackEnabled } from "./constants";
 
 const REASONS = ["Challenge a claim", "Flag a missing perspective", "Suggest a source", "Suggest a topic"] as const;
-
-// Optional form backend (any service that accepts a JSON POST, e.g. Formspree).
-// Without one, the form opens the reader's email app with the message filled in.
-const endpoint = process.env.NEXT_PUBLIC_FEEDBACK_ENDPOINT ?? "";
 
 export default function FeedbackForm({ dossier }: { dossier?: string }) {
   const [reason, setReason] = useState<string>(dossier ? REASONS[0] : "Suggest a topic");
   const [message, setMessage] = useState("");
   const [reply, setReply] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+
+  if (!feedbackEnabled) return null;
 
   const subject = `${reason}${dossier ? ` — ${dossier}` : ""}`;
 
@@ -64,7 +62,7 @@ export default function FeedbackForm({ dossier }: { dossier?: string }) {
       <div className="feedback-actions">
         <button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : endpoint ? "Send to the editors" : "Write to the editors"}</button>
         {!endpoint && <small>Opens your email app, addressed to {CORRECTIONS_EMAIL}.</small>}
-        {status === "failed" && <small role="alert">That didn’t send. Please email <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a>.</small>}
+        {status === "failed" && <small role="alert">That didn’t send. {CORRECTIONS_EMAIL ? <>Please email <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a>.</> : "Please try again later."}</small>}
       </div>
     </form>
   );

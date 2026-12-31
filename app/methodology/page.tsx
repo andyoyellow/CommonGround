@@ -1,6 +1,7 @@
 import recordConfig from "../../content/record/config.json";
 import { BookArt } from "../Art";
 import Link from "next/link";
+import { feedbackEnabled } from "../constants";
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components";
 import { monitoredOutlets } from "../news";
@@ -119,7 +120,7 @@ export default function MethodologyPage() {
               <li><strong>Linked to open questions:</strong> when a headline speaks to one of a dossier’s open questions or “evidence worth watching”, we say which, using published rules. That is a pointer, not a judgment that the story settles anything.</li>
               <li><strong>Matching:</strong> headlines are filed under a dossier by transparent keyword rules. No single newsroom may fill more than two of a dossier’s reporting slots.</li>
               <li><strong>Freshness:</strong> open pages check for new headlines every ten minutes. Guides also request Federal Register updates. If a request fails, readers can still see the saved results.</li>
-              <li><strong>Suggest a source:</strong> the sources we monitor are listed below. To suggest another one, use the feedback form on any guide.</li>
+              {feedbackEnabled && <li><strong>Suggest a source:</strong> use the feedback form on any guide.</li>}
             </ul>
             <div className="outlet-groups">
               {outletGroups.map((group) => (

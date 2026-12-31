@@ -121,3 +121,21 @@ test("ships the front-page artwork and resolves the in-guide navigation", async 
     }
   }
 });
+
+test("only offers feedback through a configured destination", async () => {
+  const email = process.env.NEXT_PUBLIC_CORRECTIONS_EMAIL?.trim();
+  const endpoint = process.env.NEXT_PUBLIC_FEEDBACK_ENDPOINT?.trim();
+  const enabled = Boolean(email || endpoint);
+  for (const route of ["", "updates/", "debates/immigration-enforcement-due-process/", "methodology/"]) {
+    const html = await page(route);
+    assert.doesNotMatch(html, /editorial@commonground\.news/);
+    assert.equal(html.includes('href="mailto:'), Boolean(email));
+    if (email) assert.ok(html.includes(`href="mailto:${email}"`));
+    if (route === "methodology/") assert.equal(html.includes("feedback form"), enabled);
+    if (route === "updates/" || route.startsWith("debates/")) {
+      assert.equal(html.includes('<form class="feedback-form"'), enabled);
+      assert.equal(html.includes("Send to the editors"), Boolean(endpoint));
+      assert.equal(html.includes("Write to the editors"), Boolean(email && !endpoint));
+    }
+  }
+});

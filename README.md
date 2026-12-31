@@ -48,7 +48,8 @@ build command `npm run build` and output directory `out`, and set:
 | `SITE_URL`  | Public URL, used for share-preview images                  | `https://commonground.org`  |
 | `BASE_PATH` | Sub-path the site is served from (empty for a root domain) | `/CommonGround`             |
 | `NEXT_PUBLIC_NEWS_URL` | Optional. Where pages poll for fresh headlines (see Live news) | Vercel Blob URL |
-| `NEXT_PUBLIC_FEEDBACK_ENDPOINT` | Optional. A form service that accepts a JSON POST, e.g. Formspree. Without it, the feedback form opens the reader's email app | `https://formspree.io/f/…` |
+| `NEXT_PUBLIC_CORRECTIONS_EMAIL` | Optional verified public mailbox for corrections. With no endpoint, the form opens a draft to this address. With neither setting, feedback is hidden. | `editor@example.org` |
+| `NEXT_PUBLIC_FEEDBACK_ENDPOINT` | Optional form service that accepts a JSON POST. Takes precedence over email for submissions. | `https://formspree.io/f/…` |
 
 On hosts other than Vercel, serve `debates/*/opengraph-image` as `image/png`.
 

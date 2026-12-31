@@ -4,9 +4,7 @@ import { Mark } from "./Art";
 import Navigation from "./Navigation";
 import SourcePopover from "./SourcePopover";
 
-import { CORRECTIONS_EMAIL } from "./constants";
-
-export { CORRECTIONS_EMAIL };
+import { CORRECTIONS_EMAIL, feedbackEnabled } from "./constants";
 
 export function SiteHeader() {
   return (
@@ -52,7 +50,9 @@ export function SiteFooter() {
       </div>
       <div className="shell footer-bottom">
         <span>Common Ground · A civic guide by Beauty of Commons</span>
-        <span>Corrections: <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a></span>
+        {CORRECTIONS_EMAIL ? (
+          <span>Corrections: <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a></span>
+        ) : feedbackEnabled && <Link href="/updates/#feedback">Send feedback</Link>}
       </div>
     </footer>
   );

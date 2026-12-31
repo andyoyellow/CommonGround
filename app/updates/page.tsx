@@ -1,5 +1,6 @@
 import { Cover } from "../Art";
 import Link from "next/link";
+import { feedbackEnabled } from "../constants";
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components";
 import { dossiers, formatDay } from "../data";
@@ -37,14 +38,16 @@ export default function UpdatesPage() {
             </li>
           ))}
         </ol>
-        <section className="feedback-block" id="feedback">
-          <div>
-            <span className="kicker">Suggest a topic</span>
-            <h3>What should we map next?</h3>
-            <p>Tell us a contested question you’d like to see a dossier on, or a perspective or source we have missed.</p>
-          </div>
-          <FeedbackForm />
-        </section>
+        {feedbackEnabled && (
+          <section className="feedback-block" id="feedback">
+            <div>
+              <span className="kicker">Suggest a topic</span>
+              <h3>What should we map next?</h3>
+              <p>Tell us a contested question you’d like to see a dossier on, or a perspective or source we have missed.</p>
+            </div>
+            <FeedbackForm />
+          </section>
+        )}
       </main>
       <SiteFooter />
     </>
